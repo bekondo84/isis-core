@@ -2415,3 +2415,104 @@ Caused by: org.hibernate.MappingException: A '@JoinColumn' references a column n
 2026-12-01T14:10:27.261+01:00  INFO 20668 --- [isis-server] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-12-01T14:10:27.264+01:00  INFO 20668 --- [isis-server] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
 2026-12-01T14:10:27.271+01:00  INFO 20668 --- [isis-server] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-01T15:31:06.282+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServerTests        : Starting IsisServerTests using Java 21.0.11 with PID 29528 (started by dieunedort.bekondo in D:\P_Projects\isis-core\isis-server)
+2026-12-01T15:31:06.283+01:00 DEBUG 29528 --- [isis-server] [main] com.teratech.isis.IsisServerTests        : Running with Spring Boot v4.0.6, Spring v7.0.7
+2026-12-01T15:31:06.283+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServerTests        : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T15:31:06.302+01:00 DEBUG 29528 --- [isis-server] [main] o.s.w.c.s.GenericWebApplicationContext   : Refreshing org.springframework.web.context.support.GenericWebApplicationContext@7a0f244f
+2026-12-01T15:31:06.780+01:00  INFO 29528 --- [isis-server] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T15:31:06.801+01:00  INFO 29528 --- [isis-server] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 0 JPA repository interfaces.
+2026-12-01T15:31:07.139+01:00  INFO 29528 --- [isis-server] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-01T15:31:07.166+01:00  INFO 29528 --- [isis-server] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-12-01T15:31:07.517+01:00  INFO 29528 --- [isis-server] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T15:31:07.532+01:00  INFO 29528 --- [isis-server] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T15:31:07.695+01:00  INFO 29528 --- [isis-server] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@36349e29
+2026-12-01T15:31:07.696+01:00  INFO 29528 --- [isis-server] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T15:31:07.749+01:00  INFO 29528 --- [isis-server] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [undefined/unknown]
+	Database driver: undefined/unknown
+	Database dialect: PostgreSQLDialect
+	Database version: 17.10
+	Default catalog/schema: unknown/unknown
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	JDBC fetch size: undefined/unknown
+	Pool: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T15:31:08.850+01:00  INFO 29528 --- [isis-server] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T15:31:08.856+01:00  INFO 29528 --- [isis-server] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T15:31:08.872+01:00  INFO 29528 --- [isis-server] [main] org.pf4j.DefaultPluginStatusProvider     : Enabled plugins: []
+2026-12-01T15:31:08.872+01:00  INFO 29528 --- [isis-server] [main] org.pf4j.DefaultPluginStatusProvider     : Disabled plugins: []
+2026-12-01T15:31:08.876+01:00  INFO 29528 --- [isis-server] [main] org.pf4j.DefaultPluginManager            : PF4J version 3.13.0 in 'deployment' mode
+2026-12-01T15:31:09.156+01:00 DEBUG 29528 --- [isis-server] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 26 mappings in 'requestMappingHandlerMapping'
+2026-12-01T15:31:09.181+01:00  WARN 29528 --- [isis-server] [main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-12-01T15:31:09.223+01:00 DEBUG 29528 --- [isis-server] [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-12-01T15:31:09.255+01:00  INFO 29528 --- [isis-server] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name isisUserDetailsService
+2026-12-01T15:31:09.264+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Core-UI] - Moteur Thymeleaf configuré pour accepter les templates des plugins.
+2026-12-01T15:31:09.393+01:00 DEBUG 29528 --- [isis-server] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure Or [PathPattern [/api/**]] with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-12-01T15:31:09.472+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Core-UI] Moteur de ressources statiques dynamiques PF4J initialisé.
+2026-12-01T15:31:09.479+01:00 DEBUG 29528 --- [isis-server] [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**, /plugins-assets/**] in 'resourceHandlerMapping'
+2026-12-01T15:31:09.490+01:00 DEBUG 29528 --- [isis-server] [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 2 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-12-01T15:31:09.606+01:00  INFO 29528 --- [isis-server] [main] hedulerFactoryBean$LocalSchedulerFactory : Using default implementation for ThreadExecutor
+2026-12-01T15:31:09.615+01:00  INFO 29528 --- [isis-server] [main] org.quartz.core.SchedulerSignalerImpl    : Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+2026-12-01T15:31:09.615+01:00  INFO 29528 --- [isis-server] [main] org.quartz.core.QuartzScheduler          : Quartz Scheduler v2.5.2 created.
+2026-12-01T15:31:09.615+01:00  INFO 29528 --- [isis-server] [main] org.quartz.simpl.RAMJobStore             : RAMJobStore initialized.
+2026-12-01T15:31:09.615+01:00  INFO 29528 --- [isis-server] [main] org.quartz.core.QuartzScheduler          : Scheduler meta-data: Quartz Scheduler (v2.5.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+2026-12-01T15:31:09.617+01:00  INFO 29528 --- [isis-server] [main] hedulerFactoryBean$LocalSchedulerFactory : Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+2026-12-01T15:31:09.617+01:00  INFO 29528 --- [isis-server] [main] hedulerFactoryBean$LocalSchedulerFactory : Quartz scheduler version: 2.5.2
+2026-12-01T15:31:09.617+01:00  INFO 29528 --- [isis-server] [main] org.quartz.core.QuartzScheduler          : JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@3a7c75d9
+2026-12-01T15:31:09.662+01:00  INFO 29528 --- [isis-server] [main] o.s.s.quartz.SchedulerFactoryBean        : Starting Quartz Scheduler now
+2026-12-01T15:31:09.663+01:00  INFO 29528 --- [isis-server] [main] org.quartz.core.QuartzScheduler          : Scheduler quartzScheduler_$_NON_CLUSTERED started.
+2026-12-01T15:31:09.666+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServerTests        : Started IsisServerTests in 3.613 seconds (process running for 4.413)
+2026-12-01T15:31:09.668+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : DEMARRAGE DES PLUGINS EN COURS !!!!!!!!
+2026-12-01T15:31:09.670+01:00  WARN 29528 --- [isis-server] [main] org.pf4j.AbstractPluginManager           : No 'plugins' root
+2026-12-01T15:31:09.670+01:00  INFO 29528 --- [isis-server] [main] org.pf4j.AbstractPluginManager           : No plugins
+2026-12-01T15:31:09.670+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : LES PLUGINS CORRECTEMENT DEMARREES !
+2026-12-01T15:31:09.818+01:00 DEBUG 29528 --- [isis-server] [main] org.hibernate.SQL                        : select cjm1_0.id,cjm1_0.abort,cjm1_0.actif,cjm1_0.createdAt,cjm1_0.cron_expression,cjm1_0.description,cjm1_0.job,cjm1_0.last_execution,cjm1_0.lastModif,cjm1_0.next_execution,cjm1_0.plugin_id,cjm1_0.plugin_version,cjm1_0.priority,cjm1_0.result,cjm1_0.seqnumber,cjm1_0.state,cjm1_0.stringValue from cron_job cjm1_0 where cjm1_0.actif=? offset ? rows
+2026-12-01T15:31:09.837+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : Intializing Thread Pool --------------------------
+2026-12-01T15:31:09.839+01:00 DEBUG 29528 --- [isis-server] [main] org.hibernate.SQL                        : select cjm1_0.id,cjm1_0.abort,cjm1_0.actif,cjm1_0.createdAt,cjm1_0.cron_expression,cjm1_0.description,cjm1_0.job,cjm1_0.last_execution,cjm1_0.lastModif,cjm1_0.next_execution,cjm1_0.plugin_id,cjm1_0.plugin_version,cjm1_0.priority,cjm1_0.result,cjm1_0.seqnumber,cjm1_0.state,cjm1_0.stringValue from cron_job cjm1_0 where cjm1_0.actif=? offset ? rows
+2026-12-01T15:31:09.840+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : CronJobModel fetch : []
+2026-12-01T15:31:09.841+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : 
+========== [CATALOGUE OF SPRING ROAD] ==========
+2026-12-01T15:31:09.843+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/system/general/settings]} | Associate component : com.teratech.isis.controller.SystemController#getGeneralSettings[0 args]
+2026-12-01T15:31:09.843+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/i18n/message]} | Associate component : com.teratech.isis.controller.I18NController#translate[2 args]
+2026-12-01T15:31:09.843+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/system/status]} | Associate component : com.teratech.isis.controller.SystemController#getSystemStatus[0 args]
+2026-12-01T15:31:09.843+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/actions/execute/{action}/{method}]} | Associate component : com.teratech.isis.controller.ActionsController#executePostAction[4 args]
+2026-12-01T15:31:09.843+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/actions/navigation/meta/{name}]} | Associate component : com.teratech.isis.controller.ActionsController#processNavigationMenu[2 args]
+2026-12-01T15:31:09.843+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/actions/entity/meta/{name}]} | Associate component : com.teratech.isis.controller.ActionsController#getMetaForTypeCode[2 args]
+2026-12-01T15:31:09.843+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/plugins/initialize]} | Associate component : com.teratech.isis.controller.PluginController#initialize[0 args]
+2026-12-01T15:31:09.843+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/plugins]} | Associate component : com.teratech.isis.controller.PluginController#getPlugins[1 args]
+2026-12-01T15:31:09.844+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/actions/navigation/dashboard/{name}]} | Associate component : com.teratech.isis.controller.ActionsController#processNavigationDashboard[2 args]
+2026-12-01T15:31:09.844+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/actions/dashboard/{code}]} | Associate component : com.teratech.isis.controller.ActionsController#getDashboardByCode[2 args]
+2026-12-01T15:31:09.844+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {DELETE [/api/file/delete/{file:.+}]} | Associate component : com.teratech.isis.controller.ResourceController#deleteFile[1 args]
+2026-12-01T15:31:09.844+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/actions/execute/{action}/{method}]} | Associate component : com.teratech.isis.controller.ActionsController#executeAction[3 args]
+2026-12-01T15:31:09.844+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> { [/error], produces [text/html]} | Associate component : org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController#errorHtml[2 args]
+2026-12-01T15:31:09.844+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> { [/error]} | Associate component : org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController#error[1 args]
+2026-12-01T15:31:09.845+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/i18n/values]} | Associate component : com.teratech.isis.controller.I18NController#getComboxValues[3 args]
+2026-12-01T15:31:09.845+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/plugins/refresh]} | Associate component : com.teratech.isis.controller.PluginController#refresh[0 args]
+2026-12-01T15:31:09.845+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/file/download/{file:.+}]} | Associate component : com.teratech.isis.controller.ResourceController#storeFile[1 args]
+2026-12-01T15:31:09.845+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/file/upload], consumes [multipart/form-data]} | Associate component : com.teratech.isis.controller.ResourceController#upload[2 args]
+2026-12-01T15:31:09.845+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/plugins]} | Associate component : com.teratech.isis.controller.PluginController#getAllPlugins[2 args]
+2026-12-01T15:31:09.845+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {PUT [/api/actions/execute/{action}/{method}]} | Associate component : com.teratech.isis.controller.ActionsController#executePutAction[4 args]
+2026-12-01T15:31:09.845+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/auth/login]} | Associate component : com.teratech.isis.security.AuthController#login[1 args]
+2026-12-01T15:31:09.846+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/system/user/preferences]} | Associate component : com.teratech.isis.controller.SystemController#setUserPreferences[1 args]
+2026-12-01T15:31:09.846+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/plugins/install]} | Associate component : com.teratech.isis.controller.PluginController#sayHello[2 args]
+2026-12-01T15:31:09.846+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {DELETE [/api/actions/execute/{action}/{method}]} | Associate component : com.teratech.isis.controller.ActionsController#executeDeleteAction[4 args]
+2026-12-01T15:31:09.846+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {GET [/api/docs]} | Associate component : com.teratech.isis.controller.DocsController#getDocs[0 args]
+2026-12-01T15:31:09.846+01:00  INFO 29528 --- [isis-server] [main] com.teratech.isis.IsisServer             : [Active Road] -> {POST [/api/auth/init]} | Associate component : com.teratech.isis.security.AuthController#initialze[0 args]
+2026-12-01T15:31:10.720+01:00 DEBUG 29528 --- [isis-server] [SpringApplicationShutdownHook] o.s.w.c.s.GenericWebApplicationContext   : Closing org.springframework.web.context.support.GenericWebApplicationContext@7a0f244f, started on Tue Dec 01 15:31:06 CET 2026
+2026-12-01T15:31:10.729+01:00  INFO 29528 --- [isis-server] [SpringApplicationShutdownHook] org.quartz.core.QuartzScheduler          : Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+2026-12-01T15:31:10.730+01:00  INFO 29528 --- [isis-server] [SpringApplicationShutdownHook] o.s.s.quartz.SchedulerFactoryBean        : Shutting down Quartz Scheduler
+2026-12-01T15:31:10.731+01:00  INFO 29528 --- [isis-server] [SpringApplicationShutdownHook] org.quartz.core.QuartzScheduler          : Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+2026-12-01T15:31:10.731+01:00  INFO 29528 --- [isis-server] [SpringApplicationShutdownHook] org.quartz.core.QuartzScheduler          : Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+2026-12-01T15:31:10.731+01:00  INFO 29528 --- [isis-server] [SpringApplicationShutdownHook] org.quartz.core.QuartzScheduler          : Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+2026-12-01T15:31:10.738+01:00  INFO 29528 --- [isis-server] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T15:31:10.741+01:00  INFO 29528 --- [isis-server] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-01T15:31:10.749+01:00  INFO 29528 --- [isis-server] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

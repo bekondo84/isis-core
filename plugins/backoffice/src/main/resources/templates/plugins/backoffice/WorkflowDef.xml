@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <context xmlns="http://www.isis.cm/config/isis-template"
-     xmlns:l="http://www.isis.cm/config/list-view"
-     xmlns:a="http://www.isis.cm/config/editor-area"
-     xmlns:ac="http://www.isis.cm/config/isis-actions"
-     xmlns:st="http://www.isis.cm/config/isis-states">
+         xmlns:l="http://www.isis.cm/config/list-view"
+         xmlns:a="http://www.isis.cm/config/editor-area"
+         xmlns:ac="http://www.isis.cm/config/isis-actions"
+         xmlns:st="http://www.isis.cm/config/isis-states"
+         xmlns:sh="http://www.isis.cm/config/isis-shutcut">
     <l:list-view>
         <l:list>
             <l:column qualifier="id" search="true" />
@@ -49,5 +50,66 @@
             <st:state code="LOAD" />
             <st:state code="UNLOAD" />
         </st:states>
+        <sh:shutcuts visibleWhen="[{field:'state.code', criteria:'eq', value:'LOAD'}]">
+            <sh:shutcut code="wf.sequenceflow" color="blue" type="SequenceFlowDef" viewMode="list,view" icon="Network">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.startevent"  color="blue" type="TaskDef" viewMode="list,view" icon="LogIn">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="STARTEVENT" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.endevent" color="blue" type="TaskDef" viewMode="list,view" icon="CircleCheckBig" >
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="ENDEVENT" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.userTasks" color="blue" type="TaskDef" icon="Users" viewMode="list,view">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="USERTASK" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.serviceTasks" color="blue" type="TaskDef" icon="Settings" viewMode="list,view">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="SERVICETASK" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.exclusiveGateway" color="blue" type="TaskDef" icon="GitBranch" viewMode="list,view">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="EXCLUSIVEGATEWAY" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.parallelGateway" color="blue" type="TaskDef" icon="GitFork" viewMode="list,view">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="EXCLUSIVEGATEWAY" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.timerEvent" color="blue" type="TaskDef" icon="Timer" viewMode="list,view">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="TIMEREVENT" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.intermediateCatchEvent" color="blue" type="TaskDef" icon="CirclePause" viewMode="list,view">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="INTERMEDIATECATCHEVENT" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+            <sh:shutcut code="wf.boundaryEvent" color="blue" type="TaskDef" icon="CircleAlert" viewMode="list,view">
+                <sh:filters>
+                    <sh:filter source="id" target="workflow.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="BOUNDARYEVENT" target="taskType.code" operator="eq" nature="value" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+        </sh:shutcuts>
     </a:editor-area>
 </context>
