@@ -639,6 +639,9 @@ public class MetaDataServiceImpl implements MetaDataService {
         actionData.setAskconfirmation(action.isAskconfirmation());
         actionData.setTypeCode(action.getTypeCode());
         actionData.setVisibleWhen(action.getVisibleWhen());
+        if (StringUtils.isNotBlank(action.getMessageKey())) {
+            actionData.setConfirmMessage(i18NService.getMessage(wrapper, action.getMessageKey()));
+        }
         return actionData;
     }
 

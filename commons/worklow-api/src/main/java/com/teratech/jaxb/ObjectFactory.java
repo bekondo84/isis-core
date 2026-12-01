@@ -2,31 +2,23 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.11.24 à 01:48:47 PM CET 
+// Généré le : 2026.11.30 à 11:39:02 AM CET 
 //
 
 
 package com.teratech.jaxb;
 
-import javax.xml.namespace.QName;
-
-import com.isis.generated.*;
-import com.isis.generated.Process;
-import com.isis.generated.SequenceFlow;
-import com.isis.generated.ServiceTask;
-import com.isis.generated.SignalDefinition;
-import com.isis.generated.TimerDefinition;
-import com.isis.generated.TimerEvent;
-import com.isis.generated.UserTask;
 import jakarta.xml.bind.JAXBElement;
 import jakarta.xml.bind.annotation.XmlElementDecl;
 import jakarta.xml.bind.annotation.XmlRegistry;
+
+import javax.xml.namespace.QName;
 
 
 /**
  * This object contains factory methods for each 
  * Java content interface and Java element interface 
- * generated in the com.isis.generated package. 
+ * generated in the com.teratech.jaxb package. 
  * <p>An ObjectFactory allows you to programatically 
  * construct new instances of the Java representation 
  * for XML content. The Java representation of XML 
@@ -53,18 +45,18 @@ public class ObjectFactory {
     private final static QName _ProcessSequenceFlow_QNAME = new QName("http://www.isis.cm/config/workflow", "sequenceFlow");
 
     /**
-     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: com.isis.generated
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: com.teratech.jaxb
      * 
      */
     public ObjectFactory() {
     }
 
     /**
-     * Create an instance of {@link com.isis.generated.Process }
+     * Create an instance of {@link Process }
      * 
      */
-    public com.isis.generated.Process createProcess() {
-        return new com.isis.generated.Process();
+    public Process createProcess() {
+        return new Process();
     }
 
     /**
@@ -140,7 +132,7 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link com.isis.generated.SignalDefinition }
+     * Create an instance of {@link SignalDefinition }
      * 
      */
     public SignalDefinition createSignalDefinition() {

@@ -93,11 +93,11 @@ public abstract class AbstractAction implements ActionService{
                       try {
                           return (ActionContextData) method.get().invoke(this, context);
                       } catch (Exception e) {
-                          throw new RuntimeException(e);
+                          throw new RuntimeException(e.getMessage(), e);
                       }
                   });
               } catch (RuntimeException e) {
-                  throw new Exception(e);
+                  throw new Exception(e.getMessage(), e);
               }
           } else {
               return (ActionContextData) method.get().invoke(this, context);

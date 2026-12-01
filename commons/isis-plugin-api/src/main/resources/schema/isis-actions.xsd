@@ -27,6 +27,7 @@
         <attribute name="type" type="tns:actionType" use="required" />
         <attribute name="icon" type="string" default="" />
         <attribute name="askconfirmation" type="boolean" default="false" />
+        <attribute name="messageKey" type="string" />
         <attribute name="operation"   type="operation:TypeOperation" default="none" />
         <attribute name="position" type="position:positionValueType" default="actions" />
         <attribute name="color" type="c:colorType" />

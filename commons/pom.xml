@@ -19,8 +19,8 @@
     <modules>
         <module>commondata</module>
         <module>commonservice</module>
-        <module>isis-plugin-api</module>
         <module>worklow-api</module>
+        <module>isis-plugin-api</module>
     </modules>
 
 </project>

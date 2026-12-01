@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<process xmlns="http://www.isis.cm/config/workflow"
+         id="not_startevent"
+         name="Workflow sans etat de démarrage"
+         version="1.0"
+         executable="true">
+    <startEvent id="start_event" name="Start event node" />
+    <userTask
+            id="user_id"
+            name="User task for test"
+            assignee="d.beko"
+            candidateGroup="admin"
+            dueDate="10/12/2026 10:30" />
+    <endEvent id="end_event" name="Fin du workflow" />
+    <endEvent id="end_event02" name="fin n2" />
+    <sequenceFlow id="flow_1" sourceRef="start_event" targetRef="user_id" />
+    <sequenceFlow id="flow_2" sourceRef="end_event02" targetRef="user_id" />
+    <sequenceFlow id="flow_3" sourceRef="user_id" targetRef="end_event" />
+    <sequenceFlow id="flow_4" sourceRef="user_id" targetRef="end_event02" />
+</process>

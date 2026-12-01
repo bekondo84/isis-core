@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <context xmlns="http://www.isis.cm/config/isis-template"
      xmlns:l="http://www.isis.cm/config/list-view"
-     xmlns:a="http://www.isis.cm/config/editor-area">
+     xmlns:a="http://www.isis.cm/config/editor-area"
+     xmlns:ac="http://www.isis.cm/config/isis-actions"
+     xmlns:st="http://www.isis.cm/config/isis-states">
     <l:list-view>
         <l:list>
             <l:column qualifier="id" search="true" />
             <l:column qualifier="name" search="true" />
             <l:column qualifier="version" search="true" />
+            <l:column qualifier="state" search="true" widget="manytoone" />
             <l:column qualifier="plugin" widget="manytoone" />
             <l:column qualifier="executable" widget="switch" search="true"/>
             <l:column qualifier="template"  search="true" />
@@ -22,14 +25,29 @@
                         <a:field qualifier="id" />
                         <a:field qualifier="name" />
                         <a:field qualifier="version" />
+                        <a:field qualifier="state" widget="manytoone"/>
                         <a:field qualifier="plugin" widget="manytoone" />
                         <a:field qualifier="executable" widget="switch" />
                         <a:field qualifier="template" />
                         <a:field qualifier="createdAt" widget="datetime-local" />
                         <a:field qualifier="lastModif" widget="datetime-local" />
                     </a:section>
+                    <a:section name="commons.section02" position="99" columns="2">
+                        <a:field qualifier="result" widget="textarea" editable="true" updatable="false" />
+                    </a:section>
                 </a:form>
             </a:common>
         </a:component>
+        <ac:actions>
+            <ac:action code="wf.validate.action" action="workflowDefAction" method="validate" type="execute" askconfirmation="false" color="green" position="workflow" icon="Check" visibleWhen="[{field:'state.code', criteria:'neq', value:'LOAD'}]"/>
+            <ac:action code="wf.loadion.action" action="workflowDefAction" method="load" type="execute" askconfirmation="true"  color="green" position="workflow" icon="Upload" messageKey="wf_load_alert" visibleWhen="[{field:'state.code', criteria:'neq', value:'LOAD'}]"/>
+            <ac:action code="wf.unload.action" action="workflowDefAction" method="unload" type="execute" askconfirmation="true" color="danger" position="workflow" icon="Trash" messageKey="wf_unload_alert" visibleWhen="[{field:'state.code', criteria:'eq', value:'LOAD'}]"/>
+        </ac:actions>
+        <st:states field="state.code">
+            <st:state code="INVALID" />
+            <st:state code="VALID" />
+            <st:state code="LOAD" />
+            <st:state code="UNLOAD" />
+        </st:states>
     </a:editor-area>
 </context>

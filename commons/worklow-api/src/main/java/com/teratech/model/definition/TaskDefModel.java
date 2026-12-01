@@ -42,6 +42,14 @@ public class TaskDefModel extends AbstractItem {
     public TaskDefModel() {
     }
 
+    public TaskDefModel(String id) {
+        this.id = id;
+    }
+
+    public TaskDefModel(String id, String name) {
+        this.id = id;
+        this.name = name;
+    }
     public String getId() {
         return id;
     }

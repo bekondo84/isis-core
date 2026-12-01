@@ -9,7 +9,11 @@ public class SequenceFlowDefModel extends AbstractItem {
 
     @Id
     protected String id;
+    @ManyToOne
+    @JoinColumn(name = "sourceRef")
     protected TaskDefModel sourceRef;
+    @ManyToOne
+    @JoinColumn(name = "targetRef")
     protected TaskDefModel targetRef;
     protected String condition ;
     protected boolean standard;
@@ -80,6 +84,16 @@ public class SequenceFlowDefModel extends AbstractItem {
     public SequenceFlowDefModel setWorkflow(WorkflowDefModel workflow) {
         this.workflow = workflow;
         return this;
+    }
+
+    @Override
+    public String toString() {
+        return "SequenceFlowDefModel{" +
+                "id='" + id + '\'' +
+                ", condition='" + condition + '\'' +
+                ", standard=" + standard +
+                ", stringValue='" + stringValue + '\'' +
+                '}';
     }
 
     @Override

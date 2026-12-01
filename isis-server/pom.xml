@@ -90,14 +90,6 @@
 			<artifactId>drools-engine</artifactId>
 			<version>8.44.0.Final</version>
 		</dependency>
-
-		<dependency>
-			<groupId>com.teratech</groupId>
-			<artifactId>commondata</artifactId>
-			<version>1.0-SNAPSHOT</version>
-			<scope>runtime</scope>
-		</dependency>
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
@@ -119,6 +111,12 @@
 		<dependency>
 			<groupId>com.teratech</groupId>
 			<artifactId>isis-plugin-api</artifactId>
+			<version>1.0-SNAPSHOT</version>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.teratech</groupId>
+			<artifactId>commonservice</artifactId>
 			<version>1.0-SNAPSHOT</version>
 			<scope>compile</scope>
 		</dependency>
@@ -151,12 +149,6 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>com.teratech</groupId>
-			<artifactId>commonservice</artifactId>
-			<version>1.0-SNAPSHOT</version>
-			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>io.github.classgraph</groupId>

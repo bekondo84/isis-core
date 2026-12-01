@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<bindings version="3.0" xmlns="https://jakarta.ee/xml/ns/jaxb">
+  <!--
+
+Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
+Voir https://eclipse-ee4j.github.io/jaxb-ri 
+Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
+Généré le : 2026.11.30 à 11:34:51 AM CET 
+
+  -->
+  <bindings scd="x-schema::tns" xmlns:tns="http://www.isis.cm/config/workflow">
+    <schemaBindings map="false">
+      <package name="com.teratech.jaxb"/>
+    </schemaBindings>
+    <bindings scd="~tns:Process">
+      <class ref="com.teratech.jaxb.Process"/>
+    </bindings>
+    <bindings scd="~tns:Node">
+      <class ref="com.teratech.jaxb.Node"/>
+    </bindings>
+    <bindings scd="~tns:UserTask">
+      <class ref="com.teratech.jaxb.UserTask"/>
+    </bindings>
+    <bindings scd="~tns:ServiceTask">
+      <class ref="com.teratech.jaxb.ServiceTask"/>
+    </bindings>
+    <bindings scd="~tns:Gateway">
+      <class ref="com.teratech.jaxb.Gateway"/>
+    </bindings>
+    <bindings scd="~tns:TimerEvent">
+      <class ref="com.teratech.jaxb.TimerEvent"/>
+    </bindings>
+    <bindings scd="~tns:IntermediateCatchEvent">
+      <class ref="com.teratech.jaxb.IntermediateCatchEvent"/>
+    </bindings>
+    <bindings scd="~tns:BoundaryEvent">
+      <class ref="com.teratech.jaxb.BoundaryEvent"/>
+    </bindings>
+    <bindings scd="~tns:TimerDefinition">
+      <class ref="com.teratech.jaxb.TimerDefinition"/>
+    </bindings>
+    <bindings scd="~tns:MessageDefinition">
+      <class ref="com.teratech.jaxb.MessageDefinition"/>
+    </bindings>
+    <bindings scd="~tns:SignalDefinition">
+      <class ref="com.teratech.jaxb.SignalDefinition"/>
+    </bindings>
+    <bindings scd="~tns:SequenceFlow">
+      <class ref="com.teratech.jaxb.SequenceFlow"/>
+    </bindings>
+    <bindings scd="~tns:ExtensionElements">
+      <class ref="com.teratech.jaxb.ExtensionElements"/>
+    </bindings>
+  </bindings>
+</bindings>
+

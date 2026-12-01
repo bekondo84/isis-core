@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<process xmlns="http://www.isis.cm/config/workflow"
+         id="many_startevent"
+         name="Workflow avec plusieurs not de demarrage"
+         version="1.0"
+         executable="true">
+    <startEvent id="start_event_01" name="Premier noeud de démrrage" />
+    <startEvent id="start_event_02" name="Deuxième noeud de démrrage" />
+    <userTask
+            id="user_id"
+            name="User task for test"
+            assignee="d.beko"
+            candidateGroup="admin"
+            dueDate="10/12/2026 10:30" />
+    <endEvent id="end_event" name="Fin du workflow" />
+    <sequenceFlow id="flow_1" sourceRef="start_event_01" targetRef="user_id" />
+    <sequenceFlow id="flow_2" sourceRef="user_id" targetRef="end_event" />
+</process>

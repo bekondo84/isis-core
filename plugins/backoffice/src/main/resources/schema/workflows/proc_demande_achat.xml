@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<process xmlns="http://www.isis.cm/config/workflow"
+         xmlns:ext="http://www.isis.cm/config/workflow"
+         id="proc_demande_achat"
+         name="Processus de validation de demande d'achat"
+         version="1.0"
+         executable="true">
+
+    <!-- Événement de démarrage -->
+    <startEvent id="start_1" name="Début de la demande" />
+
+    <!-- Tâche utilisateur -->
+    <userTask id="task_validation_manager"
+              name="Valider la demande par le manager"
+              assignee="j.mbarga"
+              candidateGroup="managers_achats"
+              dueDate="2026-12-05T17:00:00Z"/>
+
+    <!-- Événement limite (boundaryEvent) attaché à la tâche utilisateur -->
+    <boundaryEvent id="boundary_relance_1"
+                   name="Délai de validation dépassé"
+                   attachedToRef="task_validation_manager"
+                   cancelActivity="false">
+        <timerEventDefinition>
+            <timeDuration>P2D</timeDuration>
+        </timerEventDefinition>
+    </boundaryEvent>
+
+    <!-- Passerelle exclusive -->
+    <exclusiveGateway id="gw_decision" name="Décision de validation"/>
+
+    <!-- Événement intermédiaire de capture (message) -->
+    <intermediateCatchEvent id="catch_confirmation_budget"
+                            name="Attente confirmation budgétaire">
+        <messageEventDefinition messageRef="MSG_BUDGET_CONFIRMED"
+                                correlationKey="demandeId"/>
+    </intermediateCatchEvent>
+
+    <!-- Tâche de service -->
+    <serviceTask id="srv_generer_bon_commande"
+                 name="Générer le bon de commande"
+                 handler="com.isis.cm.workflow.handlers.GeneratePurchaseOrderHandler"
+                 async="true"
+                 retryCount="3"/>
+
+    <!-- Tâche de service de rejet -->
+    <serviceTask id="srv_notifier_rejet"
+                 name="Notifier le rejet au demandeur"
+                 handler="com.isis.cm.workflow.handlers.NotifyRejectionHandler"
+                 async="false"
+                 retryCount="2"/>
+
+    <!-- Événement temporisé (exemple d'utilisation de timerEvent) -->
+    <timerEvent id="timer_archivage" name="Pause avant archivage">
+        <timeCycle>R3/PT10M</timeCycle>
+    </timerEvent>
+
+    <!-- Événement de fin -->
+    <endEvent id="end_approuve" name="Demande approuvée"/>
+    <endEvent id="end_rejete" name="Demande rejetée"/>
+
+    <!-- Flux de séquence -->
+    <sequenceFlow id="flow_1"
+                  sourceRef="start_1"
+                  targetRef="task_validation_manager"/>
+
+    <sequenceFlow id="flow_2"
+                  sourceRef="task_validation_manager"
+                  targetRef="gw_decision"/>
+
+    <sequenceFlow id="flow_3_approuve"
+                  sourceRef="gw_decision"
+                  targetRef="catch_confirmation_budget"
+                  condition="${approved == true}"/>
+
+    <sequenceFlow id="flow_3_rejete"
+                  sourceRef="gw_decision"
+                  targetRef="srv_notifier_rejet"
+                  default="true"/>
+
+    <sequenceFlow id="flow_4"
+                  sourceRef="catch_confirmation_budget"
+                  targetRef="srv_generer_bon_commande"/>
+
+    <sequenceFlow id="flow_5"
+                  sourceRef="srv_generer_bon_commande"
+                  targetRef="timer_archivage"/>
+
+    <sequenceFlow id="flow_6"
+                  sourceRef="timer_archivage"
+                  targetRef="end_approuve"/>
+
+    <sequenceFlow id="flow_7"
+                  sourceRef="srv_notifier_rejet"
+                  targetRef="end_rejete"/>
+
+</process>

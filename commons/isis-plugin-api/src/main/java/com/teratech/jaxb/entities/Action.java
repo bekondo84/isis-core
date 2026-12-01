@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.11.28 à 01:20:18 PM CET 
+// Généré le : 2026.11.28 à 02:28:15 PM CET 
 //
 
 
@@ -29,6 +29,7 @@ import jakarta.xml.bind.annotation.XmlType;
  *       &lt;attribute name="type" use="required" type="{http://www.isis.cm/config/isis-actions}actionType" /&gt;
  *       &lt;attribute name="icon" type="{http://www.w3.org/2001/XMLSchema}string" default="" /&gt;
  *       &lt;attribute name="askconfirmation" type="{http://www.w3.org/2001/XMLSchema}boolean" default="false" /&gt;
+ *       &lt;attribute name="messageKey" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
  *       &lt;attribute name="operation" type="{http://www.isis.cm/config/isis-typeoperation}TypeOperation" default="none" /&gt;
  *       &lt;attribute name="position" type="{http://www.isis.cm/config/isis-positionvalue}positionValueType" default="actions" /&gt;
  *       &lt;attribute name="color" type="{http://www.isis.cm/config/isis-color}colorType" /&gt;
@@ -57,6 +58,8 @@ public class Action {
     protected String icon;
     @XmlAttribute(name = "askconfirmation")
     protected Boolean askconfirmation;
+    @XmlAttribute(name = "messageKey")
+    protected String messageKey;
     @XmlAttribute(name = "operation")
     protected TypeOperation operation;
     @XmlAttribute(name = "position")
@@ -218,6 +221,30 @@ public class Action {
      */
     public void setAskconfirmation(Boolean value) {
         this.askconfirmation = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété messageKey.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getMessageKey() {
+        return messageKey;
+    }
+
+    /**
+     * Définit la valeur de la propriété messageKey.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setMessageKey(String value) {
+        this.messageKey = value;
     }
 
     /**

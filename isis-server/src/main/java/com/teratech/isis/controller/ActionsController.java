@@ -13,6 +13,7 @@ import com.teratech.services.MetaDataService;
 import com.teratech.utils.ApplicationConstans;
 import com.teratech.utils.ApplicationConstans.Actions;
 import jakarta.xml.bind.JAXBException;
+import org.apache.commons.lang.exception.ExceptionUtils;
 import org.pf4j.PluginManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -208,12 +209,14 @@ public class ActionsController {
         } catch (ApplicationException e) {
             throw e;
         }catch (Exception e) {
-            Throwable cause = e;
-            if (e instanceof InvocationTargetException && e.getCause() != null) {
+            Throwable cause = ExceptionUtils.getRootCause(e);
+            /*if (e instanceof InvocationTargetException && e.getCause() != null) {
                 cause = e.getCause();
-            }
+            }*/
             String message = cause.getMessage();
-
+            if (cause instanceof ApplicationException) {
+                throw  (ApplicationException) cause;
+            }
             throw new ApplicationException("500", message, e);
         }
     }

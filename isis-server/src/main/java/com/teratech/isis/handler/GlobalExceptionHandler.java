@@ -3,6 +3,7 @@ package com.teratech.isis.handler;
 
 import com.teratech.exceptions.ApplicationException;
 import io.jsonwebtoken.ExpiredJwtException;
+import org.apache.commons.lang.exception.ExceptionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -11,14 +12,27 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
 
+import java.lang.reflect.InvocationTargetException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
     private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+
+    @ExceptionHandler(InvocationTargetException.class)
+    public ResponseEntity<ErrorResponse> handleInvocationTargetException(InvocationTargetException e, WebRequest request) {
+         Throwable cause = e.getCause();
+         if (cause instanceof ApplicationException) {
+             return handleApplicationException((ApplicationException) cause, request);
+         }  else {
+             return  handleException((Exception) cause, request);
+         }
+    }
 
     @ExceptionHandler(ApplicationException.class)
     public ResponseEntity<ErrorResponse> handleApplicationException(ApplicationException e, WebRequest request) {
@@ -35,8 +49,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleException(Exception e, WebRequest request) {
        // LOG.info("Inside Exception handler");
+        Throwable cause = ExceptionUtils.getRootCause(e);
+        if (cause instanceof ApplicationException) {
+            return handleApplicationException((ApplicationException) cause, request);
+        }
         ErrorResponse error = new ErrorResponse().setDate(LocalDateTime.now())
-                .setMessage(e.getMessage())
+                .setMessage(Objects.nonNull(cause) ? cause.getMessage() : e.getMessage())
                 .setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value())
                 .setErroCode(Exception.class.getName());
 

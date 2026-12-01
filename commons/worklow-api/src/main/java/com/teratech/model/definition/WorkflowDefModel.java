@@ -14,12 +14,19 @@ public  class WorkflowDefModel extends AbstractItem
 	protected String version;
 	protected boolean executable;
 	protected String template;
+	//Contain the result of user action
+	protected String result;
+
 	@ManyToOne
 	@JoinColumns({
 			@JoinColumn(name = "plugin_id", referencedColumnName = "id"),
 			@JoinColumn(name = "version_id", referencedColumnName = "version")
 	})
 	protected PluginModel plugin;
+
+	@ManyToOne
+	@JoinColumn(name = "state", referencedColumnName = "code")
+	protected WorkflowDefState state;
 
 	public WorkflowDefModel() {
 	}
@@ -76,6 +83,23 @@ public  class WorkflowDefModel extends AbstractItem
 	public WorkflowDefModel setPlugin(PluginModel plugin) {
 		this.plugin = plugin;
 		return this;
+	}
+
+	public WorkflowDefState getState() {
+		return state;
+	}
+
+	public WorkflowDefModel setState(WorkflowDefState state) {
+		this.state = state;
+		return this;
+	}
+
+	public String getResult() {
+		return result;
+	}
+
+	public void setResult(String result) {
+		this.result = result;
 	}
 
 	@Override

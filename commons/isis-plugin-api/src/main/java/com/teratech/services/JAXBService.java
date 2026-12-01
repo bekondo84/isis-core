@@ -3,15 +3,16 @@ package com.teratech.services;
 import com.teratech.jaxb.entities.*;
 import com.teratech.utils.ApplicationConstans;
 import jakarta.xml.bind.JAXBContext;
+import jakarta.xml.bind.JAXBElement;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Unmarshaller;
 import org.apache.commons.lang.StringUtils;
 import org.pf4j.PluginWrapper;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.Objects;
+import com.teratech.jaxb.Process;
 
 import static com.teratech.utils.ApplicationConstans.CMS.*;
 
@@ -37,7 +38,7 @@ public interface JAXBService {
         final String pluginDir = Objects.nonNull(wrapper)? wrapper.getPluginId().toLowerCase():"";
         File targetFile = new File(System.getProperty("user.dir")+File.separator+"templates"+File.separator+pluginDir+File.separator+template);
         //InputStream inputStream =  null;//pluginClassLoader.getResourceAsStream(ApplicationConstans.CMS.SCHEMA_TEMPLATE_XML +template);
-        System.out.println(String.format("InputStream :::::::::::::::::::::::::::::: %s ::::::::: %s", System.getProperty("user.dir"), targetFile));
+        //System.out.println(String.format("InputStream :::::::::::::::::::::::::::::: %s ::::::::: %s", System.getProperty("user.dir"), targetFile));
 
         if (Objects.isNull(targetFile) || !targetFile.exists())
             return null;
@@ -59,6 +60,31 @@ public interface JAXBService {
         JAXBContext context = JAXBContext.newInstance(ExplorerTree.class);
         Unmarshaller unmarshaller = context.createUnmarshaller();
         return (ExplorerTree) unmarshaller.unmarshal(inputStream);
+    }
+
+    /**
+     *
+     * @param wrapper
+     * @param processDefFile
+     * @return
+     * @throws JAXBException
+     */
+    default com.teratech.jaxb.Process getProcessFromResources(PluginWrapper wrapper, String processDefFile) throws JAXBException {
+        final String processFilePath = "schema/workflows/"+processDefFile;
+        ClassLoader pluginClassLoader = wrapper.getPluginClassLoader();
+        //System.out.println(String.format("Loading process from %s", pluginClassLoader));
+        InputStream inputStream = pluginClassLoader.getResourceAsStream(processFilePath);
+        if (Objects.isNull(inputStream)) {
+            throw new JAXBException("No workflow definition found for "+processDefFile);
+        }
+        JAXBContext context = JAXBContext.newInstance(Process.class);
+        Unmarshaller unmarshaller = context.createUnmarshaller();
+        Object unmarshaled = unmarshaller.unmarshal(inputStream);
+        if (unmarshaled instanceof JAXBElement<?> element) {
+            return (com.teratech.jaxb.Process) element.getValue();
+        } else {
+            return  (com.teratech.jaxb.Process) unmarshaled;
+        }
     }
     /**
      *

@@ -78,14 +78,14 @@
 
                     <!-- package généré -->
                     <packageName>
-                        com.isis.generated
+                        com.teratech.jaxb
                     </packageName>
 
                     <!-- output -->
                     <outputDirectory>
                         ${project.build.directory}/generated-sources/jaxb
                     </outputDirectory>
-
+                    <skipXjc>true</skipXjc>
                 </configuration>
 
             </plugin>

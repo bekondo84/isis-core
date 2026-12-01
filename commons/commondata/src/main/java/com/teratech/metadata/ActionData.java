@@ -19,7 +19,7 @@ public class ActionData implements Serializable {
     private boolean askconfirmation;
     private String typeCode;
     private String visibleWhen;
-
+    private String confirmMessage;
 
 
     public ActionData() {
@@ -134,6 +134,15 @@ public class ActionData implements Serializable {
 
     public ActionData setVisibleWhen(String visibleWhen) {
         this.visibleWhen = visibleWhen;
+        return this;
+    }
+
+    public String getConfirmMessage() {
+        return confirmMessage;
+    }
+
+    public ActionData setConfirmMessage(String confirmMessage) {
+        this.confirmMessage = confirmMessage;
         return this;
     }
 

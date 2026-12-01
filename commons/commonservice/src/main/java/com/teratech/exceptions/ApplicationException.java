@@ -3,6 +3,12 @@ package com.teratech.exceptions;
 import java.security.PrivilegedActionException;
 
 public class ApplicationException extends Exception {
+    public static final String OK = "200";
+    public static final String NO_CONTENT = "204";
+    public static final String NOT_FOUND = "404";
+    public static final String INTERNAL_SERVER_ERROR = "500";
+    public static final String NOT_IMPLEMENTED = "501";
+    public static final String NOT_ACCEPTABLE = "502";
 
     private String code ;
 

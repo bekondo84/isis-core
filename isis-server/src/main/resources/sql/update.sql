@@ -13,6 +13,9 @@ INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createda
 VALUES ('settingsAction', 'gestion des configurations', 'settingsAction', null, null, NOW(), 'settingsAction');
 INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createdat,stringvalue)
 VALUES ('backofficeDashboardAction', 'Gestion du dashboard du backoffice', 'backofficeDashboardAction', null, null, NOW(), 'backofficeDashboardAction');
+INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createdat,stringvalue)
+VALUES ('workflowDefAction', 'Valider le schema du workflow', 'workflowDefAction', null, null, NOW(), 'workflowDefAction');
+
 
 
 ----Ccron_state
@@ -90,6 +93,15 @@ INSERT INTO adm_plugin_state (code, description, createdat, stringvalue)
 VALUES ('UNINSTALL', 'Non installé', now(), 'Non installé');
 INSERT INTO adm_plugin_state (code, description, createdat, stringvalue)
 VALUES ('INSTALL', 'Installé', now(), 'Installé');
+-------------------Workflow definition status -----
+INSERT INTO adm_wfdef_state (code, description, createdAt, stringvalue)
+VALUES ('INVALID', 'Validation échouée', now(), 'Validation échouée');
+INSERT INTO adm_wfdef_state (code, description, createdAt, stringvalue)
+VALUES ('VALID', 'Validé', now(), 'Validé');
+INSERT INTO adm_wfdef_state (code, description, createdAt, stringvalue)
+VALUES ('LOAD', 'Chargé', now(), 'Chargé');
+INSERT INTO adm_wfdef_state (code, description, createdAt, stringvalue)
+VALUES ('UNLOAD', 'Non Chargé', now(), 'Non Chargé');
 ------Settings-------------
 INSERT INTO adm_settings (key, value, name, type, createdat, stringvalue)
 VALUES ('PAGE_SIZE', '10', 'Pagination: taille des pages', '1', NOW(), 'PAGE_SIZE');
