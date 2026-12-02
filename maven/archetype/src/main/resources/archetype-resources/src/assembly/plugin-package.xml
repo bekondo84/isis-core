@@ -1,0 +1,42 @@
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+
+    <!-- Suffixe ajouté au nom du fichier généré (ex: mon-plugin-1.0-SNAPSHOT-package.zip) -->
+    <id>package</id>
+
+    <formats>
+        <format>zip</format>
+    </formats>
+
+    <!-- Évite de créer un dossier racine supplémentaire dans le zip -->
+    <includeBaseDirectory>false</includeBaseDirectory>
+
+    <fileSets>
+        <!-- 1. Inclure le JAR généré dans target/ à la racine du ZIP -->
+        <fileSet>
+            <directory>${project.build.directory}</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>${project.build.finalName}.jar</include>
+            </includes>
+        </fileSet>
+
+        <!-- 2. Inclure le contenu de src/main/resources/templates dans un dossier templates/ -->
+        <fileSet>
+            <directory>${project.basedir}/src/main/resources/templates</directory>
+            <outputDirectory>/templates</outputDirectory>
+            <includes>
+                <include>**/*</include>
+            </includes>
+        </fileSet>
+        <!-- 3. Inclure le fichier resources/schema/plugin.xml-->
+        <fileSet>
+            <directory>${project.basedir}/src/main/resources/schema</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>plugin.xml</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+</assembly>

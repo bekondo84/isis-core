@@ -95,5 +95,40 @@
     <build>
         <finalName>${artifactId}</finalName>
     </build>
+    <profiles>
+        <profile>
+            <id>zip-package</id>
+            <activation>
+                <property>
+                    <name>packageZip</name>
+                </property>
+            </activation>
 
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-assembly-plugin</artifactId>
+                        <version>3.7.1</version>
+                        <configuration>
+                            <descriptors>
+                                <descriptor>src/assembly/plugin-package.xml</descriptor>
+                            </descriptors>
+                            <!-- Optionnel : évite d'attacher le zip au déploiement Maven si non voulu -->
+                            <attach>false</attach>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>make-plugin-zip</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>single</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
