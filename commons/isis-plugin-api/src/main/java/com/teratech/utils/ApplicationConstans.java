@@ -26,10 +26,33 @@ public class ApplicationConstans {
         public static final String NBREOFITEMS ="nbreofitems";
         public static final String STATUS = "status";
         public static final String PAGESIZE = "pageSize";
+        public static final String RETURN_MESSAGE = "return_message";
+        public static final String RETURN_MESSAGE_TYPE = "return_message_type";
     }
 
     public static class Security {
         public static final String USER_APPLI_ROLE ="USER";
         public static final String BATCH_USER="deamon";
     }
+
+    public static class Plugins {
+        public static final String TODEPLOY_DIR_NAME = "todeploy";
+    }
+
+    public enum  ReturnMessageType {
+        INFO ("info"),
+        WARNING ("warning"),
+        ERROR ("error");
+        private String name ;
+
+        private ReturnMessageType(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String toString() {
+            return name;
+        }
+    }
+
 }

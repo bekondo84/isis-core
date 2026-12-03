@@ -1,7 +1,9 @@
 package com.teratech.isis.services.impl;
 
+import com.google.common.io.Files;
 import com.teratech.beans.PluginCategoryData;
 import com.teratech.beans.PluginData;
+import com.teratech.dao.PersistenceManager;
 import com.teratech.exceptions.ApplicationException;
 import com.teratech.exceptions.ModelServiceException;
 import com.teratech.dao.FlexibleSearch;
@@ -10,19 +12,27 @@ import com.teratech.extensions.ServiceExtensionPoint;
 import com.teratech.isis.dao.PluginDao;
 import com.teratech.isis.popultor.PluginJAXBPopulator;
 import com.teratech.isis.popultor.PluginPopulator;
+import com.teratech.isis.utils.ZipPackageUtils;
 import com.teratech.model.PluginCategoryModel;
 import com.teratech.model.PluginModel;
+import com.teratech.model.PluginStateModel;
+import com.teratech.services.I18NService;
 import com.teratech.services.MenuNodeService;
 import com.teratech.services.PluginService;
 import com.teratech.jaxb.entities.Plugin;
 import com.teratech.services.JAXBService;
 import com.teratech.services.impl.JAXBServiceImpl;
 import com.teratech.tools.persistence.RestrictionsContainer;
+import com.teratech.utils.ApplicationConstans;
+import com.teratech.utils.ApplicationConstans.Plugins;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.ScanResult;
 import jakarta.transaction.Transactional;
 import jakarta.xml.bind.JAXBException;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang.StringUtils;
+import org.apache.tools.zip.ZipUtil;
 import org.pf4j.PluginManager;
 import org.pf4j.PluginState;
 import org.pf4j.PluginWrapper;
@@ -30,14 +40,24 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.nio.file.Path;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.zip.ZipFile;
+
+import static com.teratech.exceptions.ApplicationException.NO_CONTENT;
 
 @Service
 public class PluginServiceImpl implements PluginService {
 
+    public static final String PATTERN_STR = "^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*-package\\.zip$";
+    private static final Pattern PATTERN = Pattern.compile(PATTERN_STR);
     private final PluginManager pluginManager;
     private final PluginDao pluginDao;
     private final PluginJAXBPopulator pluginJAXBPopulator;
@@ -45,18 +65,23 @@ public class PluginServiceImpl implements PluginService {
     private final MenuNodeService menuNodeService;
     private final PluginPopulator pluginPopulator;
     private JAXBService jaxbService = new JAXBServiceImpl();
+    private final I18NService i18NService;
+    private final PersistenceManager  persistenceManager;
+
     /**
      *
      * @param pluginManager
      */
     @Autowired
-    public PluginServiceImpl(PluginManager pluginManager, PluginDao pluginDao, PluginJAXBPopulator pluginJAXBPopulator, FlexibleSearch flexibleSearch, MenuNodeService menuNodeService, PluginPopulator pluginPopulator) {
+    public PluginServiceImpl(PluginManager pluginManager, PluginDao pluginDao, PluginJAXBPopulator pluginJAXBPopulator, FlexibleSearch flexibleSearch, MenuNodeService menuNodeService, PluginPopulator pluginPopulator, I18NService i18NService, PersistenceManager persistenceManager) {
         this.pluginManager = pluginManager;
         this.pluginDao = pluginDao;
         this.pluginJAXBPopulator = pluginJAXBPopulator;
         this.flexibleSearch = flexibleSearch;
         this.menuNodeService = menuNodeService;
         this.pluginPopulator = pluginPopulator;
+        this.i18NService = i18NService;
+        this.persistenceManager = persistenceManager;
     }
 
     /**
@@ -164,6 +189,81 @@ public class PluginServiceImpl implements PluginService {
         PluginExtensionPoint extensionPoint = pluginExtensionPoints.get(0);
 
         return extensionPoint.uninstall(pluginManager.getPlugin(pluginId));
+    }
+
+    @Override
+    public boolean install(PluginModel plugin) throws Exception {
+        File tmpDir = new File("tmp");
+        if (!tmpDir.exists()) {
+            tmpDir.mkdirs();
+        }
+        //zipPackage
+        String targetDir = "tmp".concat(File.separator).concat(plugin.getId());
+        File targetDirFile = new File(targetDir);
+        String pluginPackage = "todeploy".concat(File.separator).concat(plugin.getId() + "-package.zip");
+        File pluginPackageFile = new File(pluginPackage);
+        String sqlFilesDir = "tmp".concat(File.separator).concat(plugin.getId()).concat(File.separator).concat("sql");
+
+        if (!pluginPackageFile.exists()) {
+            throw new FileNotFoundException(String.format("%s not found", pluginPackage));
+        }
+        if (!targetDirFile.exists()) {
+            targetDirFile.mkdirs();
+        }
+
+        try {
+            ZipPackageUtils.unzip(pluginPackageFile, targetDirFile);
+            //Change the extension to .deploying so no one else can start install
+            ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.DEPLOYING);
+            //Copy plugin jar file and templates files
+            ZipPackageUtils.copyTemplatesFiles(plugin, tmpDir);
+
+            stopAndUnloadPlugin(plugin);
+
+            ZipPackageUtils.copyPluginJarFile(plugin, tmpDir);
+            //Change the state of the plugin to INSTALL
+            plugin.setState(flexibleSearch.find(PluginStateModel.INSTALL));
+            persistenceManager.save(plugin);
+            //Execute SQL script for creation and modification
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir), persistenceManager);
+            //Start de plugin
+            pluginManager.loadPlugin(Path.of("plugins", plugin.getId() + ".jar"));
+            pluginManager.startPlugin(plugin.getId());
+            //Mark the zipPackage as deployed
+            pluginPackageFile = new File("todeploy".concat(File.separator).concat(plugin.getId() + "-package.deploying"));
+            if (pluginPackageFile.exists()) {
+                ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.DEPLOYED);
+            }
+
+            return true;
+        } catch (Exception e) {
+            pluginPackageFile = new File("todeploy".concat(File.separator).concat(plugin.getId() + "-package.deploying"));
+
+            if (pluginPackageFile.exists()) {
+                ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.ZIP);
+            }
+            //Remove .jar file and unload the plugin
+            stopAndUnloadPlugin(plugin);
+            File pluginJarFile = new File("plugins".concat(File.separator).concat(plugin.getId()).concat("jar"));
+            if (pluginJarFile.exists()) {
+                FileUtils.delete(pluginJarFile);
+            }
+            //Delete plugin template rpository
+            File templateDir = new File("templates".concat(File.separator).concat(plugin.getId()));
+            FileUtils.deleteDirectory(templateDir);
+
+            throw e;
+        } finally {
+            //Clean tmp plugin dir
+            FileUtils.deleteDirectory(targetDirFile);
+        }
+    }
+
+    private void stopAndUnloadPlugin(PluginModel plugin) {
+        if (pluginManager.getPluginClassLoader(plugin.getId()) != null) {
+            pluginManager.stopPlugin(plugin.getId());
+            pluginManager.unloadPlugin(plugin.getId());
+        }
     }
 
     /**
@@ -280,7 +380,7 @@ public class PluginServiceImpl implements PluginService {
             PluginModel pluginModel = flexibleSearch.find(new PluginModel(pluginId, pluginWrapper.getDescriptor().getVersion()));
 
             if (Objects.isNull(pluginModel)) {
-                throw new ApplicationException("204", String.format("Plugin with id %s not found", pluginId));
+                throw new ApplicationException(NO_CONTENT, String.format("Plugin with id %s not found", pluginId));
             }
 
             final PluginData pluginData = new PluginData();
@@ -291,6 +391,43 @@ public class PluginServiceImpl implements PluginService {
               throw new ModelServiceException(e);
         }
         
+    }
+
+    @Override
+    public String actualize() throws Exception {
+          final File todeployDir = new File(System.getProperty("user.dir")+File.separator+ Plugins.TODEPLOY_DIR_NAME);
+          if (!todeployDir.exists()) {
+              todeployDir.mkdirs();
+          }
+          List<File> avaliableArchives =  FileUtils.listFiles(todeployDir, new String[] {"zip"}, false).stream()
+                  .filter(file -> PATTERN.matcher(file.getName()).matches()).toList();
+
+          if ( CollectionUtils.isEmpty(avaliableArchives)) {
+              return i18NService.getMessage("no.plugins.found.msge");
+          }
+          int discoverPlugins = 0 ;
+          for (File avaliableArchive : avaliableArchives) {
+              String pluginId = avaliableArchive.getName().substring(0, avaliableArchive.getName().length() - "-package.zip".length());
+              //Save new plugin by reading ZipPackage metadata
+              PluginModel plugin = new PluginModel();
+              ZipPackageUtils.fillPlugin(plugin, avaliableArchive);
+              plugin.setId(pluginId);
+
+              if (StringUtils.isEmpty(plugin.getVersion())) {
+                  throw new ApplicationException(ApplicationException.INTERNAL_SERVER_ERROR, String.format(i18NService.getMessage("plugin.version.empty"), avaliableArchive.getName()));
+              }
+              RestrictionsContainer container = new RestrictionsContainer();
+              container.addEq("id", pluginId);
+              boolean allreadyDiscovey = flexibleSearch.count(PluginModel.class, container) > 0;
+              if (allreadyDiscovey) {
+                  continue;
+              }
+              plugin.setState(flexibleSearch.find(PluginStateModel.AVAILABLE));
+              pluginDao.saveORUpdate(plugin);
+              discoverPlugins += 1;
+          }
+
+          return String.format(i18NService.getMessage("plugins.discovered.successfully"), discoverPlugins);
     }
 
     /**

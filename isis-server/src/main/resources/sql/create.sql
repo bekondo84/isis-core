@@ -78,6 +78,7 @@ CREATE TABLE IF NOT EXISTS  adm_plugin (
    icon VARCHAR (255) NOT NULL,
    color VARCHAR (50) NOT NULL,
     state VARCHAR (255),
+    author VARCHAR (255),
    sequence SMALLINT,
    autoinstall BOOLEAN DEFAULT 'false',
    summary VARCHAR(255),

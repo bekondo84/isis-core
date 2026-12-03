@@ -13,6 +13,7 @@ public class PluginStateModel extends AbstractItem {
     public static final PluginStateModel UNINSTALL = new PluginStateModel("UNINSTALL");
     public static final PluginStateModel INSTALL = new PluginStateModel("INSTALL");
 
+
     @Id
     private String code;
     private String description;

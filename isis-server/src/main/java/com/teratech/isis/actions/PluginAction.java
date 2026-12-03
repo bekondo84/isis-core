@@ -14,12 +14,14 @@ import com.teratech.model.cms.ActionType;
 import com.teratech.services.MenuNodeService;
 import com.teratech.services.PluginService;
 import com.teratech.services.UserService;
+import com.teratech.utils.ApplicationConstans;
 import jakarta.xml.bind.JAXBException;
 import org.apache.commons.lang.StringUtils;
 import org.pf4j.PluginManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.ObjectMapper;
 
@@ -187,5 +189,33 @@ public class PluginAction extends AbstractAction {
             throw new ApplicationException("500", ex);
         }
 
+    }
+
+    @Transactional
+    @ActionMethod(value = "fetch-plugins",  scope = ActionType.POST)
+    public ActionContextData getPlugin (ActionContextData context) throws Exception {
+         String userMessage = pluginService.actualize();
+
+         if (StringUtils.isNotBlank(userMessage)) {
+             context.put(RETURN_MESSAGE, userMessage);
+             context.put(RETURN_MESSAGE_TYPE,ApplicationConstans.ReturnMessageType.INFO.toString());
+         }
+        return context;
+    }
+
+    @Transactional
+    @ActionMethod(value = "install-plugin", scope = ActionType.POST)
+    public ActionContextData installPlugin(ActionContextData context) throws Exception {
+        Object data = context.get(DATA);
+
+        if (Objects.isNull(data)) {
+            throw new ApplicationException("500", String.format("No data provided"));
+        }
+        ObjectMapper mapper = new ObjectMapper();
+        PluginModel plugin = mapper.convertValue(data, PluginModel.class);
+
+        pluginService.install(plugin) ;
+
+        return context;
     }
 }

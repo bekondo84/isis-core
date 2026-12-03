@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.11.28 à 02:28:15 PM CET 
+// Généré le : 2026.12.03 à 10:40:09 AM CET 
 //
 
 
@@ -22,6 +22,7 @@ import jakarta.xml.bind.annotation.*;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
  *       &lt;sequence&gt;
  *         &lt;element name="name" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="version" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
  *         &lt;element name="icon" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
  *         &lt;element name="color" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
  *         &lt;element name="author" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
@@ -44,6 +45,7 @@ import jakarta.xml.bind.annotation.*;
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
     "name",
+    "version",
     "icon",
     "color",
     "author",
@@ -61,6 +63,8 @@ public class Plugin {
 
     @XmlElement(namespace = "http://www.isis.cm/config/plugin", required = true)
     protected String name;
+    @XmlElement(namespace = "http://www.isis.cm/config/plugin", required = true)
+    protected String version;
     @XmlElement(namespace = "http://www.isis.cm/config/plugin", required = true)
     protected String icon;
     @XmlElement(namespace = "http://www.isis.cm/config/plugin", required = true)
@@ -106,6 +110,30 @@ public class Plugin {
      */
     public void setName(String value) {
         this.name = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété version.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getVersion() {
+        return version;
+    }
+
+    /**
+     * Définit la valeur de la propriété version.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setVersion(String value) {
+        this.version = value;
     }
 
     /**

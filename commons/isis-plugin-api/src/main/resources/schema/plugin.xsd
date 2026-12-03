@@ -76,6 +76,8 @@
 
                 <xsd:element name="name"
                              type="xsd:string"/>
+                <xsd:element name="version"
+                             type="xsd:string"/>
 
                 <xsd:element name="icon"
                              type="xsd:string"/>

@@ -664,8 +664,8 @@ public class MetaDataServiceImpl implements MetaDataService {
             return; //No ListView for this metadata
         }
         //Build the list of template column
-        //columnsTypeMap = template.getListView().getList().getColumn().stream().collect(Collectors.toMap(ColumnType::getQualifier,
-          //      columnType -> columnType));
+        columnsTypeMap = template.getListView().getList().getColumn().stream().collect(Collectors.toMap(ColumnType::getQualifier,
+                columnType -> columnType));
 
         if (Objects.nonNull(template.getListView().getSearch())
             && !CollectionUtils.isEmpty(template.getListView().getSearch().getField())) {
@@ -675,8 +675,8 @@ public class MetaDataServiceImpl implements MetaDataService {
         final Set<String> columnsTypeNameKeys = columnsTypeMap.keySet();
 
         for (ColumnType columnType : template.getListView().getList().getColumn()) {
-            if (!columnType.isShow())
-                continue;
+            //if (!columnType.isShow())
+              //  continue;
             managedFields.addAll(fields.stream()
                     .filter(field -> field.getName().equalsIgnoreCase(columnType.getQualifier()))
                     .collect(Collectors.toUnmodifiableList()));

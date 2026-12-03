@@ -7,6 +7,7 @@
           xsi:schemaLocation="http://www.isis.cm/config/plugin  plugin.xsd">
 
     <name>Administration</name>
+    <version>1.0.0</version>
     <icon>Briefcase</icon>
     <color>${symbol_pound}10b981</color>
     <author>Tera Tech Inc.</author>

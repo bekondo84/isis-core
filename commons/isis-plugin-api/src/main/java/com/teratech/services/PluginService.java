@@ -59,6 +59,13 @@ public interface PluginService {
     boolean install (final String pluginid) throws ApplicationException;
 
     /**
+     * Install Plugin from plugin archive
+     * @param plugin
+     * @return
+     * @throws Exception
+     */
+    boolean install (final PluginModel plugin) throws Exception;
+    /**
      *
      * @param pluginId
      * @return
@@ -110,4 +117,10 @@ public interface PluginService {
      * @return
      */
     PluginData loadPlugin (final String pluginId) throws ModelServiceException;
+
+    /**
+     * Fetch if there is new plugin artifacts (.zip) files in the todeploy repository of the server
+     * @throws Exception
+     */
+    String actualize () throws Exception;
 }

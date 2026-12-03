@@ -23,6 +23,7 @@ public class PluginModel extends AbstractItem implements Serializable {
     private String name;
     private String icon;
     private String color;
+    private String author;
     private int sequence;
     @ManyToOne
     @JoinColumn(name = "state")
@@ -198,6 +199,14 @@ public class PluginModel extends AbstractItem implements Serializable {
 
     public void setColor(String color) {
         this.color = color;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
     }
 
     @Override
