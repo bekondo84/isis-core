@@ -3,6 +3,7 @@ package com.teratech.isis.utils;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.dao.PersistenceManager;
 import com.teratech.model.PluginModel;
+import com.teratech.utils.ApplicationConstans;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
 import org.w3c.dom.Document;
@@ -21,8 +22,30 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 
+import static com.teratech.utils.ApplicationConstans.*;
+
 public class ZipPackageUtils {
 
+    public static final String TEMPLATES = Plugins.TEMPLATES_DIR_NAME;
+    public static final String PLUGINS = Plugins.PLUGINS_DIR_NAME;
+    public static final String PLUGIN_XML = Plugins.PLUGIN_DESCRIPTION_FILE_NAME;
+
+    /**
+     *
+     * @param plugin
+     * @throws IOException
+     */
+    public static void deletePluginJarFile (PluginModel plugin) throws Exception {
+        File pluginJarFile = new File(PLUGINS.concat(File.separator).concat(plugin.getId()).concat("jar"));
+        if (pluginJarFile.exists()) {
+            FileUtils.delete(pluginJarFile);
+        }
+    }
+
+    public static void deletePluginTemplatesFile (PluginModel plugin) throws Exception {
+        File templateDir = new File(TEMPLATES.concat(File.separator).concat(plugin.getId()));
+        FileUtils.deleteDirectory(templateDir);
+    }
     /**
      *
      * @param sqlDir
@@ -90,7 +113,7 @@ public class ZipPackageUtils {
             throw new IllegalArgumentException(String.format("targetDirFile %s does not exist", tmpDirFile.getAbsolutePath()));
         }
         File tmpPluginJarFile = new File(new File(tmpDirFile, pluginModel.getId()), pluginModel.getId() + ".jar");
-        File targetPluginjarFile = new File(new File("plugins"),  pluginModel.getId() + ".jar");
+        File targetPluginjarFile = new File(new File(PLUGINS),  pluginModel.getId() + ".jar");
         FileUtils.copyFile(tmpPluginJarFile, targetPluginjarFile);
     }
 
@@ -110,8 +133,8 @@ public class ZipPackageUtils {
         if (!tmpDirFile.exists()) {
             throw new IllegalArgumentException(String.format("targetDirFile %s does not exist", tmpDirFile.getAbsolutePath()));
         }
-        File templateDir = new File(new File(tmpDirFile, pluginModel.getId()), "templates");
-        String targetDirName = "templates".concat(File.separator).concat(pluginModel.getId());
+        File templateDir = new File(new File(tmpDirFile, pluginModel.getId()), TEMPLATES);
+        String targetDirName = TEMPLATES.concat(File.separator).concat(pluginModel.getId());
         File targetDir = new File(targetDirName);
         if (!targetDir.exists()) {
             targetDir.mkdirs();
@@ -168,7 +191,7 @@ public class ZipPackageUtils {
         }
         ZipEntry entry = null;
         try(ZipFile zipFile = new ZipFile(zipPackage)) {
-            entry = getZipEntry(zipFile, "plugin.xml");
+            entry = getZipEntry(zipFile, PLUGIN_XML);
 
 
             if (Objects.isNull(entry)) {

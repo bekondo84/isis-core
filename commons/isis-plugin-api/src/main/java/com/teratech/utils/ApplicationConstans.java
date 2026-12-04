@@ -37,6 +37,10 @@ public class ApplicationConstans {
 
     public static class Plugins {
         public static final String TODEPLOY_DIR_NAME = "todeploy";
+        public static final String PLUGINS_DIR_NAME = "plugins";
+        public static final String TEMPLATES_DIR_NAME = "templates";
+        public static final String TMP_DIR_NAME = "tmp";
+        public static final String PLUGIN_DESCRIPTION_FILE_NAME = "plugin.xml";
     }
 
     public enum  ReturnMessageType {

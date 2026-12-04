@@ -59,6 +59,9 @@ public class PluginServiceImpl implements PluginService {
 
     public static final String PATTERN_STR = "^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*-package\\.zip$";
     private static final Pattern PATTERN = Pattern.compile(PATTERN_STR);
+    public static final String TODEPLOY = Plugins.TODEPLOY_DIR_NAME;
+    public static final String TMP = Plugins.TMP_DIR_NAME;
+    public static final String PLUGINS = Plugins.PLUGINS_DIR_NAME;
     private final PluginManager pluginManager;
     private final PluginDao pluginDao;
     private final PluginJAXBPopulator pluginJAXBPopulator;
@@ -227,6 +230,26 @@ public class PluginServiceImpl implements PluginService {
         return false;
     }
 
+    @Transactional
+    @Override
+    public void delete(@NotNull PluginModel plugin) throws Exception {
+
+        if (plugin.getState().getCode().equals(PluginStateModel.INSTALL.getCode())) {
+            throw new IllegalArgumentException(String.format(i18NService.getMessage("plugin.delete.in.use.error"), plugin.getId(), String.format("%s; %s; %s"),PluginStateModel.AVAILABLE,PluginStateModel.UNINSTALL ));
+        }
+        //Stop plugin if neccessary
+        stopAndUnloadPlugin(plugin);
+        //Clean associate menus
+        menuNodeService.cleanPluginMenus(plugin);
+        //TODO execute uninstall sql scripts
+        //Delete plugin
+        persistenceManager.delete(plugin);
+        //Delete plugin-name.jar file in the plugis Directory
+        ZipPackageUtils.deletePluginJarFile(plugin);
+        //Delete templates/plugin-name directory
+        ZipPackageUtils.deletePluginTemplatesFile(plugin);
+    }
+
     /**
      *
      * @param plugin
@@ -234,16 +257,16 @@ public class PluginServiceImpl implements PluginService {
      * @throws Exception
      */
     private boolean installNewPluginFromArchive(PluginModel plugin) throws Exception {
-        File tmpDir = new File("tmp");
+        File tmpDir = new File(TMP);
         if (!tmpDir.exists()) {
             tmpDir.mkdirs();
         }
         //zipPackage
-        String targetDir = "tmp".concat(File.separator).concat(plugin.getId());
+        String targetDir = TMP.concat(File.separator).concat(plugin.getId());
         File targetDirFile = new File(targetDir);
-        String pluginPackage = "todeploy".concat(File.separator).concat(plugin.getId() + "-package.zip");
+        String pluginPackage = TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.zip");
         File pluginPackageFile = new File(pluginPackage);
-        String sqlFilesDir = "tmp".concat(File.separator).concat(plugin.getId()).concat(File.separator).concat("sql");
+        String sqlFilesDir = TMP.concat(File.separator).concat(plugin.getId()).concat(File.separator).concat("sql");
 
         if (!pluginPackageFile.exists()) {
             throw new FileNotFoundException(String.format("%s not found", pluginPackage));
@@ -274,27 +297,24 @@ public class PluginServiceImpl implements PluginService {
             //Chargement et démarrage du plugin
             loadAndStartPlugin(plugin);
             //Mark the zipPackage as deployed
-            pluginPackageFile = new File("todeploy".concat(File.separator).concat(plugin.getId() + "-package.deploying"));
+            pluginPackageFile = new File(TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.deploying"));
             if (pluginPackageFile.exists()) {
                 ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.DEPLOYED);
             }
 
             return true;
         } catch (Exception e) {
-            pluginPackageFile = new File("todeploy".concat(File.separator).concat(plugin.getId() + "-package.deploying"));
+            pluginPackageFile = new File(TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.deploying"));
 
             if (pluginPackageFile.exists()) {
                 ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.ZIP);
             }
            //Remove .jar file and unload the plugin
             stopAndUnloadPlugin(plugin);
-            File pluginJarFile = new File("plugins".concat(File.separator).concat(plugin.getId()).concat("jar"));
-            if (pluginJarFile.exists()) {
-                FileUtils.delete(pluginJarFile);
-            }
+            //Delete plugn Jar file
+           ZipPackageUtils.deletePluginJarFile(plugin);
             //Delete plugin template rpository
-            File templateDir = new File("templates".concat(File.separator).concat(plugin.getId()));
-            FileUtils.deleteDirectory(templateDir);
+
 
             throw e;
         } finally {
@@ -305,7 +325,7 @@ public class PluginServiceImpl implements PluginService {
 
     private void loadAndStartPlugin(PluginModel plugin) {
         //Start de plugin
-        pluginManager.loadPlugin(Path.of("plugins", plugin.getId() + ".jar"));
+        pluginManager.loadPlugin(Path.of(PLUGINS, plugin.getId() + ".jar"));
         pluginManager.startPlugin(plugin.getId());
     }
 

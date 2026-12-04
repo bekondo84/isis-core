@@ -89,6 +89,12 @@ public interface PluginService {
     boolean isInstall(final String plugin, String version) throws NoSuchFieldException, IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException;
 
     /**
+     * Delete Plugin and all associates components
+     * @param plugin
+     * @throws Exception
+     */
+    void delete(PluginModel plugin) throws Exception;
+    /**
      *
      * @param plugin
      * @return
