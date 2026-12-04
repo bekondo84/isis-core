@@ -16,10 +16,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.*;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
@@ -34,7 +31,13 @@ public class ZipPackageUtils {
      */
     public static void executeSqlFilesDir (File sqlDir, PersistenceManager persistenceManager) throws Exception {
         List<File> sqlFiles = FileUtils.listFiles(sqlDir, new String[]{"sql"}, true)
-                .stream().toList();
+                .stream()
+                .sorted(new Comparator<File>() {
+                    @Override
+                    public int compare(File o1, File o2) {
+                        return o1.getName().compareTo(o2.getName());
+                    }
+                }).toList();
         for (File sqlFile : sqlFiles) {
             executeSqlFile(sqlFile, persistenceManager);
         }

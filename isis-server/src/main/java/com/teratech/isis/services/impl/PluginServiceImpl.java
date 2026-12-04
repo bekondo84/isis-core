@@ -267,8 +267,11 @@ public class PluginServiceImpl implements PluginService {
             persistenceManager.save(plugin);
             //Create Plugin plugin
             menuNodeService.buildMenus(plugin);
-            //Execute SQL script for creation and modification
-            ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir), persistenceManager);
+            //Execution des scripts de création et de mise à jour des schemas
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "schema"), persistenceManager);
+            //Exécution du script de mise à jour des données
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "data"), persistenceManager);
+            //Chargement et démarrage du plugin
             loadAndStartPlugin(plugin);
             //Mark the zipPackage as deployed
             pluginPackageFile = new File("todeploy".concat(File.separator).concat(plugin.getId() + "-package.deploying"));
