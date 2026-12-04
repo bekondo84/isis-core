@@ -1,54 +1,353 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<explorer-tree xmlns="http://www.isis.cm/config/explorer-tree"
->
-    <navigation-node id="backoffice.dashbord.node" position="95" icon="fa-solid fa-chart-line" >
-        <navigation-node id="backoffice.system.dashbord" position="100" code="backoffice.dashboard"  icon="fa-solid fa-chart-line" viewMode="dashboard" />
+<explorer-tree xmlns="http://www.isis.cm/config/explorer-tree">
+
+    <!-- ================================================== -->
+    <!-- 01. VUE D'ENSEMBLE                                 -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.dashboard.node"
+            position="10"
+            icon="fa-solid fa-chart-line">
+
+        <navigation-node
+                id="backoffice.system.dashbord"
+                position="10"
+                code="backoffice.dashboard"
+                icon="fa-solid fa-chart-line"
+                viewMode="dashboard" />
+
     </navigation-node>
-    <navigation-node id="backoffice.settings.node" position="96"  icon="fa-solid fa-screwdriver-wrench">
-        <navigation-node id="backoffice.general.settings.node" code="Settings" position="98" icon="fa-solid fa-gear" viewMode="list,view" />
-        <navigation-node id="backoffice.security.business" code="Business" icon="fa-solid fa-landmark" viewMode="list,view"  />
-        <navigation-node id="backoffice.system.locale" code="Local" position="99" icon="fa-solid fa-language" viewMode="list,view" />
-        <navigation-node id="backoffice.system.currency" code="Currency" position="100" icon="fa-solid fa-coins" viewMode="list,view" />
-        <navigation-node id="backoffice.system.ui" position="101">
-            <navigation-node id="backoffice.system.user_ui" position="100" code="UserUiThemeSpec" viewMode="view" />
-            <navigation-node id="backoffice.system.global_ui" position="101" code="GlobalUiThemeSpec" viewMode="list,view" />
+
+
+    <!-- ================================================== -->
+    <!-- 02. ORGANISATION                                   -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.organization.node"
+            position="20"
+            icon="fa-solid fa-building">
+
+        <navigation-node
+                id="backoffice.security.business"
+                code="Business"
+                position="10"
+                icon="fa-solid fa-landmark"
+                viewMode="list,view" />
+
+    </navigation-node>
+
+
+    <!-- ================================================== -->
+    <!-- 03. IDENTITES ET ACCES                             -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.security.node"
+            position="30"
+            icon="fa-solid fa-shield-halved">
+
+        <navigation-node
+                id="backoffice.security.user"
+                code="User"
+                position="10"
+                icon="fa-solid fa-user-tie"
+                viewMode="list,kaban,view"
+                action="userAction" />
+
+        <navigation-node
+                id="backoffice.security.usergroup"
+                code="UserGroup"
+                position="20"
+                icon="fa-solid fa-user-shield"
+                viewMode="list,view" />
+
+    </navigation-node>
+
+
+    <!-- ================================================== -->
+    <!-- 04. ECOSYSTEME                                     -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.ecosystem.node"
+            position="40"
+            icon="fa-solid fa-cubes">
+
+        <navigation-node
+                id="backoffice.explorer.plugins"
+                code="Plugin"
+                position="10"
+                icon="fa-solid fa-puzzle-piece"
+                viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.ecosystem.navigation"
+                position="20"
+                icon="fa-solid fa-sitemap">
+
+            <navigation-node
+                    id="backoffice.explorer.navigations"
+                    code="AbstractMenu"
+                    position="10"
+                    icon="fa-solid fa-sitemap"
+                    viewMode="list,view" />
+
+            <navigation-node
+                    id="backoffice.explorer.menus"
+                    code="Menu"
+                    position="20"
+                    icon="fa-solid fa-align-justify"
+                    viewMode="list,view" />
+
+            <navigation-node
+                    id="backoffice.explorer.menuitems"
+                    code="MenuItem"
+                    position="30"
+                    icon="fa-solid fa-list"
+                    viewMode="list,view" />
+
         </navigation-node>
+
+        <navigation-node
+                id="backoffice.ecosystem.actions"
+                code="Action"
+                position="30"
+                icon="fa-solid fa-bolt"
+                viewMode="list,view" />
+
     </navigation-node>
-    <navigation-node id="backoffice.security.node" position="97" icon="fa-solid fa-shield">
-        <navigation-node id="backoffice.security.user" code="User" icon="fa-solid fa-user-tie" viewMode="list,kaban,view" action="userAction"/>
-        <navigation-node id="backoffice.security.usergroup" code="UserGroup" icon="fa-solid fa-user-shield" viewMode="list,view" />
-    </navigation-node>
-    <navigation-node id="backoffice.system.node" position="98" icon="fa-solid fa-gear">
-        <navigation-node id="backoffice.system.types" code="MetaType" position="100" icon="fa-solid fa-vector-square" viewMode="list,view" />
-        <navigation-node id="backoffice.system.medias" position="102" icon="fa-solid fa-photo-film">
-            <navigation-node id="backoffice.system.media" code="Media" position="99" icon="fa-solid fa-image" viewMode="list,view" />
-            <navigation-node id="backoffice.system.mediacontainer" code="MediaContainer" position="100" icon="fa-solid fa-box-open" viewMode="list,view" />
-            <navigation-node id="backoffice.system.file" code="File" position="98" icon="fa-solid fa-box-open" viewMode="list,view" />
+
+
+    <!-- ================================================== -->
+    <!-- 05. CONFIGURATION                                  -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.configuration.node"
+            position="50"
+            icon="fa-solid fa-sliders">
+
+        <navigation-node
+                id="backoffice.general.settings.node"
+                code="Settings"
+                position="10"
+                icon="fa-solid fa-gear"
+                viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.system.locale"
+                code="Local"
+                position="20"
+                icon="fa-solid fa-language"
+                viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.system.currency"
+                code="Currency"
+                position="30"
+                icon="fa-solid fa-coins"
+                viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.configuration.ui"
+                position="40"
+                icon="fa-solid fa-palette">
+
+            <navigation-node
+                    id="backoffice.system.user_ui"
+                    position="10"
+                    code="UserUiThemeSpec"
+                    viewMode="view" />
+
+            <navigation-node
+                    id="backoffice.system.global_ui"
+                    position="20"
+                    code="GlobalUiThemeSpec"
+                    viewMode="list,view" />
+
         </navigation-node>
-        <navigation-node id="backoffice.systems.backprocess" icon="fa-solid fa-server" position="99">
-            <navigation-node id="backoffice.system.cronjobs" code="CronJob" position="97" icon="fa-solid fa-clock" viewMode="list,view" />
-            <navigation-node id="backoffice.system.cronjob.status" code="CronJobState" position="98"  viewMode="list,view" />
-            <navigation-node id="backoffice.system.cronjob.result" code="CronJobResult" position="99"  viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.system.types"
+                code="MetaType"
+                position="50"
+                icon="fa-solid fa-vector-square"
+                viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.system.Filters"
+                code="Filter"
+                position="60"
+                icon="fa-solid fa-filter"
+                viewMode="list,view" />
+
+    </navigation-node>
+
+
+    <!-- ================================================== -->
+    <!-- 06. AUTOMATISATION                                 -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.automation.node"
+            position="60"
+            icon="fa-solid fa-gears">
+
+        <navigation-node
+                id="backoffice.systems.businessprocess"
+                position="10"
+                icon="fa-solid fa-diagram-project">
+
+            <navigation-node
+                    id="backoffice.systems.workflowdef"
+                    code="WorkflowDef"
+                    position="10"
+                    viewMode="list,view" />
+
+            <navigation-node
+                    id="backoffice.systems.taskdef"
+                    code="TaskDef"
+                    position="20"
+                    viewMode="list,view" />
+
+            <navigation-node
+                    id="backoffice.systems.sequenceflowdef"
+                    code="SequenceFlowDef"
+                    position="30"
+                    viewMode="list,view" />
+
         </navigation-node>
-        <navigation-node id="backoffice.systems.businessprocess" icon="solid" position="98">
-            <navigation-node id="backoffice.systems.workflowdef" code="WorkflowDef" position="100" viewMode="list,view" />
-            <navigation-node id="backoffice.systems.taskdef" code="TaskDef" position="99" viewMode="list,view" />
-            <navigation-node id="backoffice.systems.sequenceflowdef" code="SequenceFlowDef" position="98" viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.system.businessrules"
+                code="BusinessRule"
+                position="20"
+                viewMode="list,view"
+                icon="fa-solid fa-pen-ruler" />
+
+        <navigation-node
+                id="backoffice.systems.backprocess"
+                position="30"
+                icon="fa-solid fa-clock">
+
+            <navigation-node
+                    id="backoffice.system.cronjobs"
+                    code="CronJob"
+                    position="10"
+                    icon="fa-solid fa-clock"
+                    viewMode="list,view" />
+
+            <navigation-node
+                    id="backoffice.system.cronjob.status"
+                    code="CronJobState"
+                    position="20"
+                    viewMode="list,view" />
+
+            <navigation-node
+                    id="backoffice.system.cronjob.result"
+                    code="CronJobResult"
+                    position="30"
+                    viewMode="list,view" />
+
         </navigation-node>
-        <navigation-node id="backoffice.system.businessrules" code="BusinessRule" position="97" viewMode="list,view" icon="fa-solid fa-pen-ruler" />
-        <navigation-node id="backoffice.system.Filters" code="Filter" position="101" viewMode="list,view" icon="fa-solid fa-pen-ruler" />
+
     </navigation-node>
-    <navigation-node id="backoffice.explorer.node" position="99" icon="fa-solid fa-align-center">
-        <navigation-node id="backoffice.explorer.plugins" code="Plugin" viewMode="list,view" icon="fa-brands fa-google-play"/>
-        <navigation-node id="backoffice.explorer.navigations" code="AbstractMenu" viewMode="list,view" icon="fa-solid fa-align-center"/>
-        <navigation-node id="backoffice.explorer.menus" code="Menu" viewMode="list,view" icon="fa-solid fa-align-justify"/>
-        <navigation-node id="backoffice.explorer.menuitems" code="MenuItem" viewMode="list,view" icon="fa-solid fa-location-arrow"/>
-        <navigation-node id="explorer.actions.node" code="Action" viewMode="list,view" icon="fa-solid fa-bolt"/>
+
+
+    <!-- ================================================== -->
+    <!-- 07. INTEGRATIONS                                   -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.integration.node"
+            position="70"
+            icon="fa-solid fa-plug">
+
+        <!-- A compléter avec les connecteurs, API, webhooks
+             et configurations d'échanges externes. -->
+
     </navigation-node>
-    <navigation-node id="backoffice.wbs.node" position="100" icon="fa-brands fa-elementor">
-        <navigation-node id="backoffice.wbs.catalog" code="Catalog" viewMode="list,view" icon="fa-brands fa-palfed" />
-        <navigation-node id="backoffice.wbs.version" code="Version" viewMode="list,view" icon="fa-brands fa-palfed" />
-        <navigation-node id="backoffice.wbs.catalogVersion" code="CatalogVersion" viewMode="list,view" icon="fa-brands fa-palfed" />
-        <navigation-node id="backoffice.wbs.pages" code="PageTemplate" viewMode="list,view" icon="fa-brands fa-palfed"/>
+
+
+    <!-- ================================================== -->
+    <!-- 08. EXPLOITATION                                   -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.exploitation.node"
+            position="80"
+            icon="fa-solid fa-server">
+
+        <navigation-node
+                id="backoffice.system.medias"
+                position="10"
+                icon="fa-solid fa-photo-film">
+
+            <navigation-node
+                    id="backoffice.system.file"
+                    code="File"
+                    position="10"
+                    icon="fa-solid fa-file"
+                    viewMode="list,view" />
+
+            <navigation-node
+                    id="backoffice.system.media"
+                    code="Media"
+                    position="20"
+                    icon="fa-solid fa-image"
+                    viewMode="list,view" />
+
+            <navigation-node
+                    id="backoffice.system.mediacontainer"
+                    code="MediaContainer"
+                    position="30"
+                    icon="fa-solid fa-box-open"
+                    viewMode="list,view" />
+
+        </navigation-node>
+
     </navigation-node>
+
+
+    <!-- ================================================== -->
+    <!-- 09. CONTENU ET PRESENTATION                        -->
+    <!-- ================================================== -->
+
+    <navigation-node
+            id="backoffice.content.node"
+            position="90"
+            icon="fa-solid fa-window-maximize">
+
+        <navigation-node
+                id="backoffice.wbs.catalog"
+                code="Catalog"
+                position="10"
+                icon="fa-solid fa-book"
+                viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.wbs.version"
+                code="Version"
+                position="20"
+                icon="fa-solid fa-code-branch"
+                viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.wbs.catalogVersion"
+                code="CatalogVersion"
+                position="30"
+                icon="fa-solid fa-layer-group"
+                viewMode="list,view" />
+
+        <navigation-node
+                id="backoffice.wbs.pages"
+                code="PageTemplate"
+                position="40"
+                icon="fa-solid fa-file-code"
+                viewMode="list,view" />
+
+    </navigation-node>
+
 </explorer-tree>
