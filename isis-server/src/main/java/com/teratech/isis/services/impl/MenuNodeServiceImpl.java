@@ -13,6 +13,7 @@ import com.teratech.services.I18NService;
 import com.teratech.services.JAXBService;
 import com.teratech.services.MenuNodeService;
 import com.teratech.services.impl.JAXBServiceImpl;
+import jakarta.validation.constraints.NotNull;
 import jakarta.xml.bind.JAXBException;
 import org.apache.commons.lang.StringUtils;
 import org.pf4j.PluginManager;
@@ -63,6 +64,12 @@ public class MenuNodeServiceImpl implements MenuNodeService {
         persistenceManager.executeUpdate(DELETE_MENU_QUERY, parameters);
     }
 
+    @Override
+    public void cleanPluginMenus(@NotNull PluginModel plugin) throws Exception {
+        final PluginWrapper wrapper = pluginManager.getPlugin(plugin.getId());
+        cleanPluginMenus(wrapper);
+    }
+
     /**
      * Build plugin navigation nodes
      *
@@ -90,7 +97,7 @@ public class MenuNodeServiceImpl implements MenuNodeService {
     }
 
     @Override
-    public void buildMenus(PluginModel plugin) throws NoSuchFieldException, InvocationTargetException, IllegalAccessException, InstantiationException, NoSuchMethodException, JAXBException, ModelServiceException {
+    public void buildMenus(@NotNull PluginModel plugin) throws NoSuchFieldException, InvocationTargetException, IllegalAccessException, InstantiationException, NoSuchMethodException, JAXBException, ModelServiceException {
           final PluginWrapper wrapper = pluginManager.getPlugin(plugin.getId());
           buildMenus(wrapper);
     }

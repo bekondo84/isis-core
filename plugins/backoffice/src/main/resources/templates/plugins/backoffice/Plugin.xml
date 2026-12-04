@@ -58,13 +58,14 @@
             </e:common>
         </e:component>
         <ac:actions>
-            <ac:action code="plugin.install.action" action="pluginAction" method="install-plugin" type="execute" icon="Database" position="workflow" color="red" askconfirmation="true" messageKey="plugin.install.message" />
-            <ac:action code="plugin.reload.action" action="pluginAction" method="reload" type="execute" icon="RefreshCcw" position="workflow"/>
+            <ac:action code="plugin.install.action" action="pluginAction" method="install-plugin" type="execute" icon="Database" position="workflow" color="red" askconfirmation="true" messageKey="plugin.install.message" visibleWhen="[{field:'state.code', criteria:'neq', value:'INSTALL'}]"/>
+            <ac:action code="plugin.reload.action" action="pluginAction" method="reload" type="execute" icon="RefreshCcw" position="workflow" color="blue" visibleWhen="[{field:'state.code', criteria:'eq', value:'INSTALL'}]"/>
+            <ac:action code="plugin.uninstall.action" action="pluginAction" method="uninstall-plugin" type="execute" icon="DatabaseX" position="workflow" color="red" askconfirmation="true" messageKey="plugin.uninstall.message" visibleWhen="[{field:'state.code', criteria:'eq', value:'INSTALL'}]" />
         </ac:actions>
         <st:states field="state.code">
             <st:state code="AVAILABLE" />
-            <st:state code="UNINSTALL" />
             <st:state code="INSTALL" />
+            <st:state code="UNINSTALL" />
         </st:states>
     </e:editor-area>
 </context>

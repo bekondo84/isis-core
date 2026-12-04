@@ -216,6 +216,26 @@ public class PluginAction extends AbstractAction {
 
         pluginService.install(plugin) ;
 
+        context.put(DATA, plugin);
+
+        return context;
+    }
+
+    @Transactional
+    @ActionMethod(value = "uninstall-plugin", scope = ActionType.POST)
+    public ActionContextData uninstallPlugin (ActionContextData context) throws Exception {
+        Object data = context.get(DATA);
+
+        if (Objects.isNull(data)) {
+            throw new ApplicationException("500", String.format("No data provided"));
+        }
+        ObjectMapper mapper = new ObjectMapper();
+        PluginModel plugin = mapper.convertValue(data, PluginModel.class);
+
+        pluginService.uninstall(plugin);
+
+        context.put(DATA, plugin);
+
         return context;
     }
 }

@@ -29,4 +29,11 @@ public interface MenuNodeService {
       * @param plugin
       */
      void buildMenus(PluginModel plugin) throws NoSuchFieldException, InvocationTargetException, IllegalAccessException, InstantiationException, NoSuchMethodException, JAXBException, ModelServiceException ;
+
+     /**
+      *
+      * @param plugin
+      * @throws Exception
+      */
+     void cleanPluginMenus (PluginModel plugin) throws Exception ;
 }

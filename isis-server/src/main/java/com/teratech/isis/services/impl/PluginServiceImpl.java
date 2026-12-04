@@ -29,6 +29,7 @@ import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.ScanResult;
 import jakarta.transaction.Transactional;
+import jakarta.validation.constraints.NotNull;
 import jakarta.xml.bind.JAXBException;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
@@ -67,6 +68,7 @@ public class PluginServiceImpl implements PluginService {
     private JAXBService jaxbService = new JAXBServiceImpl();
     private final I18NService i18NService;
     private final PersistenceManager  persistenceManager;
+
 
     /**
      *
@@ -192,7 +194,46 @@ public class PluginServiceImpl implements PluginService {
     }
 
     @Override
-    public boolean install(PluginModel plugin) throws Exception {
+    public boolean uninstall(@NotNull PluginModel plugin) throws Exception {
+
+        if (Objects.isNull(plugin.getState())
+            || !plugin.getState().getCode().equals(PluginStateModel.INSTALL.getCode())) {
+            throw new IllegalArgumentException(String.format(i18NService.getMessage("plugin.wrong.state.error"), plugin.getId(), String.format("%s; %s; %s"),PluginStateModel.AVAILABLE,PluginStateModel.UNINSTALL ));
+        }
+
+        stopAndUnloadPlugin(plugin);
+        plugin.setState(flexibleSearch.find(PluginStateModel.UNINSTALL));
+        pluginDao.saveORUpdate(plugin);
+        menuNodeService.cleanPluginMenus(plugin);
+
+        return false;
+    }
+
+    @Override
+    public boolean install(@NotNull PluginModel plugin) throws Exception {
+
+        if (Objects.isNull(plugin.getState())) {
+            throw new IllegalArgumentException(String.format(i18NService.getMessage("plugin.wrong.state.error"), plugin.getId(), String.format("%s; %s; %s"),PluginStateModel.AVAILABLE,PluginStateModel.UNINSTALL ));
+        }
+        if (Objects.equals(plugin.getState().getCode(), PluginStateModel.AVAILABLE.getCode())) {
+            return installNewPluginFromArchive(plugin);
+        } else if (Objects.equals(plugin.getState().getCode(), PluginStateModel.UNINSTALL.getCode())) {
+            loadAndStartPlugin(plugin);
+            plugin.setState(flexibleSearch.find(PluginStateModel.INSTALL));
+            pluginDao.saveORUpdate(plugin);
+            menuNodeService.buildMenus(plugin);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     *
+     * @param plugin
+     * @return
+     * @throws Exception
+     */
+    private boolean installNewPluginFromArchive(PluginModel plugin) throws Exception {
         File tmpDir = new File("tmp");
         if (!tmpDir.exists()) {
             tmpDir.mkdirs();
@@ -224,11 +265,11 @@ public class PluginServiceImpl implements PluginService {
             //Change the state of the plugin to INSTALL
             plugin.setState(flexibleSearch.find(PluginStateModel.INSTALL));
             persistenceManager.save(plugin);
+            //Create Plugin plugin
+            menuNodeService.buildMenus(plugin);
             //Execute SQL script for creation and modification
             ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir), persistenceManager);
-            //Start de plugin
-            pluginManager.loadPlugin(Path.of("plugins", plugin.getId() + ".jar"));
-            pluginManager.startPlugin(plugin.getId());
+            loadAndStartPlugin(plugin);
             //Mark the zipPackage as deployed
             pluginPackageFile = new File("todeploy".concat(File.separator).concat(plugin.getId() + "-package.deploying"));
             if (pluginPackageFile.exists()) {
@@ -242,7 +283,7 @@ public class PluginServiceImpl implements PluginService {
             if (pluginPackageFile.exists()) {
                 ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.ZIP);
             }
-            //Remove .jar file and unload the plugin
+           //Remove .jar file and unload the plugin
             stopAndUnloadPlugin(plugin);
             File pluginJarFile = new File("plugins".concat(File.separator).concat(plugin.getId()).concat("jar"));
             if (pluginJarFile.exists()) {
@@ -257,6 +298,12 @@ public class PluginServiceImpl implements PluginService {
             //Clean tmp plugin dir
             FileUtils.deleteDirectory(targetDirFile);
         }
+    }
+
+    private void loadAndStartPlugin(PluginModel plugin) {
+        //Start de plugin
+        pluginManager.loadPlugin(Path.of("plugins", plugin.getId() + ".jar"));
+        pluginManager.startPlugin(plugin.getId());
     }
 
     private void stopAndUnloadPlugin(PluginModel plugin) {

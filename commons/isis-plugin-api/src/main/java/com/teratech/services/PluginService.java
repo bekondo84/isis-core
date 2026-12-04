@@ -65,6 +65,14 @@ public interface PluginService {
      * @throws Exception
      */
     boolean install (final PluginModel plugin) throws Exception;
+
+    /**
+     *
+     * @param plugin
+     * @return
+     * @throws ApplicationException
+     */
+    boolean uninstall(final PluginModel plugin) throws Exception;
     /**
      *
      * @param pluginId
