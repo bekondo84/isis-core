@@ -40,7 +40,7 @@
         </fileSet>
         <!-- 4. Inclures les scripts de mise à jour du schema -->
         <fileSet>
-            <directory>${project.basedir}/src/main/resources/sql/install</directory>
+            <directory>${project.basedir}/src/main/resources/sql</directory>
             <outputDirectory>/sql</outputDirectory>
             <includes>
                 <include>**/*</include>

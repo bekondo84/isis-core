@@ -6,6 +6,7 @@ import com.teratech.metadata.AbstractMenuData;
 import com.teratech.metadata.MenuData;
 import com.teratech.metadata.MenuItemData;
 import com.teratech.model.PluginModel;
+import com.teratech.model.PluginStateModel;
 import com.teratech.model.cms.AbstractMenu;
 import com.teratech.model.cms.MenuItemModel;
 import com.teratech.model.cms.MenuLevel;
@@ -46,7 +47,7 @@ public class PluginPopulator implements Populator<PluginModel, PluginData> {
          target.setEmail(source.getEmail());
          target.setWebsite(source.getWebsite());
          target.setPhone(source.getPhone());
-         target.setInstall(source.isInstall());
+         target.setInstall(source.getState().getCode().equals(PluginStateModel.INSTALL.getCode()));
          target.setInstaldate(source.getInstaldate());
          target.setIcon(source.getIcon());
          target.setColor(source.getColor());

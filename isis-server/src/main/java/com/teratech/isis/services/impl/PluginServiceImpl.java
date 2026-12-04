@@ -204,12 +204,40 @@ public class PluginServiceImpl implements PluginService {
             throw new IllegalArgumentException(String.format(i18NService.getMessage("plugin.wrong.state.error"), plugin.getId(), String.format("%s; %s; %s"),PluginStateModel.AVAILABLE,PluginStateModel.UNINSTALL ));
         }
 
-        stopAndUnloadPlugin(plugin);
-        plugin.setState(flexibleSearch.find(PluginStateModel.UNINSTALL));
-        pluginDao.saveORUpdate(plugin);
-        menuNodeService.cleanPluginMenus(plugin);
+        try {
+            //Suppression des menus liés au plugin
+            menuNodeService.cleanPluginMenus(plugin);
+            //Stop and unload the plugin in the classPath
+            stopAndUnloadPlugin(plugin);
+            //Rename plugin package to .zip
+            String pluginDeployedPackage = TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.deployed");
+            File pluginDeployedPackageFile = new File(pluginDeployedPackage);
+            if (!pluginDeployedPackageFile.exists()) {
+                throw new FileNotFoundException(i18NService.getMessage("error.plugin.deploy.archive.notfound"));
+            }
+            ZipPackageUtils.changeZipPackageExtension(pluginDeployedPackageFile, ZipPackageUtils.ZipPackageExtension.ZIP);
+            //Decompression de l'archive dans le repertoire tmp
+            String pluginTMPDirName = TMP.concat(File.separator).concat(plugin.getId());
+            File pluginTMPDir = new File(pluginTMPDirName);
+            String pluginZipPackage = TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.zip");
+            File pluginZipPackageFile = new File(pluginZipPackage);
+            ZipPackageUtils.unzip(pluginZipPackageFile, pluginTMPDir);
+            //Excution des scripts de desinstallation
+            String sqlScriptsDirName = TMP.concat(File.separator).concat(plugin.getId()).concat(File.separator)
+                    .concat("sql").concat(File.separator).concat("uninstall");
+            File sqlScriptsDir = new File(sqlScriptsDirName);
+            //Execute schema update scripts
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlScriptsDir, "schema"), persistenceManager);
+            //Exeute Data update scripts
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlScriptsDir, "data"), persistenceManager);
+            //Suppression des fichiers templates
+            ZipPackageUtils.deletePluginTemplatesFile(plugin);
+            return true;
+        } finally {
+            plugin.setState(flexibleSearch.find(PluginStateModel.UNINSTALL));
+            pluginDao.saveORUpdate(plugin);
+        }
 
-        return false;
     }
 
     @Override
@@ -218,16 +246,7 @@ public class PluginServiceImpl implements PluginService {
         if (Objects.isNull(plugin.getState())) {
             throw new IllegalArgumentException(String.format(i18NService.getMessage("plugin.wrong.state.error"), plugin.getId(), String.format("%s; %s; %s"),PluginStateModel.AVAILABLE,PluginStateModel.UNINSTALL ));
         }
-        if (Objects.equals(plugin.getState().getCode(), PluginStateModel.AVAILABLE.getCode())) {
-            return installNewPluginFromArchive(plugin);
-        } else if (Objects.equals(plugin.getState().getCode(), PluginStateModel.UNINSTALL.getCode())) {
-            loadAndStartPlugin(plugin);
-            plugin.setState(flexibleSearch.find(PluginStateModel.INSTALL));
-            pluginDao.saveORUpdate(plugin);
-            menuNodeService.buildMenus(plugin);
-            return true;
-        }
-        return false;
+        return installNewPluginFromArchive(plugin);
     }
 
     @Transactional
@@ -239,9 +258,6 @@ public class PluginServiceImpl implements PluginService {
         }
         //Stop plugin if neccessary
         stopAndUnloadPlugin(plugin);
-        //Clean associate menus
-        menuNodeService.cleanPluginMenus(plugin);
-        //TODO execute uninstall sql scripts
         //Delete plugin
         persistenceManager.delete(plugin);
         //Delete plugin-name.jar file in the plugis Directory
@@ -262,45 +278,47 @@ public class PluginServiceImpl implements PluginService {
             tmpDir.mkdirs();
         }
         //zipPackage
-        String targetDir = TMP.concat(File.separator).concat(plugin.getId());
-        File targetDirFile = new File(targetDir);
+        String pluginTMPDirName = TMP.concat(File.separator).concat(plugin.getId());
+        File pluginTMPDir = new File(pluginTMPDirName);
         String pluginPackage = TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.zip");
         File pluginPackageFile = new File(pluginPackage);
-        String sqlFilesDir = TMP.concat(File.separator).concat(plugin.getId()).concat(File.separator).concat("sql");
+        String sqlFilesDir = TMP.concat(File.separator).concat(plugin.getId())
+                .concat(File.separator).concat("sql")
+                .concat(File.separator).concat("install");
 
         if (!pluginPackageFile.exists()) {
             throw new FileNotFoundException(String.format("%s not found", pluginPackage));
         }
-        if (!targetDirFile.exists()) {
-            targetDirFile.mkdirs();
+        if (!pluginTMPDir.exists()) {
+            pluginTMPDir.mkdirs();
         }
 
         try {
-            ZipPackageUtils.unzip(pluginPackageFile, targetDirFile);
+            //Stop if ON
+            stopAndUnloadPlugin(plugin);
+            ZipPackageUtils.unzip(pluginPackageFile, pluginTMPDir);
             //Change the extension to .deploying so no one else can start install
             ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.DEPLOYING);
             //Copy plugin jar file and templates files
             ZipPackageUtils.copyTemplatesFiles(plugin, tmpDir);
-
-            stopAndUnloadPlugin(plugin);
-
+            //Mark the zipPackage as deployed
+            pluginPackageFile = new File(TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.deploying"));
+            if (pluginPackageFile.exists()) {
+                ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.DEPLOYED);
+            }
             ZipPackageUtils.copyPluginJarFile(plugin, tmpDir);
             //Change the state of the plugin to INSTALL
             plugin.setState(flexibleSearch.find(PluginStateModel.INSTALL));
             persistenceManager.save(plugin);
-            //Create Plugin plugin
-            menuNodeService.buildMenus(plugin);
             //Execution des scripts de création et de mise à jour des schemas
             ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "schema"), persistenceManager);
             //Exécution du script de mise à jour des données
             ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "data"), persistenceManager);
             //Chargement et démarrage du plugin
             loadAndStartPlugin(plugin);
-            //Mark the zipPackage as deployed
-            pluginPackageFile = new File(TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.deploying"));
-            if (pluginPackageFile.exists()) {
-                ZipPackageUtils.changeZipPackageExtension(pluginPackageFile, ZipPackageUtils.ZipPackageExtension.DEPLOYED);
-            }
+            //Create Plugin plugin
+            menuNodeService.buildMenus(plugin);
+
 
             return true;
         } catch (Exception e) {
@@ -314,12 +332,10 @@ public class PluginServiceImpl implements PluginService {
             //Delete plugn Jar file
            ZipPackageUtils.deletePluginJarFile(plugin);
             //Delete plugin template rpository
-
-
             throw e;
         } finally {
             //Clean tmp plugin dir
-            FileUtils.deleteDirectory(targetDirFile);
+            FileUtils.deleteDirectory(pluginTMPDir);
         }
     }
 
@@ -531,7 +547,7 @@ public class PluginServiceImpl implements PluginService {
 
         try {
             RestrictionsContainer container = RestrictionsContainer.newInstance();
-            container.addEq("install", Boolean.TRUE);
+            container.addEq("state.code", PluginStateModel.INSTALL.getCode());
             List<PluginModel> dbplugins = flexibleSearch.doSearch(PluginModel.class, container, new HashMap<>(), new HashSet<>(), 0, -1);
             return dbplugins.stream().map(plug -> {
                 PluginData pluginData = new PluginData();
