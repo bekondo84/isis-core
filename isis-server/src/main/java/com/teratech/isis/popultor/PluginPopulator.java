@@ -51,6 +51,8 @@ public class PluginPopulator implements Populator<PluginModel, PluginData> {
          target.setInstaldate(source.getInstaldate());
          target.setIcon(source.getIcon());
          target.setColor(source.getColor());
+         target.setEntryPoint(source.getEntryPoint());
+         target.setType(source.getType().getCode().toLowerCase());
          //Build navigation Node
          //buildMenus (target);
     }

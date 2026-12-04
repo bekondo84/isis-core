@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.12.03 à 10:40:09 AM CET 
+// Généré le : 2026.12.04 à 03:35:19 PM CET 
 //
 
 
@@ -412,6 +412,14 @@ public class ObjectFactory {
      */
     public Plugin createPlugin() {
         return new Plugin();
+    }
+
+    /**
+     * Create an instance of {@link PluginType }
+     * 
+     */
+    public PluginType createPluginType() {
+        return new PluginType();
     }
 
     /**

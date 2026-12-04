@@ -93,6 +93,13 @@ INSERT INTO adm_plugin_state (code, description, createdat, stringvalue)
 VALUES ('UNINSTALL', 'Non installé', now(), 'Non installé');
 INSERT INTO adm_plugin_state (code, description, createdat, stringvalue)
 VALUES ('INSTALL', 'Installé', now(), 'Installé');
+-----------Plugin Type ------------------------
+INSERT INTO adm_plugin_type (code, description, createdat, stringvalue)
+VALUES ('ADDON', 'Extension', now(), 'Extension');
+INSERT INTO adm_plugin_type (code, description, createdat, stringvalue)
+VALUES ('LIBRARY', 'Bibliothèque logicielle', now(), 'Bibliothèque logicielle');
+INSERT INTO adm_plugin_type (code, description, createdat, stringvalue)
+VALUES ('WEBAPP', 'Application web', now(), 'Application web');
 -------------------Workflow definition status -----
 INSERT INTO adm_wfdef_state (code, description, createdAt, stringvalue)
 VALUES ('INVALID', 'Validation échouée', now(), 'Validation échouée');

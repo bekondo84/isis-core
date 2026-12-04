@@ -1,6 +1,7 @@
 package com.teratech.isis.services.impl;
 
 import com.google.common.io.Files;
+import com.teratech.PluginTypeModel;
 import com.teratech.beans.PluginCategoryData;
 import com.teratech.beans.PluginData;
 import com.teratech.dao.PersistenceManager;
@@ -548,6 +549,7 @@ public class PluginServiceImpl implements PluginService {
         try {
             RestrictionsContainer container = RestrictionsContainer.newInstance();
             container.addEq("state.code", PluginStateModel.INSTALL.getCode());
+            container.addNotEq("type.code", PluginTypeModel.LIBRARY.getCode());
             List<PluginModel> dbplugins = flexibleSearch.doSearch(PluginModel.class, container, new HashMap<>(), new HashSet<>(), 0, -1);
             return dbplugins.stream().map(plug -> {
                 PluginData pluginData = new PluginData();

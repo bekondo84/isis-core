@@ -13,6 +13,9 @@ import java.util.List;
 public class PluginData implements Serializable {
     private String id ;
     private String version;
+    private String type;
+    private String entryPoint;
+    private AbstractMenuData menu;
     private String name;
     private String icon;
     private String color;
@@ -170,5 +173,21 @@ public class PluginData implements Serializable {
 
     public void setColor(String color) {
         this.color = color;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getEntryPoint() {
+        return entryPoint;
+    }
+
+    public void setEntryPoint(String entryPoint) {
+        this.entryPoint = entryPoint;
     }
 }

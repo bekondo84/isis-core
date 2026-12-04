@@ -1,5 +1,6 @@
 package com.teratech.model;
 
+import com.teratech.PluginTypeModel;
 import com.teratech.model.generic.AbstractItem;
 import com.teratech.model.media.MediaModel;
 import jakarta.persistence.*;
@@ -28,6 +29,10 @@ public class PluginModel extends AbstractItem implements Serializable {
     @ManyToOne
     @JoinColumn(name = "state")
     private PluginStateModel state;
+    @ManyToOne
+    @JoinColumn(name = "type")
+    private PluginTypeModel type;
+    private String entryPoint;
     private boolean autoInstall = false;
     private String summary;
     private String description;
@@ -38,6 +43,7 @@ public class PluginModel extends AbstractItem implements Serializable {
     private boolean install = false;
     //@Temporal(TemporalType.TIMESTAMP)
     private LocalDateTime instaldate;
+
     /**
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(
@@ -207,6 +213,22 @@ public class PluginModel extends AbstractItem implements Serializable {
 
     public void setAuthor(String author) {
         this.author = author;
+    }
+
+    public PluginTypeModel getType() {
+        return type;
+    }
+
+    public void setType(PluginTypeModel type) {
+        this.type = type;
+    }
+
+    public String getEntryPoint() {
+        return entryPoint;
+    }
+
+    public void setEntryPoint(String entryPoint) {
+        this.entryPoint = entryPoint;
     }
 
     @Override

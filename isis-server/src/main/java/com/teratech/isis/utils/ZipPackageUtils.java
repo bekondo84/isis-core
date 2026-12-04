@@ -1,5 +1,6 @@
 package com.teratech.isis.utils;
 
+import com.teratech.PluginTypeModel;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.dao.PersistenceManager;
 import com.teratech.model.PluginModel;
@@ -221,6 +222,16 @@ public class ZipPackageUtils {
                     plugin.setWebsite(getTagValue(contact, "website"));
                     plugin.setEmail(getTagValue(contact, "email"));
                     plugin.setPhone(getTagValue(contact, "phone"));
+                }
+                Element typeElement = (Element) document.getElementsByTagName("type").item(0);
+                String type = typeElement.getAttribute("name");
+                if (type.equals("webapp")) {
+                    plugin.setType(PluginTypeModel.WEBAPP);
+                    plugin.setEntryPoint(getTagValue(typeElement, "entryPoint"));
+                } else if (type.equals("library")) {
+                    plugin.setType(PluginTypeModel.LIBRARY);
+                } else {
+                    plugin.setType(PluginTypeModel.ADDON);
                 }
             }
         }

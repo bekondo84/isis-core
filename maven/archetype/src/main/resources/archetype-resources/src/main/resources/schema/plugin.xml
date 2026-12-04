@@ -8,6 +8,7 @@
 
     <name>Administration</name>
     <version>1.0.0</version>
+    <type name="addon" />
     <icon>Briefcase</icon>
     <color>${symbol_pound}10b981</color>
     <author>Tera Tech Inc.</author>

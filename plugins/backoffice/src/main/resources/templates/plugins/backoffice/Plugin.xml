@@ -11,6 +11,8 @@
             <ls:column qualifier="version" search="true" />
             <ls:column qualifier="category" search="true" />
             <ls:column qualifier="state" search="true" widget="manytoone"/>
+            <ls:column qualifier="type" search="true" widget="manytoone" />
+            <ls:column qualifier="entryPoint" search="true" show="false" />
             <ls:column qualifier="autoInstall" search="false" />
             <ls:column qualifier="install"  search="false" />
             <ls:column qualifier="instaldate"  search="false" widget="datetime-local"/>
@@ -37,6 +39,8 @@
                         <e:field qualifier="name" />
                         <e:field qualifier="version" />
                         <e:field qualifier="state" widget="manytoone" />
+                        <e:field qualifier="type" widget="manytoone" />
+                        <e:field qualifier="entryPoint" />
                         <e:field qualifier="install" widget="switch" />
                         <e:field qualifier="instaldate" widget="datetime-local" />
                         <e:field qualifier="summary" />

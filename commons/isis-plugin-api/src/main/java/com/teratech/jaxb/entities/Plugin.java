@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.12.03 à 10:40:09 AM CET 
+// Généré le : 2026.12.04 à 03:35:19 PM CET 
 //
 
 
@@ -23,6 +23,7 @@ import jakarta.xml.bind.annotation.*;
  *       &lt;sequence&gt;
  *         &lt;element name="name" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
  *         &lt;element name="version" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
+ *         &lt;element name="type" type="{http://www.isis.cm/config/plugin}pluginType"/&gt;
  *         &lt;element name="icon" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
  *         &lt;element name="color" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
  *         &lt;element name="author" type="{http://www.w3.org/2001/XMLSchema}string"/&gt;
@@ -46,6 +47,7 @@ import jakarta.xml.bind.annotation.*;
 @XmlType(name = "", propOrder = {
     "name",
     "version",
+    "type",
     "icon",
     "color",
     "author",
@@ -65,6 +67,8 @@ public class Plugin {
     protected String name;
     @XmlElement(namespace = "http://www.isis.cm/config/plugin", required = true)
     protected String version;
+    @XmlElement(namespace = "http://www.isis.cm/config/plugin", required = true)
+    protected PluginType type;
     @XmlElement(namespace = "http://www.isis.cm/config/plugin", required = true)
     protected String icon;
     @XmlElement(namespace = "http://www.isis.cm/config/plugin", required = true)
@@ -134,6 +138,30 @@ public class Plugin {
      */
     public void setVersion(String value) {
         this.version = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété type.
+     * 
+     * @return
+     *     possible object is
+     *     {@link PluginType }
+     *     
+     */
+    public PluginType getType() {
+        return type;
+    }
+
+    /**
+     * Définit la valeur de la propriété type.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link PluginType }
+     *     
+     */
+    public void setType(PluginType value) {
+        this.type = value;
     }
 
     /**
