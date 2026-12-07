@@ -66,6 +66,14 @@
         <xsd:attribute name="id"
                        type="xsd:string"
                        use="required"/>
+        <xsd:attribute name="version"
+                       type="xsd:string"
+                       use="required"/>
+        <xsd:attribute name="optional"
+                       type="xsd:boolean"
+                       default="true"/>
+        <xsd:attribute name="comment"
+                       type="xsd:string"/>
     </xsd:complexType>
 
     <xsd:complexType name="dependsType">

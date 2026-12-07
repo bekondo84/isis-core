@@ -7,10 +7,7 @@ import com.teratech.model.PluginModel;
 import com.teratech.tools.persistence.RestrictionsContainer;
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
+import java.util.*;
 
 public interface PluginDao {
 
@@ -71,7 +68,7 @@ public interface PluginDao {
    default PluginModel saveORUpdate(PluginModel plugin) throws ModelServiceException {
        try {
            getPersistenceManager().save(plugin);
-       } catch (IllegalAccessException | NoSuchFieldException e) {
+       } catch (IllegalAccessException | NoSuchFieldException  e) {
            throw new ModelServiceException(e);
        }
        return plugin;

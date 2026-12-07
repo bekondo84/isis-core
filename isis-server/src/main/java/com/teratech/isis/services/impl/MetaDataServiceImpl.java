@@ -123,6 +123,16 @@ public class MetaDataServiceImpl implements MetaDataService {
             metaData.setAction(annot.value());
         }
 
+        if (clazz.isAnnotationPresent(MetaDataConf.class)) {
+            MetaDataConf annot = (MetaDataConf) clazz.getAnnotation(MetaDataConf.class);
+            if (Objects.nonNull(annot.action())) {
+                metaData.setAction(annot.action().value());
+            }
+            metaData.setCanCreate(annot.canCreate());
+            metaData.setCanUpdate(annot.canUpdate());
+            metaData.setCanDelete(annot.canDelete());
+        }
+
         if (Modifier.isAbstract(clazz.getModifiers())) {
             metaData.setCanCreate(false);
             metaData.setCanDelete(false);
@@ -258,6 +268,13 @@ public class MetaDataServiceImpl implements MetaDataService {
         List<Field> collectionsFields = fields.stream().filter(field -> Collection.class.isAssignableFrom(field.getType())).collect(Collectors.toUnmodifiableList());
         int index = 1 ;
         SectionData commonSection = new SectionData("hac.commons.section", i18NService.getMessage(wrapper, "hac.commons.section"), 3);
+        MetaDataConf annot = null;
+        if (clazz.isAnnotationPresent(MetaDataConf.class)) {
+            annot = (MetaDataConf) clazz.getAnnotation(MetaDataConf.class);
+        }
+        if (Objects.nonNull(annot)) {
+            commonSection.setColumns(annot.columns());
+        }
         commonSection.setPosition(index);
         //commonSection.setTitle(i18NService.getMessage(wrapper, commonSection.));
         formData.addSection(commonSection);
@@ -277,6 +294,10 @@ public class MetaDataServiceImpl implements MetaDataService {
         /*if (principal) */{
             for (Field field : collectionsFields) {
                 SectionData sectionData = new SectionData(field.getName(), i18NService.getMessage(wrapper, field.getName()), 1);
+
+                if (Objects.nonNull(annot)) {
+                    sectionData.setColumns(annot.columns());
+                }
                 index +=1;
                 sectionData.setPosition(index);
                 formData.addSection(sectionData);

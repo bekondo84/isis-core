@@ -134,11 +134,18 @@ INSERT INTO public.adm_plugin(
 INSERT INTO public.adm_plugin(
 	id, version, name, icon, color, sequence, autoinstall, summary, description, category, email, website, phone, install, instaldate, createdat, lastmodif)
 	VALUES ('purchase','1.0.0', 'Achats', 'Truck', '#ea580c', 10, false, 'Gestion des appels offres et commandes fournisseurs.', 'Gestion des appels offres et commandes fournisseurs.', 'operations', 'teratech@gmmail.com', 'www.teratech.cm', null, true, now(), now (), null);
------Fake MetaType
-INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
-VALUES ('Plugin', 'com.teratech.model.PluginModel', true, '', 'backoffice', '1.0.0', now());
+
+---------------------MEta type declaration
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
+VALUES ('Plugin', 'com.teratech.model.PluginModel', true, '', 'backoffice', '1.0.0', now(), 'Plugin.xml');
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('PluginCategory', 'com.teratech.model.PluginCategoryModel', true, '', 'backoffice', '1.0.0', now());
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
+VALUES ('PluginType', 'com.teratech.model.PluginTypeModel', true, '', 'backoffice', '1.0.0', now());
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
+VALUES ('PluginState', 'com.teratech.model.PluginStateModel', true, '', 'backoffice', '1.0.0', now());
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
+VALUES ('PluginDepends', 'com.teratech.model.PluginDependsModel', true, '', 'backoffice', '1.0.0', now(), 'pluginDepends.xml');
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('Business', 'com.teratech.model.security.BusinessModel', true, '', 'backoffice', '1.0.0', now());
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
@@ -161,7 +168,7 @@ INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin
 VALUES ('CronJob', 'com.teratech.model.jobs.CronJobModel', true, '', 'backoffice', '1.0.0', now());
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('CronJobHistory', 'com.teratech.model.jobs.CronJobHistoryModel', true, '', 'backoffice', '1.0.0', now());
-IINSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('CronJobResult', 'com.teratech.model.jobs.CronJobResultModel', true, '', 'backoffice', '1.0.0', now());
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('CronJobState', 'com.teratech.model.jobs.CronJobStateModel', true, '', 'backoffice', '1.0.0', now());

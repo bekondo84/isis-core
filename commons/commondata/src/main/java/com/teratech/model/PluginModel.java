@@ -1,6 +1,5 @@
 package com.teratech.model;
 
-import com.teratech.PluginTypeModel;
 import com.teratech.model.generic.AbstractItem;
 import com.teratech.model.media.MediaModel;
 import jakarta.persistence.*;
@@ -8,7 +7,7 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -44,18 +43,13 @@ public class PluginModel extends AbstractItem implements Serializable {
     //@Temporal(TemporalType.TIMESTAMP)
     private LocalDateTime instaldate;
 
-    /**
-    @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(
-            name = "adm_plugin_depend",
-            joinColumns ={
-                    @JoinColumn(name = "plugin_id", referencedColumnName = "id"),
-                    @JoinColumn(name = "plugin_version", referencedColumnName = "version")
-            }
-    )
-    @Column(name = "name")
-    private List<String> dependencies = new ArrayList<>();
-     */
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumns({
+            @JoinColumn(name = "plugin_id"),
+            @JoinColumn(name="plugin_version")
+    })
+    private List<PluginDependsModel> dependencies = new ArrayList<>();
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "adm_plugin_media",
           joinColumns = {
@@ -229,6 +223,24 @@ public class PluginModel extends AbstractItem implements Serializable {
 
     public void setEntryPoint(String entryPoint) {
         this.entryPoint = entryPoint;
+    }
+
+    public List<PluginDependsModel> getDependencies() {
+        return Collections.unmodifiableList(dependencies);
+    }
+
+    public void setDependencies(List<PluginDependsModel> dependencies) {
+        this.dependencies = dependencies;
+    }
+
+    public void  addDependency(PluginDependsModel dependency) {
+
+        if (this.dependencies == null) {
+            this.dependencies = new ArrayList<>();
+        }
+        if (!this.dependencies.contains(dependency)) {
+            this.dependencies.add(dependency);
+        }
     }
 
     @Override

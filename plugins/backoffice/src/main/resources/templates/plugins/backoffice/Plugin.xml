@@ -58,6 +58,9 @@
                     <e:section name="plugin.description" columns="1" position="98">
                         <e:field qualifier="description" widget="textarea" />
                     </e:section>
+                    <e:section name="plugin.dependencies" position="97" columns="1">
+                        <e:field qualifier="dependencies" widget="onetomany" />
+                    </e:section>
                 </e:form>
             </e:common>
         </e:component>

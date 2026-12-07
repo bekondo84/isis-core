@@ -1,6 +1,7 @@
 package com.teratech.exceptions;
 
 import java.security.PrivilegedActionException;
+import java.util.Objects;
 
 public class ApplicationException extends Exception {
     public static final String OK = "200";
@@ -40,7 +41,7 @@ public class ApplicationException extends Exception {
      * @since 1.4
      */
     public ApplicationException(String code, String message, Throwable cause) {
-        super(message, cause);
+        super(cause.getMessage(), cause);
         this.code = code;
     }
 

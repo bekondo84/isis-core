@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<context xmlns="http://www.isis.cm/config/isis-template"
+         xmlns:ls="http://www.isis.cm/config/list-view"
+         xmlns:form="http://www.isis.cm/config/editor-area">
+    <ls:list-view>
+        <ls:list>
+            <ls:column qualifier="dependId" search="true"/>
+            <ls:column qualifier="dependVersion" search="true" />
+            <ls:column qualifier="optional" widget="switch" />
+            <ls:column qualifier="comment"  />
+        </ls:list>
+    </ls:list-view>
+    <form:editor-area delete="false" update="false" create="false">
+        <form:component>
+            <form:common>
+                <form:form>
+                    <form:section name="commons.section" columns="2" position="100">
+                        <form:field qualifier="dependId" />
+                        <form:field qualifier="dependVersion" />
+                        <form:field qualifier="optional" />
+                    </form:section>
+                    <form:section name="section.comment" columns="1" position="90">
+                        <form:field qualifier="comment" widget="textarea" />
+                    </form:section>
+                </form:form>
+            </form:common>
+        </form:component>
+    </form:editor-area>
+</context>

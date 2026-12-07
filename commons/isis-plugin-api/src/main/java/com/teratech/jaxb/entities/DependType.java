@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.12.04 à 03:35:19 PM CET 
+// Généré le : 2026.12.05 à 01:57:23 PM CET 
 //
 
 
@@ -24,6 +24,9 @@ import jakarta.xml.bind.annotation.XmlType;
  *   &lt;complexContent&gt;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
  *       &lt;attribute name="id" use="required" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
+ *       &lt;attribute name="version" use="required" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
+ *       &lt;attribute name="optional" type="{http://www.w3.org/2001/XMLSchema}boolean" default="true" /&gt;
+ *       &lt;attribute name="comment" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
  *     &lt;/restriction&gt;
  *   &lt;/complexContent&gt;
  * &lt;/complexType&gt;
@@ -37,6 +40,12 @@ public class DependType {
 
     @XmlAttribute(name = "id", required = true)
     protected String id;
+    @XmlAttribute(name = "version", required = true)
+    protected String version;
+    @XmlAttribute(name = "optional")
+    protected Boolean optional;
+    @XmlAttribute(name = "comment")
+    protected String comment;
 
     /**
      * Obtient la valeur de la propriété id.
@@ -60,6 +69,82 @@ public class DependType {
      */
     public void setId(String value) {
         this.id = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété version.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getVersion() {
+        return version;
+    }
+
+    /**
+     * Définit la valeur de la propriété version.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setVersion(String value) {
+        this.version = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété optional.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Boolean }
+     *     
+     */
+    public boolean isOptional() {
+        if (optional == null) {
+            return true;
+        } else {
+            return optional;
+        }
+    }
+
+    /**
+     * Définit la valeur de la propriété optional.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Boolean }
+     *     
+     */
+    public void setOptional(Boolean value) {
+        this.optional = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété comment.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getComment() {
+        return comment;
+    }
+
+    /**
+     * Définit la valeur de la propriété comment.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setComment(String value) {
+        this.comment = value;
     }
 
 }

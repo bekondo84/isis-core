@@ -1,10 +1,17 @@
 package com.teratech.model;
 
+import com.teratech.annotations.MetaDataConf;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+@MetaDataConf(
+        canCreate = false,
+        canUpdate = false,
+        canDelete = false,
+        columns = 2
+)
 @Entity
 @Table(name = "adm_plugin_state")
 public class PluginStateModel extends AbstractItem {

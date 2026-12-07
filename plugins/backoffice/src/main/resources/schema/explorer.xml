@@ -76,11 +76,29 @@
             icon="fa-solid fa-cubes">
 
         <navigation-node
-                id="backoffice.explorer.plugins"
-                code="Plugin"
-                position="10"
-                icon="fa-solid fa-puzzle-piece"
-                viewMode="list,view" />
+                id="backoffice.plugins.node"
+                position="10" >
+            <navigation-node
+                    id="backoffice.explorer.plugins"
+                    code="Plugin"
+                    position="10"
+                    icon="fa-solid fa-puzzle-piece"
+                    viewMode="list,view" />
+            <navigation-node
+                    id="backoffice.plugins.categories"
+                    code="PluginCategory"
+                    position="20"
+                    viewMode="list,view" />
+            <navigation-node id="backoffice.plugins.types"
+                             code="PluginType"
+                             position="30"
+                             viewMode="list,view" />
+            <navigation-node id="backoffice.plugins.states"
+                             code="PluginState"
+                             position="40"
+                             viewMode="list,view" />
+        </navigation-node>
+
 
         <navigation-node
                 id="backoffice.ecosystem.navigation"

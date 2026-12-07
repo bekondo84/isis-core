@@ -1,22 +1,23 @@
 package com.teratech.isis.utils;
 
-import com.teratech.PluginTypeModel;
+import com.teratech.exceptions.ApplicationException;
+import com.teratech.model.PluginDependsModel;
 import com.teratech.dao.FlexibleSearch;
+import com.teratech.model.PluginStateModel;
+import com.teratech.model.PluginTypeModel;
 import com.teratech.dao.PersistenceManager;
 import com.teratech.model.PluginModel;
-import com.teratech.utils.ApplicationConstans;
+import com.teratech.services.I18NService;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.zip.ZipEntry;
@@ -182,6 +183,35 @@ public class ZipPackageUtils {
         }
     }
 
+    /**
+     *
+     * @param plugin
+     * @param i18NService
+     * @param flexibleSearch
+     * @param persistenceManager
+     * @throws Exception
+     */
+    public static void checkPluginDependencies(PluginModel plugin, FlexibleSearch flexibleSearch, PersistenceManager persistenceManager, I18NService i18NService) throws Exception
+    {
+        if (Objects.isNull(plugin)) {
+            throw new IllegalArgumentException("Plugin is null");
+        }
+        Map<String, String> notInstallPlugins = new HashMap<>();
+
+        for (PluginDependsModel depends :  plugin.getDependencies()) {
+            PluginModel dependency = flexibleSearch.find(new PluginModel(depends.getDependId(), depends.getDependVersion()));
+
+            if (Objects.isNull(dependency)
+              || !depends.isOptional() && !dependency.getState().getCode().equals(PluginStateModel.INSTALL.getCode())) {
+                notInstallPlugins.put(depends.getDependId(), depends.getDependVersion());
+            }
+        }
+
+        if (!notInstallPlugins.isEmpty()) {
+            String depends = notInstallPlugins.keySet().stream().map(key -> key + " : " + notInstallPlugins.get(key)).reduce("", (a, b) -> a + "; " + b);
+            throw new ApplicationException(ApplicationException.INTERNAL_SERVER_ERROR, String.format(i18NService.getMessage("plugin.install.missing.dependences.error"), depends));
+        }
+    }
     public static void fillPlugin (PluginModel plugin, File zipPackage) throws  Exception
     {
         if (Objects.isNull(plugin)) {
@@ -232,6 +262,25 @@ public class ZipPackageUtils {
                     plugin.setType(PluginTypeModel.LIBRARY);
                 } else {
                     plugin.setType(PluginTypeModel.ADDON);
+                }
+                //Extraction des dependances
+                NodeList depends =  document.getElementsByTagName("depends");
+
+                if (Objects.nonNull(depends) && depends.getLength() > 0) {
+                    Element dependsElement = (Element) depends.item(0);
+                    NodeList dependencies = dependsElement.getElementsByTagName("depend");
+
+                    for (int i = 0; i <dependencies.getLength(); i++) {
+                        Node node = dependencies.item(i);
+                        if (Objects.nonNull(node) && node.getNodeType() == Node.ELEMENT_NODE) {
+                            Element depend = (Element) node;
+                            String dependId = depend.getAttribute("id");
+                            String dependVersion = depend.getAttribute("version");
+                            String comment = depend.getAttribute("comment");
+                            boolean optional = Boolean.parseBoolean(depend.getAttribute("optional"));
+                            plugin.addDependency(new PluginDependsModel(dependId, dependVersion, optional, comment));
+                        }
+                    }
                 }
             }
         }
@@ -287,5 +336,6 @@ public class ZipPackageUtils {
             return extension;
         }
     }
+
 
 }

@@ -1,7 +1,6 @@
 package com.teratech.isis.services.impl;
 
-import com.google.common.io.Files;
-import com.teratech.PluginTypeModel;
+import com.teratech.model.PluginTypeModel;
 import com.teratech.beans.PluginCategoryData;
 import com.teratech.beans.PluginData;
 import com.teratech.dao.PersistenceManager;
@@ -24,7 +23,6 @@ import com.teratech.jaxb.entities.Plugin;
 import com.teratech.services.JAXBService;
 import com.teratech.services.impl.JAXBServiceImpl;
 import com.teratech.tools.persistence.RestrictionsContainer;
-import com.teratech.utils.ApplicationConstans;
 import com.teratech.utils.ApplicationConstans.Plugins;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfo;
@@ -34,7 +32,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.xml.bind.JAXBException;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
-import org.apache.tools.zip.ZipUtil;
 import org.pf4j.PluginManager;
 import org.pf4j.PluginState;
 import org.pf4j.PluginWrapper;
@@ -44,14 +41,11 @@ import org.springframework.util.CollectionUtils;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Path;
 import java.util.*;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import java.util.zip.ZipFile;
 
 import static com.teratech.exceptions.ApplicationException.NO_CONTENT;
 
@@ -290,11 +284,14 @@ public class PluginServiceImpl implements PluginService {
         if (!pluginPackageFile.exists()) {
             throw new FileNotFoundException(String.format("%s not found", pluginPackage));
         }
+
         if (!pluginTMPDir.exists()) {
             pluginTMPDir.mkdirs();
         }
 
         try {
+            //Check if all declare depencies are install
+            ZipPackageUtils.checkPluginDependencies(plugin, flexibleSearch, persistenceManager, i18NService);
             //Stop if ON
             stopAndUnloadPlugin(plugin);
             ZipPackageUtils.unzip(pluginPackageFile, pluginTMPDir);
