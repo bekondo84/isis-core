@@ -3,6 +3,7 @@ package com.teratech.isis.handler;
 
 import com.teratech.exceptions.ApplicationException;
 import io.jsonwebtoken.ExpiredJwtException;
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.exception.ExceptionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,7 +41,8 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse().setDate(LocalDateTime.now())
                 .setMessage(e.getMessage())
                 .setStatus(getHttpStatus(e).value())
-                .setErroCode(ApplicationException.class.getName());
+                .setErroCode(ApplicationException.class.getName())
+                .setTitle(StringUtils.isBlank(e.getTitle()) ?  "System error": e.getTitle());
 
         LOG.error(e.getMessage(), e);
         return new ResponseEntity<>(error, getHttpStatus(e));
@@ -56,7 +58,8 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse().setDate(LocalDateTime.now())
                 .setMessage(Objects.nonNull(cause) ? cause.getMessage() : e.getMessage())
                 .setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value())
-                .setErroCode(Exception.class.getName());
+                .setErroCode(Exception.class.getName())
+                .setTitle("System Error");
 
         LOG.error(e.getMessage(), e);
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);

@@ -10,6 +10,7 @@ public class ErrorResponse implements Serializable {
     private LocalDateTime date;
     private String message;
     private String erroCode;
+    private String title;
 
     public ErrorResponse() {
     }
@@ -47,6 +48,15 @@ public class ErrorResponse implements Serializable {
 
     public ErrorResponse setErroCode(String erroCode) {
         this.erroCode = erroCode;
+        return this;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public ErrorResponse setTitle(String title) {
+        this.title = title;
         return this;
     }
 }

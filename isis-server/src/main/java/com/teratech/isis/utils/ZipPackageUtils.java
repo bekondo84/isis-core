@@ -209,7 +209,7 @@ public class ZipPackageUtils {
 
         if (!notInstallPlugins.isEmpty()) {
             String depends = notInstallPlugins.keySet().stream().map(key -> key + " : " + notInstallPlugins.get(key)).reduce("", (a, b) -> a + "; " + b);
-            throw new ApplicationException(ApplicationException.INTERNAL_SERVER_ERROR, String.format(i18NService.getMessage("plugin.install.missing.dependences.error"), depends));
+            throw new ApplicationException(ApplicationException.INTERNAL_SERVER_ERROR, "Echec de validation", String.format(i18NService.getMessage("plugin.install.missing.dependences.error"), depends));
         }
     }
     public static void fillPlugin (PluginModel plugin, File zipPackage) throws  Exception

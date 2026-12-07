@@ -230,6 +230,7 @@ public class PluginServiceImpl implements PluginService {
             return true;
         } finally {
             plugin.setState(flexibleSearch.find(PluginStateModel.UNINSTALL));
+            plugin.setInstall(false);
             pluginDao.saveORUpdate(plugin);
         }
 
@@ -307,6 +308,7 @@ public class PluginServiceImpl implements PluginService {
             ZipPackageUtils.copyPluginJarFile(plugin, tmpDir);
             //Change the state of the plugin to INSTALL
             plugin.setState(flexibleSearch.find(PluginStateModel.INSTALL));
+            plugin.setInstall(true);
             persistenceManager.save(plugin);
             //Execution des scripts de création et de mise à jour des schemas
             ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "schema"), persistenceManager);

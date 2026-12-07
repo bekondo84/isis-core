@@ -12,6 +12,8 @@ public class ApplicationException extends Exception {
     public static final String NOT_ACCEPTABLE = "502";
 
     private String code ;
+    private String title;
+
 
     /**
      * Constructs a new exception with the specified detail message.  The
@@ -24,6 +26,12 @@ public class ApplicationException extends Exception {
     public ApplicationException(String code, String message) {
         super(message);
         this.code = code;
+    }
+
+    public ApplicationException(String code, String title, String message) {
+        super(message);
+        this.code = code;
+        this.title = title;
     }
 
     /**
@@ -43,6 +51,12 @@ public class ApplicationException extends Exception {
     public ApplicationException(String code, String message, Throwable cause) {
         super(cause.getMessage(), cause);
         this.code = code;
+    }
+
+    public ApplicationException(String code, String title, String message, Throwable cause) {
+        super(cause.getMessage(), cause);
+        this.code = code;
+        this.title = title;
     }
 
     /**
@@ -83,7 +97,17 @@ public class ApplicationException extends Exception {
         this.code = code;
     }
 
+    public ApplicationException(String code, String title, String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
+        super(message, cause, enableSuppression, writableStackTrace);
+        this.code = code;
+        this.title = title;
+    }
+
     public String getCode() {
         return code;
+    }
+
+    public String getTitle() {
+        return title;
     }
 }
