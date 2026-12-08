@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.isis.cm/config/isis-kaban"
+           xmlns:tns="http://www.isis.cm/config/isis-kaban"
+           xmlns:sta="http://www.isis.cm/config/isis-states"
+           elementFormDefault="qualified">
+    <xs:import namespace="http://www.isis.cm/config/isis-states" schemaLocation="isis-states.xsd" />
+
+    <!-- Élément racine pour la génération @XmlRootElement avec JAXB -->
+    <xs:element name="kaban" type="tns:Kaban" />
+
+    <!-- Modes d'affichage de l'image sur la carte -->
+    <xs:simpleType name="ImageLayoutType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="thumbnail" />
+            <xs:enumeration value="cover" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Direction de tri -->
+    <xs:simpleType name="SortDirectionType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="asc" />
+            <xs:enumeration value="desc" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="extras">
+        <xs:sequence>
+            <xs:element name="extra"
+                        type="xs:string"
+                        minOccurs="0"
+                        maxOccurs="4" />
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Kaban">
+        <xs:all>
+            <!-- Champs secondaires affichés en bas de carte (max 4 pour garder la carte compacte) -->
+            <xs:element name="extras" type="tns:extras" minOccurs="0" maxOccurs="1" />
+            <xs:element ref="sta:states" minOccurs="0" maxOccurs="1" />
+        </xs:all>
+
+        <!-- Champs principaux de la carte -->
+        <xs:attribute name="title"
+                      type="xs:string"
+                      use="required" />
+
+        <xs:attribute name="subtitle"
+                      type="xs:string"
+                      use="optional" />
+
+        <xs:attribute name="image"
+                      type="xs:string"
+                      use="optional" />
+
+        <xs:attribute name="imageLayout"
+                      type="tns:ImageLayoutType"
+                      use="optional"
+                      default="thumbnail" />
+
+        <!-- Regroupement par état & apparence -->
+        <xs:attribute name="statusField"
+                      type="xs:string"
+                      use="optional" />
+
+        <xs:attribute name="colorField"
+                      type="xs:string"
+                      use="optional" />
+
+        <!-- Tri par défaut des cartes dans les colonnes -->
+        <xs:attribute name="sortBy"
+                      type="xs:string"
+                      use="optional" />
+
+        <xs:attribute name="sortDirection"
+                      type="tns:SortDirectionType"
+                      use="optional"
+                      default="asc" />
+
+        <!-- Comportements UI -->
+        <xs:attribute name="draggable"
+                      type="xs:boolean"
+                      use="optional"
+                      default="true" />
+
+        <xs:attribute name="quickCreate"
+                      type="xs:boolean"
+                      use="optional"
+                      default="true" />
+
+        <xs:attribute name="hideEmptyColumns"
+                      type="xs:boolean"
+                      use="optional"
+                      default="false" />
+    </xs:complexType>
+
+</xs:schema>

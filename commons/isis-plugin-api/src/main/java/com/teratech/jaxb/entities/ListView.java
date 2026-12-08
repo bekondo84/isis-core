@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.12.05 à 01:57:23 PM CET 
+// Généré le : 2026.12.08 à 03:08:08 PM CET 
 //
 
 
@@ -22,8 +22,6 @@ import jakarta.xml.bind.annotation.*;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
  *       &lt;all&gt;
  *         &lt;element name="list" type="{http://www.isis.cm/config/list-view}listViewType" minOccurs="0"/&gt;
- *         &lt;element name="kanban" type="{http://www.isis.cm/config/list-view}templateType" minOccurs="0"/&gt;
- *         &lt;element name="calendar" type="{http://www.isis.cm/config/list-view}templateType" minOccurs="0"/&gt;
  *         &lt;element ref="{http://www.isis.cm/config/isis-actions}actions" minOccurs="0"/&gt;
  *         &lt;element ref="{http://www.isis.cm/config/isis-search}search" minOccurs="0"/&gt;
  *       &lt;/all&gt;
@@ -43,10 +41,6 @@ public class ListView {
 
     @XmlElement(namespace = "http://www.isis.cm/config/list-view")
     protected ListViewType list;
-    @XmlElement(namespace = "http://www.isis.cm/config/list-view")
-    protected TemplateType kanban;
-    @XmlElement(namespace = "http://www.isis.cm/config/list-view")
-    protected TemplateType calendar;
     @XmlElement(namespace = "http://www.isis.cm/config/isis-actions")
     protected Actions actions;
     @XmlElement(namespace = "http://www.isis.cm/config/isis-search")
@@ -74,54 +68,6 @@ public class ListView {
      */
     public void setList(ListViewType value) {
         this.list = value;
-    }
-
-    /**
-     * Obtient la valeur de la propriété kanban.
-     * 
-     * @return
-     *     possible object is
-     *     {@link TemplateType }
-     *     
-     */
-    public TemplateType getKanban() {
-        return kanban;
-    }
-
-    /**
-     * Définit la valeur de la propriété kanban.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link TemplateType }
-     *     
-     */
-    public void setKanban(TemplateType value) {
-        this.kanban = value;
-    }
-
-    /**
-     * Obtient la valeur de la propriété calendar.
-     * 
-     * @return
-     *     possible object is
-     *     {@link TemplateType }
-     *     
-     */
-    public TemplateType getCalendar() {
-        return calendar;
-    }
-
-    /**
-     * Définit la valeur de la propriété calendar.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link TemplateType }
-     *     
-     */
-    public void setCalendar(TemplateType value) {
-        this.calendar = value;
     }
 
     /**

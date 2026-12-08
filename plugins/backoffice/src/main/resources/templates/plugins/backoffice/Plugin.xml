@@ -3,7 +3,9 @@
          xmlns:ls="http://www.isis.cm/config/list-view"
          xmlns:e="http://www.isis.cm/config/editor-area"
          xmlns:st="http://www.isis.cm/config/isis-states"
-         xmlns:ac="http://www.isis.cm/config/isis-actions">
+         xmlns:ac="http://www.isis.cm/config/isis-actions"
+         xmlns:ka="http://www.isis.cm/config/isis-kaban"
+         viewMode="list,kaban,view">
     <ls:list-view>
         <ls:list>
             <ls:column qualifier="id" search="true" />
@@ -76,4 +78,22 @@
             <st:state code="UNINSTALL" />
         </st:states>
     </e:editor-area>
+    <ka:kaban title="id"
+              subtitle="name"
+              colorField="color"
+              draggable="true"
+              statusField="state">
+        <ka:extras>
+            <ka:extra>summary</ka:extra>
+            <ka:extra>author</ka:extra>
+            <ka:extra>email</ka:extra>
+            <ka:extra>website</ka:extra>
+        </ka:extras>
+        <st:states field="state.code">
+            <st:state code="AVAILABLE" />
+            <st:state code="INSTALL" />
+            <st:state code="UNINSTALL" />
+        </st:states>
+    </ka:kaban>
+
 </context>

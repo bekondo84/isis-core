@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.12.05 à 01:57:23 PM CET 
+// Généré le : 2026.12.08 à 03:08:08 PM CET 
 //
 
 
@@ -37,6 +37,7 @@ public class ObjectFactory {
     private final static QName _States_QNAME = new QName("http://www.isis.cm/config/isis-states", "states");
     private final static QName _Shutcuts_QNAME = new QName("http://www.isis.cm/config/isis-shutcut", "shutcuts");
     private final static QName _ExplorerTree_QNAME = new QName("http://www.isis.cm/config/explorer-tree", "explorer-tree");
+    private final static QName _Kaban_QNAME = new QName("http://www.isis.cm/config/isis-kaban", "kaban");
     private final static QName _Search_QNAME = new QName("http://www.isis.cm/config/isis-search", "search");
 
     /**
@@ -335,6 +336,22 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link Kaban }
+     * 
+     */
+    public Kaban createKaban() {
+        return new Kaban();
+    }
+
+    /**
+     * Create an instance of {@link Extras }
+     * 
+     */
+    public Extras createExtras() {
+        return new Extras();
+    }
+
+    /**
      * Create an instance of {@link ListView }
      * 
      */
@@ -351,19 +368,19 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link TemplateType }
-     * 
-     */
-    public TemplateType createTemplateType() {
-        return new TemplateType();
-    }
-
-    /**
      * Create an instance of {@link Search }
      * 
      */
     public Search createSearch() {
         return new Search();
+    }
+
+    /**
+     * Create an instance of {@link TemplateType }
+     * 
+     */
+    public TemplateType createTemplateType() {
+        return new TemplateType();
     }
 
     /**
@@ -528,6 +545,19 @@ public class ObjectFactory {
     @XmlElementDecl(namespace = "http://www.isis.cm/config/explorer-tree", name = "explorer-tree")
     public JAXBElement<com.isis.generated.ExplorerTree> createExplorerTree(com.isis.generated.ExplorerTree value) {
         return new JAXBElement<com.isis.generated.ExplorerTree>(_ExplorerTree_QNAME, ExplorerTree.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link Kaban }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link Kaban }{@code >}
+     */
+    @XmlElementDecl(namespace = "http://www.isis.cm/config/isis-kaban", name = "kaban")
+    public JAXBElement<Kaban> createKaban(Kaban value) {
+        return new JAXBElement<Kaban>(_Kaban_QNAME, Kaban.class, null, value);
     }
 
     /**

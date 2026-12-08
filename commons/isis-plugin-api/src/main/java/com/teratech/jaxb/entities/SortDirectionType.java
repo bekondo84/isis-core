@@ -1,0 +1,57 @@
+//
+// Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
+// Voir https://eclipse-ee4j.github.io/jaxb-ri 
+// Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
+// Généré le : 2026.12.08 à 03:08:08 PM CET 
+//
+
+
+package com.teratech.jaxb.entities;
+
+import jakarta.xml.bind.annotation.XmlEnum;
+import jakarta.xml.bind.annotation.XmlEnumValue;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Classe Java pour SortDirectionType.
+ * 
+ * <p>Le fragment de schéma suivant indique le contenu attendu figurant dans cette classe.
+ * <pre>
+ * &lt;simpleType name="SortDirectionType"&gt;
+ *   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string"&gt;
+ *     &lt;enumeration value="asc"/&gt;
+ *     &lt;enumeration value="desc"/&gt;
+ *   &lt;/restriction&gt;
+ * &lt;/simpleType&gt;
+ * </pre>
+ * 
+ */
+@XmlType(name = "SortDirectionType", namespace = "http://www.isis.cm/config/isis-kaban")
+@XmlEnum
+public enum SortDirectionType {
+
+    @XmlEnumValue("asc")
+    ASC("asc"),
+    @XmlEnumValue("desc")
+    DESC("desc");
+    private final String value;
+
+    SortDirectionType(String v) {
+        value = v;
+    }
+
+    public String value() {
+        return value;
+    }
+
+    public static SortDirectionType fromValue(String v) {
+        for (SortDirectionType c: SortDirectionType.values()) {
+            if (c.value.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v);
+    }
+
+}

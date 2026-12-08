@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.12.05 à 01:57:23 PM CET 
+// Généré le : 2026.12.08 à 03:08:08 PM CET 
 //
 
 
@@ -20,16 +20,13 @@ import jakarta.xml.bind.annotation.*;
  * &lt;complexType&gt;
  *   &lt;complexContent&gt;
  *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
- *       &lt;choice&gt;
- *         &lt;sequence&gt;
- *           &lt;element ref="{http://www.isis.cm/config/list-view}list-view" minOccurs="0"/&gt;
- *           &lt;element ref="{http://www.isis.cm/config/editor-area}editor-area" minOccurs="0"/&gt;
- *           &lt;element name="calendar" type="{http://www.isis.cm/config/isis-calendar}Calendar" minOccurs="0"/&gt;
- *         &lt;/sequence&gt;
- *         &lt;sequence&gt;
- *           &lt;element ref="{http://www.isis.cm/config/dashboard}dashbord"/&gt;
- *         &lt;/sequence&gt;
- *       &lt;/choice&gt;
+ *       &lt;all&gt;
+ *         &lt;element ref="{http://www.isis.cm/config/list-view}list-view" minOccurs="0"/&gt;
+ *         &lt;element ref="{http://www.isis.cm/config/editor-area}editor-area" minOccurs="0"/&gt;
+ *         &lt;element ref="{http://www.isis.cm/config/isis-kaban}kaban" minOccurs="0"/&gt;
+ *         &lt;element name="calendar" type="{http://www.isis.cm/config/isis-calendar}Calendar" minOccurs="0"/&gt;
+ *         &lt;element ref="{http://www.isis.cm/config/dashboard}dashbord" minOccurs="0"/&gt;
+ *       &lt;/all&gt;
  *       &lt;attribute name="name" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
  *       &lt;attribute name="action" type="{http://www.w3.org/2001/XMLSchema}string" default="defaultAction" /&gt;
  *       &lt;attribute name="viewMode" type="{http://www.w3.org/2001/XMLSchema}string" default="list,view" /&gt;
@@ -42,10 +39,7 @@ import jakarta.xml.bind.annotation.*;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(name = "", propOrder = {
-    "listView",
-    "editorArea",
-    "calendar",
-    "dashbord"
+
 })
 @XmlRootElement(name = "context", namespace = "http://www.isis.cm/config/isis-template")
 public class Context {
@@ -54,6 +48,8 @@ public class Context {
     protected ListView listView;
     @XmlElement(name = "editor-area", namespace = "http://www.isis.cm/config/editor-area")
     protected EditorArea editorArea;
+    @XmlElement(namespace = "http://www.isis.cm/config/isis-kaban")
+    protected Kaban kaban;
     @XmlElement(namespace = "http://www.isis.cm/config/isis-template")
     protected Calendar calendar;
     protected Dashbord dashbord;
@@ -110,6 +106,30 @@ public class Context {
      */
     public void setEditorArea(EditorArea value) {
         this.editorArea = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété kaban.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Kaban }
+     *     
+     */
+    public Kaban getKaban() {
+        return kaban;
+    }
+
+    /**
+     * Définit la valeur de la propriété kaban.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Kaban }
+     *     
+     */
+    public void setKaban(Kaban value) {
+        this.kaban = value;
     }
 
     /**

@@ -6,26 +6,25 @@
         xmlns:list="http://www.isis.cm/config/list-view"
         xmlns:editor="http://www.isis.cm/config/editor-area"
         xmlns:dashboard="http://www.isis.cm/config/dashboard"
-        xmlns:calendar="http://www.isis.cm/config/isis-calendar">
+        xmlns:calendar="http://www.isis.cm/config/isis-calendar"
+        xmlns:kaban="http://www.isis.cm/config/isis-kaban">
         <xs:import namespace="http://www.isis.cm/config/list-view" schemaLocation="isis-listview.xsd"/>
         <xs:import namespace="http://www.isis.cm/config/editor-area" schemaLocation="isis-editorarea.xsd"/>
         <xs:import namespace="http://www.isis.cm/config/dashboard" schemaLocation="isis-dashboard.xsd"/>
         <xs:import namespace="http://www.isis.cm/config/isis-calendar" schemaLocation="isis-calendar.xsd"/>
+        <xs:import namespace="http://www.isis.cm/config/isis-kaban" schemaLocation="isis-kaban.xsd" />
 
 
     <xs:element name="context">
             <!-- Create context type represented configuration of item -->
             <xs:complexType>
-                <xs:choice>
-                    <xs:sequence>
-                        <xs:element ref="list:list-view" minOccurs="0" maxOccurs="1" xmlns:list="http://www.isis.cm/config/list-view" />
-                        <xs:element ref="editor:editor-area" minOccurs="0" maxOccurs="1" xmlns:editor="http://www.isis.cm/config/editor-area"/>
-                        <xs:element name="calendar" minOccurs="0" maxOccurs="1" type="calendar:Calendar" />
-                    </xs:sequence>
-                    <xs:sequence>
-                        <xs:element ref="dashboard:dashbord" minOccurs="1" maxOccurs="1" xmlns:dashboard="http://www.isis.cm/config/dashboard" />
-                    </xs:sequence>
-                </xs:choice>
+                <xs:all>
+                    <xs:element ref="list:list-view" minOccurs="0" maxOccurs="1" xmlns:list="http://www.isis.cm/config/list-view" />
+                    <xs:element ref="editor:editor-area" minOccurs="0" maxOccurs="1" xmlns:editor="http://www.isis.cm/config/editor-area"/>
+                    <xs:element ref="kaban:kaban"  minOccurs="0" maxOccurs="1" xmlns:kaban="http://www.isis.cm/config/isis-kaban" />
+                    <xs:element name="calendar" minOccurs="0" maxOccurs="1" type="calendar:Calendar" />
+                    <xs:element ref="dashboard:dashbord" minOccurs="0" maxOccurs="1" xmlns:dashboard="http://www.isis.cm/config/dashboard" />
+                </xs:all>
                 <xs:attribute name="name" type="xs:string" />
                 <xs:attribute name="action" type="xs:string" default="defaultAction"/>
                 <xs:attribute name="viewMode" type="xs:string" default="list,view"/>

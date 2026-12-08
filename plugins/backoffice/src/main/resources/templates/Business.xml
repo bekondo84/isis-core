@@ -3,7 +3,9 @@
          xmlns:ls="http://www.isis.cm/config/list-view"
          xmlns:s="http://www.isis.cm/config/isis-search"
          xmlns:a="http://www.isis.cm/config/isis-actions"
-         xmlns:e="http://www.isis.cm/config/editor-area">
+         xmlns:k="http://www.isis.cm/config/isis-kaban"
+         xmlns:e="http://www.isis.cm/config/editor-area"
+         viewMode="list,kaban,view">
     <ls:list-view>
         <ls:list>
             <ls:column qualifier="logo" search="false"  widget="media"/>
@@ -19,8 +21,19 @@
             <ls:column qualifier="fax" search="true" show="false"/>
             <ls:column qualifier="email" search="true" show="false"/>
         </ls:list>
-        <a:actions></a:actions>
     </ls:list-view>
+    <k:kaban title="code"
+             subtitle="name"
+             image="logo"
+             imageLayout="thumbnail" >
+        <k:extras>
+            <k:extra>nui</k:extra>
+            <k:extra>phone</k:extra>
+            <k:extra>email</k:extra>
+            <k:extra>website</k:extra>
+        </k:extras>
+    </k:kaban>
+
     <e:editor-area searchKey="code" createOnField="false" >
         <e:component>
             <e:common>

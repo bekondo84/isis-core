@@ -14,8 +14,6 @@
         <xs:complexType>
             <xs:all>
                 <xs:element name="list" type="tns:listViewType" minOccurs="0" maxOccurs="1" />
-                <xs:element name="kanban" type="tns:templateType" minOccurs="0" maxOccurs="1" />
-                <xs:element name="calendar" type="tns:templateType" minOccurs="0" maxOccurs="1" />
                 <xs:element ref="actions:actions" maxOccurs="1" minOccurs="0" xmlns:actions="http://www.isis.cm/config/isis-actions"/>
                 <xs:element ref="search:search" minOccurs="0" maxOccurs="1" xmlns:search="http://www.isis.cm/config/isis-search"/>
             </xs:all>

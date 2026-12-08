@@ -1,50 +1,137 @@
 package com.teratech.metadata;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class KabanViewData implements Serializable {
 
-    private boolean creatable;
-    private boolean deletable;
-    private boolean viewable;
-    private String template;
+    private String titleField;
+    private String subtitleField;
+    private String imageField;
+    private String imageLayout;
+    private String statusField;
+    private String colorField;
+    private String sortBy;
+    private String sortDirection;
+    private Boolean draggable ;
+    private Boolean hideEmptyColumns;
+    private StatesData states;
+    private List<String> extraFields = new ArrayList<>();
+
 
     public KabanViewData() {
     }
 
-    public KabanViewData(String template) {
-        this.template = template;
+    public String getTitleField() {
+        return titleField;
     }
 
-    public String getTemplate() {
-        return template;
+    public KabanViewData setTitleField(String titleField) {
+        this.titleField = titleField;
+        return this;
     }
 
-    public void setTemplate(String template) {
-        this.template = template;
+    public String getSubtitleField() {
+        return subtitleField;
     }
 
-    public boolean isCreatable() {
-        return creatable;
+    public KabanViewData setSubtitleField(String subtitleField) {
+        this.subtitleField = subtitleField;
+        return this;
     }
 
-    public void setCreatable(boolean creatable) {
-        this.creatable = creatable;
+    public String getImageField() {
+        return imageField;
     }
 
-    public boolean isDeletable() {
-        return deletable;
+    public KabanViewData setImageField(String imageField) {
+        this.imageField = imageField;
+        return this;
     }
 
-    public void setDeletable(boolean deletable) {
-        this.deletable = deletable;
+    public String getImageLayout() {
+        return imageLayout;
     }
 
-    public boolean isViewable() {
-        return viewable;
+    public KabanViewData setImageLayout(String imageLayout) {
+        this.imageLayout = imageLayout;
+        return this;
     }
 
-    public void setViewable(boolean viewable) {
-        this.viewable = viewable;
+    public String getStatusField() {
+        return statusField;
+    }
+
+    public KabanViewData setStatusField(String statusField) {
+        this.statusField = statusField;
+        return this;
+    }
+
+    public String getColorField() {
+        return colorField;
+    }
+
+    public KabanViewData   setColorField(String colorField) {
+        this.colorField = colorField;
+        return this;
+    }
+
+    public String getSortBy() {
+        return sortBy;
+    }
+
+    public KabanViewData setSortBy(String sortBy) {
+        this.sortBy = sortBy;
+        return this;
+    }
+
+    public String getSortDirection() {
+        return sortDirection;
+    }
+
+    public KabanViewData setSortDirection(String sortDirection) {
+        this.sortDirection = sortDirection;
+        return this;
+    }
+
+    public Boolean getDraggable() {
+        return draggable;
+    }
+
+    public KabanViewData setDraggable(Boolean draggable) {
+        this.draggable = draggable;
+        return this;
+    }
+
+    public Boolean getHideEmptyColumns() {
+        return hideEmptyColumns;
+    }
+
+    public KabanViewData setHideEmptyColumns(Boolean hideEmptyColumns) {
+        this.hideEmptyColumns = hideEmptyColumns;
+        return this;
+    }
+
+    public KabanViewData addExtraField(String extraField) {
+        this.extraFields.add(extraField);
+        return this;
+    }
+
+    public List<String> getExtraFields() {
+        return Collections.unmodifiableList(extraFields);
+    }
+
+    public void setExtraFields(List<String> extraFields) {
+        this.extraFields = extraFields;
+    }
+
+    public StatesData getStates() {
+        return states;
+    }
+
+    public void setStates(StatesData states) {
+        this.states = states;
     }
 }

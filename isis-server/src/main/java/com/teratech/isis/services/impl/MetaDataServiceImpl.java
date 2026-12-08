@@ -162,7 +162,7 @@ public class MetaDataServiceImpl implements MetaDataService {
                 //Build EditorArea Data
                 buildEditorArea(wrapper, template, metaData, fields, createMeta, allReadyProcess, principal);
                 //Build Kaban View
-                buildKabanView(template, metaData);
+                buildKabanView(wrapper, template, metaData);
                 buildCalendarView (template, metaData);
             } else {
                 //Build Dashbord View
@@ -250,13 +250,40 @@ public class MetaDataServiceImpl implements MetaDataService {
         }
     }
 
-    private void buildKabanView(Context template, MetaData metaData) {
+    private void buildKabanView(PluginWrapper wrapper, Context template, MetaData metaData) {
         if (Objects.isNull(template)
-                || Objects.isNull(template.getListView())
-                || Objects.isNull(template.getListView().getKanban())
-                || StringUtils.isBlank(template.getListView().getKanban().getTemplate()))
+                || Objects.isNull(template.getKaban()))
             return;
-        KabanViewData kabanViewData = new KabanViewData(template.getListView().getKanban().getTemplate());
+        Kaban kaban = template.getKaban();
+        KabanViewData kabanViewData = new KabanViewData();
+        kabanViewData.setTitleField(kaban.getTitle())
+                .setSubtitleField(kaban.getSubtitle())
+                .setImageField(kaban.getImage())
+                .setImageLayout(Objects.nonNull(kaban.getImageLayout()) ? kaban.getImageLayout().value() : null)
+                .setStatusField(kaban.getStatusField())
+                .setColorField(kaban.getColorField())
+                .setSortBy(kaban.getSortBy())
+                .setSortDirection(Objects.nonNull(kaban.getSortDirection())? kaban.getSortDirection().value() : null)
+                .setDraggable(kaban.isDraggable())
+                .setHideEmptyColumns(kaban.isHideEmptyColumns());
+        if (Objects.nonNull(kaban.getStates())) {
+            final StatesData statesData = new StatesData();
+            statesData.setField(kaban.getStates().getField());
+            statesData.setVisibleWhen(kaban.getStates().getVisibleWhen());
+            for (State state : kaban.getStates().getState()) {
+                StatesData.StateData stateData = new StatesData.StateData(state.getCode(), i18NService.getMessage(wrapper, state.getCode()), state.getColor());
+                stateData.setVisibleWhen(state.getVisibleWhen());
+                statesData.addState(stateData);
+            }
+            kabanViewData.setStates(statesData);
+        }
+
+        if (Objects.nonNull(kaban.getExtras())) {
+            for (String extraField : kaban.getExtras().getExtra()) {
+                kabanViewData.addExtraField(extraField);
+            }
+        }
+
         metaData.setKabanView(kabanViewData);
     }
 
