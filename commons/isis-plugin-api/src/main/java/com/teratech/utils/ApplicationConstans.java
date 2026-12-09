@@ -28,6 +28,7 @@ public class ApplicationConstans {
         public static final String PAGESIZE = "pageSize";
         public static final String RETURN_MESSAGE = "return_message";
         public static final String RETURN_MESSAGE_TYPE = "return_message_type";
+        public static final String TARGET_STATE = "targetState";
     }
 
     public static class Security {

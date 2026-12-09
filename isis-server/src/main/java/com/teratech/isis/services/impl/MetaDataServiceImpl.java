@@ -284,6 +284,15 @@ public class MetaDataServiceImpl implements MetaDataService {
             }
         }
 
+        if (Objects.nonNull(kaban.getDragAction())) {
+            kabanViewData.setDraggedAction(buildActionData(wrapper, kaban.getDragAction()));
+        }
+        if (Objects.nonNull(kaban.getActions())) {
+            for (Action action : kaban.getActions().getAction()) {
+                kabanViewData.addAction(buildActionData(wrapper, action));
+            }
+        }
+
         metaData.setKabanView(kabanViewData);
     }
 

@@ -3,8 +3,10 @@
            targetNamespace="http://www.isis.cm/config/isis-kaban"
            xmlns:tns="http://www.isis.cm/config/isis-kaban"
            xmlns:sta="http://www.isis.cm/config/isis-states"
+           xmlns:ac="http://www.isis.cm/config/isis-actions"
            elementFormDefault="qualified">
     <xs:import namespace="http://www.isis.cm/config/isis-states" schemaLocation="isis-states.xsd" />
+    <xs:import namespace="http://www.isis.cm/config/isis-actions" schemaLocation="isis-actions.xsd" />
 
     <!-- Élément racine pour la génération @XmlRootElement avec JAXB -->
     <xs:element name="kaban" type="tns:Kaban" />
@@ -38,6 +40,8 @@
             <!-- Champs secondaires affichés en bas de carte (max 4 pour garder la carte compacte) -->
             <xs:element name="extras" type="tns:extras" minOccurs="0" maxOccurs="1" />
             <xs:element ref="sta:states" minOccurs="0" maxOccurs="1" />
+            <xs:element ref="ac:actions" minOccurs="0" maxOccurs="1" />
+            <xs:element name="dragAction" type="ac:action" minOccurs="0" maxOccurs="1" />
         </xs:all>
 
         <!-- Champs principaux de la carte -->

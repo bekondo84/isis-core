@@ -19,7 +19,8 @@ public class KabanViewData implements Serializable {
     private Boolean hideEmptyColumns;
     private StatesData states;
     private List<String> extraFields = new ArrayList<>();
-
+    private ActionData draggedAction;
+    private List<ActionData> actions = new ArrayList<>();
 
     public KabanViewData() {
     }
@@ -133,5 +134,27 @@ public class KabanViewData implements Serializable {
 
     public void setStates(StatesData states) {
         this.states = states;
+    }
+
+    public ActionData getDraggedAction() {
+        return draggedAction;
+    }
+
+    public KabanViewData setDraggedAction(ActionData draggedAction) {
+        this.draggedAction = draggedAction;
+        return this;
+    }
+
+    public List<ActionData> getActions() {
+        return actions;
+    }
+
+    public KabanViewData setActions(List<ActionData> actions) {
+        this.actions = actions;
+        return this;
+    }
+    public  KabanViewData addAction(ActionData action) {
+        this.actions.add(action);
+        return this;
     }
 }

@@ -11,6 +11,7 @@ import com.teratech.metadata.ActionContextData;
 import com.teratech.metadata.ActionData;
 import com.teratech.model.PluginModel;
 import com.teratech.model.cms.ActionType;
+import com.teratech.model.cms.MetaTypeModel;
 import com.teratech.services.MenuNodeService;
 import com.teratech.services.PluginService;
 import com.teratech.services.UserService;
@@ -227,7 +228,7 @@ public class PluginAction extends AbstractAction {
         Object data = context.get(DATA);
 
         if (Objects.isNull(data)) {
-            throw new ApplicationException("500", String.format("No data provided"));
+            throw new ApplicationException(ApplicationException.INTERNAL_SERVER_ERROR, String.format("No data provided"));
         }
         ObjectMapper mapper = new ObjectMapper();
         PluginModel plugin = mapper.convertValue(data, PluginModel.class);
@@ -236,6 +237,21 @@ public class PluginAction extends AbstractAction {
 
         context.put(DATA, plugin);
 
+        return context;
+    }
+
+    @Transactional
+    @ActionMethod(value = "dragAndDrop",  scope = ActionType.POST)
+    public ActionContextData dragAndDropAction (ActionContextData context) throws Exception {
+        Object data = context.get(DATA);
+        if (Objects.isNull(data)) {
+            throw new ApplicationException(ApplicationException.INTERNAL_SERVER_ERROR, String.format("No data provided"));
+        }
+        ObjectMapper mapper = new ObjectMapper();
+        PluginModel plugin = mapper.convertValue(data, PluginModel.class);
+
+
+        context.put(RETURN_MESSAGE, pluginService.drapAndDrop(plugin, (String) context.get(TARGET_STATE)));
         return context;
     }
 }

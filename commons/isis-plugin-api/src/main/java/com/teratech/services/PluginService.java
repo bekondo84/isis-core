@@ -137,4 +137,13 @@ public interface PluginService {
      * @throws Exception
      */
     String actualize () throws Exception;
+
+    /**
+     *
+     * @param plugin
+     * @param state
+     * @return
+     * @throws Exception
+     */
+    String drapAndDrop (PluginModel plugin, String state) throws Exception;
 }

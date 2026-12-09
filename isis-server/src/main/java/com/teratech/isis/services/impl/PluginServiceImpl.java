@@ -563,6 +563,11 @@ public class PluginServiceImpl implements PluginService {
             throw new ApplicationException("500", e);
         }
     }
+
+    @Override
+    public String drapAndDrop(PluginModel plugin, String state) throws Exception {
+        return i18NService.getMessage("plugin.draganddrop.notallow");
+    }
 }
 
 

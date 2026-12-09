@@ -94,6 +94,11 @@
             <st:state code="INSTALL" />
             <st:state code="UNINSTALL" />
         </st:states>
+        <ka:dragAction code="plugin.draganddrop_action" action="pluginAction" method="dragAndDrop" type="execute" />
+        <ac:actions>
+            <ac:action code="plugin.install.action" action="pluginAction" method="install-plugin" type="execute" icon="Database" color="red" askconfirmation="true" messageKey="plugin.install.message" visibleWhen="[{field:'state.code', criteria:'neq', value:'INSTALL'}]"/>
+            <ac:action code="plugin.uninstall.action" action="pluginAction" method="uninstall-plugin" type="execute" icon="DatabaseX"  color="red" askconfirmation="true" messageKey="plugin.uninstall.message" visibleWhen="[{field:'state.code', criteria:'eq', value:'INSTALL'}]" />
+            <!--<ac:action code="plugin.delete.action" action="pluginAction" method="delete" type="execute" icon="Trash"  color="red" askconfirmation="true" messageKey="plugin.delete.message" visibleWhen="[{field:'state.code', criteria:'neq', value:'INSTALL'}]" />-->
+        </ac:actions>
     </ka:kaban>
-
 </context>

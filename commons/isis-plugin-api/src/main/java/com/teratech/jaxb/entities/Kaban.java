@@ -2,7 +2,7 @@
 // Ce fichier a été généré par Eclipse Implementation of JAXB, v3.0.2 
 // Voir https://eclipse-ee4j.github.io/jaxb-ri 
 // Toute modification apportée à ce fichier sera perdue lors de la recompilation du schéma source. 
-// Généré le : 2026.12.08 à 03:08:08 PM CET 
+// Généré le : 2026.12.09 à 11:52:50 AM CET 
 //
 
 
@@ -23,6 +23,8 @@ import jakarta.xml.bind.annotation.*;
  *       &lt;all&gt;
  *         &lt;element name="extras" type="{http://www.isis.cm/config/isis-kaban}extras" minOccurs="0"/&gt;
  *         &lt;element ref="{http://www.isis.cm/config/isis-states}states" minOccurs="0"/&gt;
+ *         &lt;element ref="{http://www.isis.cm/config/isis-actions}actions" minOccurs="0"/&gt;
+ *         &lt;element name="dragAction" type="{http://www.isis.cm/config/isis-actions}action" minOccurs="0"/&gt;
  *       &lt;/all&gt;
  *       &lt;attribute name="title" use="required" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
  *       &lt;attribute name="subtitle" type="{http://www.w3.org/2001/XMLSchema}string" /&gt;
@@ -51,6 +53,9 @@ public class Kaban {
     protected Extras extras;
     @XmlElement(namespace = "http://www.isis.cm/config/isis-states")
     protected States states;
+    @XmlElement(namespace = "http://www.isis.cm/config/isis-actions")
+    protected Actions actions;
+    protected Action dragAction;
     @XmlAttribute(name = "title", required = true)
     protected String title;
     @XmlAttribute(name = "subtitle")
@@ -120,6 +125,54 @@ public class Kaban {
      */
     public void setStates(States value) {
         this.states = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété actions.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Actions }
+     *     
+     */
+    public Actions getActions() {
+        return actions;
+    }
+
+    /**
+     * Définit la valeur de la propriété actions.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Actions }
+     *     
+     */
+    public void setActions(Actions value) {
+        this.actions = value;
+    }
+
+    /**
+     * Obtient la valeur de la propriété dragAction.
+     * 
+     * @return
+     *     possible object is
+     *     {@link Action }
+     *     
+     */
+    public Action getDragAction() {
+        return dragAction;
+    }
+
+    /**
+     * Définit la valeur de la propriété dragAction.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link Action }
+     *     
+     */
+    public void setDragAction(Action value) {
+        this.dragAction = value;
     }
 
     /**
