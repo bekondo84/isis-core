@@ -15,8 +15,10 @@ INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createda
 VALUES ('backofficeDashboardAction', 'Gestion du dashboard du backoffice', 'backofficeDashboardAction', null, null, NOW(), 'backofficeDashboardAction');
 INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createdat,stringvalue)
 VALUES ('workflowDefAction', 'Valider le schema du workflow', 'workflowDefAction', null, null, NOW(), 'workflowDefAction');
-
-
+INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createdat,stringvalue)
+VALUES ('userProfilAction', 'autorisations des utilisateurs sur un module', 'userProfilAction', null, null, NOW(), 'userProfilAction');
+INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createdat,stringvalue)
+VALUES ('userAction', 'Action gestion des comptes des utilisateurs', 'userAction', null, null, NOW(), 'userAction');
 
 ----Ccron_state
 INSERT INTO cron_state (code, description, createdat,stringvalue)
@@ -150,12 +152,12 @@ INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin
 VALUES ('Business', 'com.teratech.model.security.BusinessModel', true, '', 'backoffice', '1.0.0', now(), 'Business.xml');
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('BusinessContact', 'com.teratech.model.security.BusinessContactModel', true, '', 'backoffice', '1.0.0', now());
-INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
-VALUES ('User', 'com.teratech.model.security.UserModel', true, '', 'backoffice', '1.0.0', now());
-INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
-VALUES ('UserRigth', 'com.teratech.model.security.UserRigthModel', true, '', 'backoffice', '1.0.0', now());
-INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
-VALUES ('UserGroup', 'com.teratech.model.security.UserGroupModel', true, '', 'backoffice', '1.0.0', now());
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
+VALUES ('User', 'com.teratech.model.security.UserModel', true, '', 'backoffice', '1.0.0', now(), 'User.xml');
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
+VALUES ('UserRigth', 'com.teratech.model.security.UserRigthModel', true, '', 'backoffice', '1.0.0', now(), 'UserRigth.xml');
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
+VALUES ('UserGroup', 'com.teratech.model.security.UserProfilModel', true, '', 'backoffice', '1.0.0', now(), 'UserGroup.xml');
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('BusinessRule', 'com.teratech.model.rules.BusinessRuleModel', true, '', 'backoffice', '1.0.0', now());
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)

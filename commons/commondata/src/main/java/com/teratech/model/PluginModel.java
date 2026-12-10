@@ -43,7 +43,7 @@ public class PluginModel extends AbstractItem implements Serializable {
     //@Temporal(TemporalType.TIMESTAMP)
     private LocalDateTime instaldate;
 
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JoinColumns({
             @JoinColumn(name = "plugin_id"),
             @JoinColumn(name="plugin_version")

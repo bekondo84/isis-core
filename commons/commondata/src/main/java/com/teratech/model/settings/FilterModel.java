@@ -3,7 +3,7 @@ package com.teratech.model.settings;
 import com.teratech.annotations.Action;
 import com.teratech.annotations.Combobox;
 import com.teratech.model.generic.AbstractItem;
-import com.teratech.model.security.UserGroupModel;
+import com.teratech.model.security.UserProfilModel;
 import com.teratech.model.security.UserModel;
 import jakarta.persistence.*;
 
@@ -41,7 +41,7 @@ public class FilterModel extends AbstractItem {
 
     @ManyToOne
     @JoinColumn(name = "group_id")
-    private UserGroupModel group;
+    private UserProfilModel group;
 
     public FilterModel() {
     }
@@ -106,11 +106,11 @@ public class FilterModel extends AbstractItem {
         this.user = user;
     }
 
-    public UserGroupModel getGroup() {
+    public UserProfilModel getGroup() {
         return group;
     }
 
-    public void setGroup(UserGroupModel group) {
+    public void setGroup(UserProfilModel group) {
         this.group = group;
     }
 

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<context xmlns="http://www.isis.cm/config/isis-template"
+         xmlns:ls="http://www.isis.cm/config/list-view"
+         xmlns:s="http://www.isis.cm/config/isis-search"
+         xmlns:e="http://www.isis.cm/config/editor-area"
+         action="userGroupAction">
+  <ls:list-view>
+      <ls:list>
+          <ls:column qualifier="code"  search="true"/>
+          <ls:column qualifier="name"  search="true" />
+		  <ls:column qualifier="description" search="true"  show="false" />
+          <ls:column qualifier="plugin" search="true" />
+          <ls:column qualifier="createdAt" widget="datetime-local" show="false"/>
+          <ls:column qualifier="lastModif" widget="datetime-local" show="false" />
+      </ls:list>
+  </ls:list-view>
+  <e:editor-area>
+      <e:component>
+          <e:common>
+              <e:form>
+                  <e:section columns="2" position="100" name="commons">
+                      <e:field qualifier="code" />
+                      <e:field qualifier="name" widget="text"/>
+                      <e:field qualifier="plugin" updatable="false" widget="manytoone"/>
+                  </e:section>
+                  <e:section name="commons.followup" columns="2" position="90">
+                      <e:field qualifier="createdAt" widget="datetime-local" editable="false" updatable="false"/>
+                      <e:field qualifier="lastModif" widget="datetime-local" updatable="false" editable="false" />
+                  </e:section>
+              </e:form>
+          </e:common>
+          <e:tab name="userGroup.userRigths">
+              <e:form>
+                  <e:section name="userGroup.userRigths.section" columns="1">
+                      <e:field qualifier="userRigths" widget="onetomany"  updatable="true"  dependsOn="[{field:'plugin', handler:'handlerMenusRigth'}]"/>
+                  </e:section>
+              </e:form>
+          </e:tab>
+          <e:tab name="userGroup.description">
+              <e:form>
+                  <e:section name="userGroup.description.section" columns="1">
+                      <e:field qualifier="description" widget="editor"/>
+                  </e:section>
+              </e:form>
+          </e:tab>
+      </e:component>
+  </e:editor-area>
+</context>

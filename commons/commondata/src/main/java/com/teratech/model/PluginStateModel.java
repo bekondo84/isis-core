@@ -32,6 +32,16 @@ public class PluginStateModel extends AbstractItem {
         this.code = code;
     }
 
+    /**
+     *
+     * @param code
+     * @param description
+     */
+    public PluginStateModel(String code, String description) {
+        this.code = code;
+        this.description = description;
+    }
+
     public String getCode() {
         return code;
     }

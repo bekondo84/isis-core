@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<context xmlns="http://www.isis.cm/config/isis-template"
+         xmlns:ls="http://www.isis.cm/config/list-view"
+         xmlns:ed="http://www.isis.cm/config/editor-area"
+         xmlns:ka="http://www.isis.cm/config/isis-kaban"
+         viewMode="kaban,list,view"
+         action="userAction">
+    <ls:list-view>
+        <ls:list>
+            <ls:column qualifier="image" widget="image" />
+            <ls:column qualifier="code" search="true" />
+            <ls:column qualifier="name" search="true" />
+            <ls:column qualifier="surname" search="true" />
+            <ls:column qualifier="email" search="true" />
+            <ls:column qualifier="business" widget="manytoone" search="true" />
+            <ls:column qualifier="active" search="true" widget="switch" show="false" />
+            <ls:column qualifier="locked" search="true" widget="switch" show="false"/>
+            <ls:column qualifier="language" widget="manytoone" search="true" show="false"/>
+            <ls:column qualifier="createdAt" widget="datetime-local" show="false" />
+            <ls:column qualifier="lastModif" widget="datetime-local" show="false" />
+        </ls:list>
+    </ls:list-view>
+    <ka:kaban title="code"
+              subtitle="name"
+              image="image"
+              imageLayout="thumbnail">
+        <ka:extras>
+            <ka:extra>surname</ka:extra>
+            <ka:extra>email</ka:extra>
+        </ka:extras>
+    </ka:kaban>
+    <ed:editor-area>
+        <ed:component>
+            <ed:common>
+                <ed:form>
+                    <ed:section name="commons.001" columns="2" position="100">
+                        <ed:section name="commons.001.001" columns="1" position="90">
+                            <ed:field qualifier="image" widget="media" />
+                        </ed:section>
+                        <ed:section name="commons.001.002" columns="1" position="100">
+                            <ed:field qualifier="code" />
+                            <ed:field qualifier="name" />
+                        </ed:section>
+                    </ed:section>
+                    <ed:section name="commons.002" columns="2" position="90">
+                        <ed:field qualifier="surname" />
+                        <ed:field qualifier="business" widget="manytoone" />
+                        <ed:field qualifier="email" />
+                        <ed:field qualifier="active" widget="switch" />
+                        <ed:field qualifier="locked" widget="switch" />
+                        <ed:field qualifier="language" widget="manytoone" />
+                    </ed:section>
+                    <ed:section name="commons.003" columns="2" position="80">
+                        <ed:field qualifier="createdAt" widget="datetime-local" />
+                        <ed:field qualifier="lastModif" widget="datetime-local" />
+                    </ed:section>
+                </ed:form>
+            </ed:common>
+            <ed:tab name="usergroups.tab" position="100">
+                <ed:form>
+                    <ed:section name="section.tab.001" columns="1" >
+                        <ed:field qualifier="userGroups" widget="manytomany" />
+                    </ed:section>
+                </ed:form>
+            </ed:tab>
+            <ed:tab name="useractions.tab" position="100">
+                <ed:form>
+                    <ed:section name="section.tab.001" columns="1" >
+                        <ed:field qualifier="userGroups" widget="manytomany"/>
+                    </ed:section>
+                </ed:form>
+            </ed:tab>
+        </ed:component>
+    </ed:editor-area>
+</context>

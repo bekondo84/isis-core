@@ -32,6 +32,11 @@ public class PluginTypeModel extends AbstractItem {
         this.code = code;
     }
 
+    public PluginTypeModel(String code, String description) {
+        this.code = code;
+        this.description = description;
+    }
+
     public String getCode() {
         return code;
     }

@@ -10,7 +10,7 @@ public abstract class AbstractBusinessEntity extends AbstractItem {
 
     @ManyToOne
     @JoinColumn(name = "business", referencedColumnName = "code")
-    private BusinessModel business;
+    protected BusinessModel business;
 
     public BusinessModel getBusiness() {
         return business;

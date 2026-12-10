@@ -13,8 +13,8 @@
 	<groupId>com.teratech</groupId>
 	<artifactId>isis-server</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>Ogun ERP</name>
+	<description>Plateforme multi modules</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -168,6 +168,13 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>build-info</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 		<finalName>isis-server</finalName>

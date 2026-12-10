@@ -446,7 +446,7 @@ public class MetaDataServiceImpl implements MetaDataService {
         if (!CollectionUtils.isEmpty(editor.getComponent().getTab())) {
             for (TabType tabType : editor.getComponent().getTab()) {
                 //TODO build tabe type name
-                TabData tabData = new TabData(tabType.getName(), tabType.getName());
+                TabData tabData = new TabData(tabType.getName(), i18NService.getMessage(wrapper, tabType.getName()));
                 editorArea.addTab(tabData);
                 buildTab(wrapper, meta, tabData, tabType, fields, createMeta, allReadyProcess, principal);
             }

@@ -44,40 +44,45 @@ public class UserRigthModel extends AbstractItem {
         return code;
     }
 
-    public void setCode(String code) {
+    public UserRigthModel setCode(String code) {
         this.code = code;
+        return this;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
+    public UserRigthModel setName(String name) {
         this.name = name;
+        return this;
     }
 
     public Boolean getRead() {
         return read;
     }
 
-    public void setRead(Boolean read) {
+    public UserRigthModel setRead(Boolean read) {
         this.read = read;
+        return this;
     }
 
     public Boolean getWrite() {
         return write;
     }
 
-    public void setWrite(Boolean write) {
+    public UserRigthModel setWrite(Boolean write) {
         this.write = write;
+        return this;
     }
 
     public Boolean getDelete() {
         return delete;
     }
 
-    public void setDelete(Boolean delete) {
+    public UserRigthModel setDelete(Boolean delete) {
         this.delete = delete;
+        return this;
     }
 
     @Override

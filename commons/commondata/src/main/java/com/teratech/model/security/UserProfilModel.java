@@ -1,19 +1,18 @@
 package com.teratech.model.security;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.teratech.model.PluginModel;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 
 @Entity
 @Table(name = "bs_usergroup")
-public class UserGroupModel extends AbstractItem {
+public class UserProfilModel extends AbstractItem {
 
     @Id
     private String code;
@@ -39,7 +38,7 @@ public class UserGroupModel extends AbstractItem {
     }
 
     public void setUserRigths(List<UserRigthModel> userRigths) {
-        this.userRigths = Collections.unmodifiableList(userRigths);
+        this.userRigths = userRigths;
     }
 
     public void addUserRigth(UserRigthModel userRigth) {
@@ -80,6 +79,13 @@ public class UserGroupModel extends AbstractItem {
         this.plugin = plugin;
     }
 
+    public void  setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+    public void setLastModif(LocalDateTime lastModif) {
+        this.lastModif = lastModif;
+    }
+
     /**
      * Retour the primary key object
      *
@@ -102,7 +108,7 @@ public class UserGroupModel extends AbstractItem {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        UserGroupModel that = (UserGroupModel) o;
+        UserProfilModel that = (UserProfilModel) o;
         return Objects.equals(code, that.code);
     }
 
