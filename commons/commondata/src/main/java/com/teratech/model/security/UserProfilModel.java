@@ -1,5 +1,6 @@
 package com.teratech.model.security;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.PluginModel;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
@@ -9,9 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-
+@Action("platformDefaultAction")
 @Entity
-@Table(name = "bs_usergroup")
+@Table(name = "bs_userprofil")
 public class UserProfilModel extends AbstractItem {
 
     @Id
@@ -29,7 +30,7 @@ public class UserProfilModel extends AbstractItem {
     private PluginModel plugin;
 
     @OneToMany (fetch = FetchType.EAGER, cascade = CascadeType.ALL,orphanRemoval = true)
-    @JoinColumn (name = "ug_code", referencedColumnName = "code")
+    @JoinColumn (name = "up_code", referencedColumnName = "code")
     private List<UserRigthModel> userRigths = new ArrayList<>();
 
 

@@ -20,6 +20,15 @@ VALUES ('userProfilAction', 'autorisations des utilisateurs sur un module', 'use
 INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createdat,stringvalue)
 VALUES ('userAction', 'Action gestion des comptes des utilisateurs', 'userAction', null, null, NOW(), 'userAction');
 
+-------------Plugin Install Status ------------
+INSERT INTO adm_install_status (code, description, createdat,stringvalue)
+VALUES ('NOT_INSTALLED', 'Non installé', NOW(), 'Non installé');
+INSERT INTO adm_install_status (code, description, createdat,stringvalue)
+VALUES ('IN_PROGRESS', 'Installation en cours', NOW(), 'Installation en cours');
+INSERT INTO adm_install_status (code, description, createdat,stringvalue)
+VALUES ('FAILLED', 'Echec installation', NOW(), 'Echec installation');
+INSERT INTO adm_install_status (code, description, createdat,stringvalue)
+VALUES ('COMPLETED', 'Installation terminée', NOW(), 'Installation terminée');
 ----Ccron_state
 INSERT INTO cron_state (code, description, createdat,stringvalue)
 VALUES ('CREATE', 'Nouveau', NOW(), 'Nouveau');
@@ -43,6 +52,8 @@ VALUES ('SUCCESS', 'Succès', NOW(), 'Succès');
 INSERT INTO cron_result (code, description, createdat, stringvalue)
 VALUES ('UNKNOWN', 'Indeterminé', NOW(), 'Indeterminé');
 ----Update adm_plugin_category --------------
+INSERT INTO adm_plugin_category (code, title, createdat, stringvalue)
+VALUES ('system', 'Systèmes', NOW(), 'Systèmes');
 INSERT INTO adm_plugin_category (code, title, createdat, stringvalue)
 VALUES ('sales', 'Ventes', NOW(), 'Ventes');
 INSERT INTO adm_plugin_category (code, title, createdat, stringvalue)
@@ -157,7 +168,7 @@ VALUES ('User', 'com.teratech.model.security.UserModel', true, '', 'backoffice',
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
 VALUES ('UserRigth', 'com.teratech.model.security.UserRigthModel', true, '', 'backoffice', '1.0.0', now(), 'UserRigth.xml');
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
-VALUES ('UserGroup', 'com.teratech.model.security.UserProfilModel', true, '', 'backoffice', '1.0.0', now(), 'UserGroup.xml');
+VALUES ('UserProfil', 'com.teratech.model.security.UserProfilModel', true, '', 'backoffice', '1.0.0', now(), 'UserProfil.xml');
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('BusinessRule', 'com.teratech.model.rules.BusinessRuleModel', true, '', 'backoffice', '1.0.0', now());
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)

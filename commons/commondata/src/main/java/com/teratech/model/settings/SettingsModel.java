@@ -1,5 +1,6 @@
 package com.teratech.model.settings;
 
+import com.teratech.annotations.Action;
 import com.teratech.annotations.Combobox;
 import com.teratech.annotations.Nullable;
 import com.teratech.model.generic.AbstractItem;
@@ -8,6 +9,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
+@Action("settingsAction")
 @Entity
 @Table(name = "adm_settings")
 public class SettingsModel extends AbstractItem {

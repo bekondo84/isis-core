@@ -1,11 +1,13 @@
 package com.teratech.model.platform;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "adm_install_history")
 public class PlatformInstallHistoryModel extends AbstractItem {

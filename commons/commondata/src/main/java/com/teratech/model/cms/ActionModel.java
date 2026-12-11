@@ -1,12 +1,13 @@
 package com.teratech.model.cms;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.PluginModel;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
 import java.util.Objects;
 
-
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "cms_action")
 public class ActionModel extends AbstractItem {

@@ -5,7 +5,8 @@
          xmlns:st="http://www.isis.cm/config/isis-states"
          xmlns:ac="http://www.isis.cm/config/isis-actions"
          xmlns:ka="http://www.isis.cm/config/isis-kaban"
-         viewMode="list,kaban,view">
+         viewMode="list,kaban,view"
+         action="pluginAction">
     <ls:list-view>
         <ls:list>
             <ls:column qualifier="id" search="true" />

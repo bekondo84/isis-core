@@ -1,6 +1,6 @@
 package com.teratech.actions;
 
-import com.teratech.exceptions.ApplicationException;
+import com.teratech.config.TenantContext;
 import com.teratech.exceptions.ModelServiceException;
 import com.teratech.actions.annotations.ActionMethod;
 import com.teratech.dao.FlexibleSearch;
@@ -12,23 +12,22 @@ import com.teratech.model.cms.ActionType;
 import com.teratech.model.cms.MetaTypeModel;
 import com.teratech.model.generic.AbstractItem;
 import com.teratech.model.settings.FilterModel;
-import com.teratech.services.MetaTypeService;
 import com.teratech.tools.persistence.DAOUtilis;
 import com.teratech.tools.persistence.RestrictionsContainer;
 import com.teratech.utils.ClassUtils;
 import org.apache.commons.lang.StringUtils;
 import org.pf4j.PluginManager;
 import org.pf4j.PluginWrapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.util.CollectionUtils;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.SerializationFeature;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.lang.reflect.Type;
 import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.*;
@@ -36,7 +35,7 @@ import java.util.*;
 import static com.teratech.utils.ApplicationConstans.Actions.*;
 
 public abstract class AbstractAction implements ActionService{
-
+    public static final Logger LOGGER = LoggerFactory.getLogger(AbstractAction.class);
     public static final String NOT_DATA_IN_CONTEXT_ERROR = String.format("No Data found in the action context data");
     public static final String NO_TYPE_FOUND_IN_CONTEXT_ERROR = String.format("No class name found in the action context data");
     public static final String NO_PLUGIN_FOUND_CONTEXT_ERROR = "No plugin found with ID %s in the action context data";
@@ -61,7 +60,7 @@ public abstract class AbstractAction implements ActionService{
      * @return
      */
     @Override
-    public ActionContextData invoke(ActionModel action, String methodName, ActionType methodType, ActionContextData context) throws Exception{
+    public final ActionContextData invoke(ActionModel action, String methodName, ActionType methodType, ActionContextData context) throws Exception{
 
           if (Objects.isNull(action)) {
               throw new IllegalAccessException("Action to invoke can't be null");
@@ -79,28 +78,40 @@ public abstract class AbstractAction implements ActionService{
           if (Objects.nonNull(action.getPlugin())) {
               context.put(PLUGIN, action.getPlugin().getId());
           }
+          try {
+                //Set CurrentTenant before execute SQL
+                final String tenantId = getCurrentTenantId();
+                if (StringUtils.isNotBlank(tenantId)) {
+                    TenantContext.setCurrentTenant(tenantId);
+                }
+                LOGGER.info("Current tenant id is " + TenantContext.getCurrentTenant());
 
-          if (method.get().isAnnotationPresent(Transactional.class)) {
-              Transactional annot = method.get().getAnnotation(Transactional.class);
-              try {
-                  //Set transaction properties
-                  transactionTemplate.setReadOnly(annot.readOnly());
-                  transactionTemplate.setIsolationLevel(annot.isolation().value());
-                  transactionTemplate.setPropagationBehavior(annot.propagation().value());
-                  transactionTemplate.setTimeout(annot.timeout());
-                  //Execute instruction in transaction context
-                  return transactionTemplate.execute(status -> {
-                      try {
-                          return (ActionContextData) method.get().invoke(this, context);
-                      } catch (Exception e) {
-                          throw new RuntimeException(e.getMessage(), e);
-                      }
-                  });
-              } catch (RuntimeException e) {
-                  throw new Exception(e.getMessage(), e);
+              if (method.get().isAnnotationPresent(Transactional.class)) {
+                  Transactional annot = method.get().getAnnotation(Transactional.class);
+                  try {
+                      //Set transaction properties
+                      transactionTemplate.setReadOnly(annot.readOnly());
+                      transactionTemplate.setIsolationLevel(annot.isolation().value());
+                      transactionTemplate.setPropagationBehavior(annot.propagation().value());
+                      transactionTemplate.setTimeout(annot.timeout());
+
+                      //Execute instruction in transaction context
+                      return transactionTemplate.execute(status -> {
+                          try {
+                              return (ActionContextData) method.get().invoke(this, context);
+                          } catch (Exception e) {
+                              throw new RuntimeException(e.getMessage(), e);
+                          }
+                      });
+                  } catch (RuntimeException e) {
+                      throw new Exception(e.getMessage(), e);
+                  }
+              } else {
+                  getCurrentTenantId();
+                  return (ActionContextData) method.get().invoke(this, context);
               }
-          } else {
-              return (ActionContextData) method.get().invoke(this, context);
+          } finally {
+              TenantContext.clear();
           }
     }
 

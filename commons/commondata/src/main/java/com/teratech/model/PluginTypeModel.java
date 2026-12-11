@@ -1,5 +1,6 @@
 package com.teratech.model;
 
+import com.teratech.annotations.Action;
 import com.teratech.annotations.MetaDataConf;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.Entity;
@@ -10,7 +11,8 @@ import jakarta.persistence.Table;
         canCreate = false,
         canUpdate = false,
         canDelete = false,
-        columns = 2
+        columns = 2,
+        action = @Action("platformDefaultAction")
 )
 @Entity
 @Table(name = "adm_plugin_type")
@@ -51,6 +53,13 @@ public class PluginTypeModel extends AbstractItem {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public static final PluginTypeModel getTypeFromCode(String code) {
+        if (code.equalsIgnoreCase(ADDON.getCode())) return ADDON;
+        else if (code.equalsIgnoreCase(WEBAPP.getCode())) return WEBAPP;
+        else if (code.equalsIgnoreCase(LIBRARY.getCode())) return LIBRARY;
+        throw new IllegalArgumentException("Unknown plugin type code " + code);
     }
 
     @Override

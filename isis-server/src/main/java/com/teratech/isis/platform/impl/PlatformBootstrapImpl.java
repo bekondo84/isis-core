@@ -1,8 +1,11 @@
 package com.teratech.isis.platform.impl;
 
+import com.teratech.config.TenantContext;
 import com.teratech.dao.FlexibleSearch;
+import com.teratech.exceptions.ApplicationException;
 import com.teratech.isis.platform.PlatformBootstrap;
 import com.teratech.model.platform.PlatformInstallModel;
+import com.teratech.utils.ApplicationConstans;
 import jakarta.persistence.EntityManager;
 import org.springframework.boot.info.BuildProperties;
 import org.springframework.stereotype.Component;
@@ -30,16 +33,20 @@ public class PlatformBootstrapImpl implements PlatformBootstrap {
     @Override
     public boolean isInitialized() throws Exception {
         //Check if the table exists
-        List results = entityManager.createQuery(String.format(CHECK_IF_TABLE_EXIST_QUERY, INSTALL_TABLE))
-                .getResultList() ;
-        if (CollectionUtils.isEmpty(results)) {
-            return false;
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            List results = entityManager.createQuery(String.format(CHECK_IF_TABLE_EXIST_QUERY, INSTALL_TABLE))
+                    .getResultList();
+            if (CollectionUtils.isEmpty(results)) {
+                return false;
+            }
+            //The table exist nor check if the plugin state is complete
+            PlatformInstallModel platformInstall = new PlatformInstallModel(buildProperties.getName(), buildProperties.getVersion());
+            platformInstall = flexibleSearch.find(platformInstall);
+            return Objects.nonNull(platformInstall);
+        } finally {
+            TenantContext.clear();
         }
-        //The table exist nor check if the plugin state is complete
-        PlatformInstallModel platformInstall = new PlatformInstallModel(buildProperties.getName(), buildProperties.getVersion());
-        platformInstall = flexibleSearch.find(platformInstall);
-
-        return Objects.nonNull(platformInstall);
     }
 
     @Override

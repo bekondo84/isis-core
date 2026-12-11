@@ -1,5 +1,7 @@
 package com.teratech.model;
 
+import com.teratech.annotations.Action;
+import com.teratech.annotations.MetaDataConf;
 import com.teratech.model.generic.AbstractItem;
 import com.teratech.model.media.MediaModel;
 import jakarta.persistence.*;
@@ -11,6 +13,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+@MetaDataConf(
+        action = @Action("pluginAction")
+        , columns = 2
+        ,canCreate = false, canUpdate = false, canDelete = false)
 @Entity
 @IdClass(PluginId.class)
 @Table(name = "adm_plugin")
@@ -35,7 +41,9 @@ public class PluginModel extends AbstractItem implements Serializable {
     private boolean autoInstall = false;
     private String summary;
     private String description;
-    private String category;
+    @ManyToOne
+    @JoinColumn(name = "category")
+    private PluginCategoryModel category;
     private String email ;
     private String website;
     private String phone;
@@ -50,14 +58,6 @@ public class PluginModel extends AbstractItem implements Serializable {
     })
     private List<PluginDependsModel> dependencies = new ArrayList<>();
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "adm_plugin_media",
-          joinColumns = {
-                  @JoinColumn(name = "plugin_id" , referencedColumnName = "id"),
-                  @JoinColumn (name = "plugin_version", referencedColumnName = "version")
-          },
-    inverseJoinColumns = @JoinColumn(name = "media_id", referencedColumnName = "id"))
-    private List<MediaModel> medias = new ArrayList<>();
 
 
     public PluginModel() {
@@ -129,11 +129,11 @@ public class PluginModel extends AbstractItem implements Serializable {
         this.description = description;
     }
 
-    public String getCategory() {
+    public PluginCategoryModel getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    public void setCategory(PluginCategoryModel category) {
         this.category = category;
     }
 

@@ -1,10 +1,12 @@
 package com.teratech.model.platform;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "adm_install_status")
 public class PlatformInstallStatusModel extends AbstractItem {

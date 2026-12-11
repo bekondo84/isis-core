@@ -1,11 +1,13 @@
 package com.teratech.model.platform;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "adm_platform_info")
 public class PlatformInfoModel extends AbstractItem {

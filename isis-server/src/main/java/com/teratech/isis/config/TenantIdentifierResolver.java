@@ -9,10 +9,10 @@ public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver
 
     @Override
     public String resolveCurrentTenantIdentifier() {
-        String tenantId = TenantContext.getCurrentTenant();
+        String tenantId = com.teratech.config.TenantContext.getCurrentTenant();
         // Force l'affichage dans la console pour déboguer
         System.out.println("===> Hibernate demande le tenant actuel. Résolution : " + tenantId);
-        return tenantId != null ? tenantId : TenantContext.DEFAULT_TENANT;
+        return tenantId != null ? tenantId : com.teratech.config.TenantContext.DEFAULT_TENANT;
     }
 
     @Override

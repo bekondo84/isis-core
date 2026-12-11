@@ -1,6 +1,7 @@
 package com.teratech.isis.controller;
 
 import com.teratech.actions.ActionService;
+import com.teratech.config.TenantContext;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.exceptions.ApplicationException;
 import com.teratech.extensions.ActionExtension;
@@ -52,27 +53,37 @@ public class ActionsController {
     @CrossOrigin("*")
       @GetMapping("/navigation/meta/{name}")
       public ResponseEntity<MetaData>  processNavigationMenu(@PathVariable final String name, final Principal principal) throws Exception {
+              try {
+                  TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+                  final MenuItemModel menuItem = (MenuItemModel) flexibleSearch.find(new MenuItemModel(name));
 
-                final MenuItemModel menuItem = (MenuItemModel) flexibleSearch.find(new MenuItemModel(name));
-
-                if (Objects.isNull(menuItem))
-                    throw new IllegalArgumentException(String.format("No Navigation node found with name %s", name));
-                return ResponseEntity.ok(metaDataService.buildMetaDataFrom(menuItem));
+                  if (Objects.isNull(menuItem))
+                      throw new IllegalArgumentException(String.format("No Navigation node found with name %s", name));
+                  return ResponseEntity.ok(metaDataService.buildMetaDataFrom(menuItem));
+              } finally {
+                  TenantContext.clear();
+              }
 
       }
 
       @CrossOrigin("*")
       @GetMapping("/navigation/dashboard/{name}")
       public ResponseEntity<DashboardData> processNavigationDashboard(@PathVariable final String name, final Principal principal) throws Exception {
-          final MenuItemModel menuItem = flexibleSearch.find(new MenuItemModel(name));
 
-          if (Objects.isNull(menuItem))
-              throw new IllegalArgumentException(String.format("No Navigation node found with name %s", name));
-          //Find Dashboard associate
-          final DashboardModel dashboard = flexibleSearch.find(new DashboardModel(menuItem.getType()));
-          if (Objects.isNull(dashboard))
-              throw new IllegalArgumentException(String.format("No Dashboard record found with name %s", menuItem.getType()));
-          return ResponseEntity.ok(dashboardDataService.buildDashboardData(dashboard));
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            final MenuItemModel menuItem = flexibleSearch.find(new MenuItemModel(name));
+
+            if (Objects.isNull(menuItem))
+                throw new IllegalArgumentException(String.format("No Navigation node found with name %s", name));
+            //Find Dashboard associate
+            final DashboardModel dashboard = flexibleSearch.find(new DashboardModel(menuItem.getType()));
+            if (Objects.isNull(dashboard))
+                throw new IllegalArgumentException(String.format("No Dashboard record found with name %s", menuItem.getType()));
+            return ResponseEntity.ok(dashboardDataService.buildDashboardData(dashboard));
+        } finally {
+            TenantContext.clear();
+        }
       }
 
 
@@ -85,24 +96,36 @@ public class ActionsController {
     @CrossOrigin("*")
     @GetMapping("/entity/meta/{name}")
       public ResponseEntity<MetaData> getMetaForTypeCode(@PathVariable final String name, final Principal principal) throws Exception {
-          final MetaTypeModel metaType = (MetaTypeModel) flexibleSearch.find(new MetaTypeModel(name));
 
-          if (Objects.isNull(metaType)) {
-              throw new IllegalArgumentException(String.format("No meta type found with name %s", name));
-          }
-          return ResponseEntity.ok(metaDataService.buildMetaDataFrom(metaType));
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            final MetaTypeModel metaType = (MetaTypeModel) flexibleSearch.find(new MetaTypeModel(name));
+
+            if (Objects.isNull(metaType)) {
+                throw new IllegalArgumentException(String.format("No meta type found with name %s", name));
+            }
+            return ResponseEntity.ok(metaDataService.buildMetaDataFrom(metaType));
+        } finally {
+            TenantContext.clear();
+        }
       }
 
       @CrossOrigin("*")
       @GetMapping("/dashboard/{code}")
       public  ResponseEntity<DashboardData> getDashboardByCode(String code, Principal principal) throws Exception {
-          final DashboardModel dashboard = (DashboardModel) flexibleSearch.find(new DashboardModel(code));
+         try {
+             TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
 
-          if (Objects.isNull(dashboard)) {
-              throw new IllegalArgumentException(String.format("No dashboard found with code %s", code));
-          }
+             final DashboardModel dashboard = (DashboardModel) flexibleSearch.find(new DashboardModel(code));
 
-          return ResponseEntity.ok(dashboardDataService.buildDashboardData(dashboard));
+             if (Objects.isNull(dashboard)) {
+                 throw new IllegalArgumentException(String.format("No dashboard found with code %s", code));
+             }
+
+             return ResponseEntity.ok(dashboardDataService.buildDashboardData(dashboard));
+         } finally {
+             TenantContext.clear();
+         }
       }
 
 
@@ -183,7 +206,13 @@ public class ActionsController {
     private ResponseEntity<ActionContextData> executeAction(ActionContextData context, String actionId, String method, ActionType type) throws ApplicationException {
 
         try {
-            final ActionModel action = (ActionModel) flexibleSearch.find(new ActionModel(actionId));
+            ActionModel action = null;
+            try {
+                TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+                action = (ActionModel) flexibleSearch.find(new ActionModel(actionId));
+            } finally {
+                TenantContext.clear();
+            }
             //Check if the action exists
             if (Objects.isNull(action))
                 throw new ApplicationException("500", String.format("No action found with ID %s", actionId));

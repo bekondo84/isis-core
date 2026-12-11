@@ -2,7 +2,8 @@
 <context xmlns="http://www.isis.cm/config/isis-template"
          xmlns:ls="http://www.isis.cm/config/list-view"
          xmlns:s="http://www.isis.cm/config/isis-search"
-         xmlns:e="http://www.isis.cm/config/editor-area">
+         xmlns:e="http://www.isis.cm/config/editor-area"
+         action="settingsAction">
     <ls:list-view>
         <ls:list>
             <ls:column qualifier="key" search="true" />

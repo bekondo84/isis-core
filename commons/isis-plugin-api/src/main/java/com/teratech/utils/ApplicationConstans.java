@@ -30,6 +30,8 @@ public class ApplicationConstans {
         public static final String RETURN_MESSAGE = "return_message";
         public static final String RETURN_MESSAGE_TYPE = "return_message_type";
         public static final String TARGET_STATE = "targetState";
+        public static final String SYSTEM_TENANT_ID = "isis_config";
+        public static final String PLATFORM_DEFAULT_ACTION = "platformDefaultAction";
     }
 
     public static class Security {

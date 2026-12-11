@@ -4,7 +4,8 @@
          xmlns:s="http://www.isis.cm/config/isis-search"
          xmlns:e="http://www.isis.cm/config/editor-area"
 		 xmlns:sh="http://www.isis.cm/config/isis-shutcut"
-         xmlns:ac="http://www.isis.cm/config/isis-actions">
+         xmlns:ac="http://www.isis.cm/config/isis-actions"
+         action="platformDefaultAction">
     <ls:list-view>
         <ls:list>
             <ls:column qualifier="logo" search="false"  widget="media"/>

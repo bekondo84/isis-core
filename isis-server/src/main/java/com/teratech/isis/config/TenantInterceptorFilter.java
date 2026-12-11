@@ -23,9 +23,9 @@ public class TenantInterceptorFilter implements Filter {
             if (tenantId != null && !tenantId.trim().isEmpty()) {
                 // Nettoyage sommaire de la chaîne pour éviter des injections SQL dans le "SET search_path"
                 String sanitizedTenant = tenantId.replaceAll("[^a-zA-Z0-9_]", "");
-                TenantContext.setCurrentTenant(sanitizedTenant);
+                com.teratech.config.TenantContext.setCurrentTenant(sanitizedTenant);
             } else {
-                TenantContext.setCurrentTenant(TenantContext.DEFAULT_TENANT);
+                com.teratech.config.TenantContext.setCurrentTenant(com.teratech.config.TenantContext.DEFAULT_TENANT);
             }
         }
 
@@ -39,7 +39,7 @@ public class TenantInterceptorFilter implements Filter {
             // CRUCIAL : On vide le ThreadLocal à la fin de la requête pour éviter
             // que le thread réutilisé par Tomcat ne conserve le tenant d'un autre client.
             if (request.getAttribute("jakarta.servlet.error.exception") == null) {
-                TenantContext.clear();
+                com.teratech.config.TenantContext.clear();
             }
         }
     }

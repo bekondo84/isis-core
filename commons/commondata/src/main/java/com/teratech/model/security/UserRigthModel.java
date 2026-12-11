@@ -1,5 +1,6 @@
 package com.teratech.model.security;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
@@ -7,6 +8,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+@Action("platformDefaultAction")
 @Entity
 @Table (name = "bs_rigth")
 public class UserRigthModel extends AbstractItem {

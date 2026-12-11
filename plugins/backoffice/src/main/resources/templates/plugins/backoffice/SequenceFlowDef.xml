@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <context xmlns="http://www.isis.cm/config/isis-template"
          xmlns:a="http://www.isis.cm/config/editor-area"
-         xmlns:l="http://www.isis.cm/config/list-view">
+         xmlns:l="http://www.isis.cm/config/list-view"
+         action="workflowDefAction">
      <l:list-view>
          <l:list>
              <l:column qualifier="id" search="true" />

@@ -1,5 +1,6 @@
 package com.teratech.model.jobs;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -7,6 +8,7 @@ import jakarta.persistence.Table;
 
 import java.util.Objects;
 
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "cron_result")
 public class CronJobResultModel extends AbstractItem {

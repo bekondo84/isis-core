@@ -1,11 +1,13 @@
 package com.teratech.model.security;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 import org.apache.commons.lang.StringUtils;
 
 import java.util.Objects;
 
+@Action("platformDefaultAction")
 @Entity
 @Table (name = "bs_contact")
 public class BusinessContactModel extends AbstractItem {

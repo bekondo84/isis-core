@@ -43,7 +43,7 @@ public interface PluginService {
      * Refesh the list of available plugins
      * @return
      */
-    String refresh() throws JAXBException, ModelServiceException, NoSuchFieldException, IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException;
+    String refresh() throws JAXBException, ModelServiceException, NoSuchFieldException, IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException, Exception;
     /**
      *
      * @return

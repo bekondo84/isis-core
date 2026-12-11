@@ -8,10 +8,8 @@ import com.teratech.actions.annotations.ActionMethod;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.dao.PersistenceManager;
 import com.teratech.metadata.ActionContextData;
-import com.teratech.metadata.ActionData;
 import com.teratech.model.PluginModel;
 import com.teratech.model.cms.ActionType;
-import com.teratech.model.cms.MetaTypeModel;
 import com.teratech.services.MenuNodeService;
 import com.teratech.services.PluginService;
 import com.teratech.services.UserService;
@@ -26,7 +24,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Objects;
 
@@ -103,7 +100,7 @@ public class PluginAction extends AbstractAction {
     }
 
     @ActionMethod(value = "refresh",  scope = ActionType.POST)
-    public ActionContextData refresh (ActionContextData context) throws ModelServiceException {
+    public ActionContextData refresh (ActionContextData context) throws Exception {
         try {
             String status = pluginService.refresh();
             context.put(STATUS, status);
@@ -253,5 +250,10 @@ public class PluginAction extends AbstractAction {
 
         context.put(RETURN_MESSAGE, pluginService.drapAndDrop(plugin, (String) context.get(TARGET_STATE)));
         return context;
+    }
+
+    @Override
+    public String getCurrentTenantId() {
+        return SYSTEM_TENANT_ID;
     }
 }

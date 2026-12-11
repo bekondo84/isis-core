@@ -5,6 +5,7 @@ import com.teratech.dao.FlexibleSearch;
 import com.teratech.metadata.AbstractMenuData;
 import com.teratech.metadata.MenuData;
 import com.teratech.metadata.MenuItemData;
+import com.teratech.model.PluginCategoryModel;
 import com.teratech.model.PluginModel;
 import com.teratech.model.PluginStateModel;
 import com.teratech.model.cms.AbstractMenu;
@@ -43,7 +44,7 @@ public class PluginPopulator implements Populator<PluginModel, PluginData> {
          target.setAutoInstall(source.isAutoInstall());
          target.setSummary(source.getSummary());
          target.setDescription(source.getDescription());
-         target.setCategory(source.getCategory());
+         target.setCategory(source.getCategory().getCode());
          target.setEmail(source.getEmail());
          target.setWebsite(source.getWebsite());
          target.setPhone(source.getPhone());

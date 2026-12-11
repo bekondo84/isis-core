@@ -8,6 +8,7 @@ import com.teratech.isis.converter.UserProfilSelfConvertor;
 import com.teratech.isis.converter.UserSelfConvertor;
 import com.teratech.metadata.ActionContextData;
 import com.teratech.model.security.UserModel;
+import com.teratech.utils.ApplicationConstans;
 import org.pf4j.PluginManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.ObjectMapper;
@@ -40,5 +41,10 @@ public class UserAction extends AbstractAction
         //Update the data context with the entity data fetch from database
         context.put(DATA, convertor.convert(flexibleSearch.find((UserModel) entity)));
         return context;
+    }
+
+    @Override
+    public String getCurrentTenantId() {
+        return ApplicationConstans.Actions.SYSTEM_TENANT_ID;
     }
 }

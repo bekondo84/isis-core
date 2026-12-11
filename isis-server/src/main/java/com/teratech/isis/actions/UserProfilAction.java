@@ -12,6 +12,7 @@ import com.teratech.model.cms.MenuItemModel;
 import com.teratech.model.security.UserProfilModel;
 import com.teratech.model.security.UserRigthModel;
 import com.teratech.tools.persistence.RestrictionsContainer;
+import com.teratech.utils.ApplicationConstans;
 import org.pf4j.PluginManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.util.CollectionUtils;
@@ -22,8 +23,8 @@ import java.util.*;
 import static com.teratech.utils.ApplicationConstans.*;
 import static com.teratech.utils.ApplicationConstans.Actions.DATA;
 
-@Action("userGroupAction")
-public class UserGroupAction extends AbstractAction {
+@Action("userProfilAction")
+public class UserProfilAction extends AbstractAction {
     /**
      *
      * @param pluginManager
@@ -31,7 +32,7 @@ public class UserGroupAction extends AbstractAction {
      * @param persistenceManager
      * @param transactionTemplate
      */
-    protected UserGroupAction(PluginManager pluginManager, FlexibleSearch flexibleSearch, PersistenceManager persistenceManager, TransactionTemplate transactionTemplate) {
+    protected UserProfilAction(PluginManager pluginManager, FlexibleSearch flexibleSearch, PersistenceManager persistenceManager, TransactionTemplate transactionTemplate) {
         super(pluginManager, flexibleSearch, persistenceManager, transactionTemplate);
     }
 
@@ -80,5 +81,10 @@ public class UserGroupAction extends AbstractAction {
         }
         context.put(Actions.DATA, menusRigth);
         return context;
+    }
+
+    @Override
+    public String getCurrentTenantId() {
+        return ApplicationConstans.Actions.SYSTEM_TENANT_ID;
     }
 }

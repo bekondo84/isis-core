@@ -6,12 +6,10 @@ import com.teratech.actions.annotations.ActionMethod;
 import com.teratech.beans.CustomFilterData;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.dao.PersistenceManager;
-import com.teratech.exceptions.ApplicationException;
 import com.teratech.exceptions.ModelServiceException;
 import com.teratech.isis.popultor.CustomFilterPopulator;
 import com.teratech.isis.popultor.FilterPopulator;
 import com.teratech.metadata.ActionContextData;
-import com.teratech.metadata.FilterData;
 import com.teratech.model.cms.ActionType;
 import com.teratech.model.generic.AbstractItem;
 import com.teratech.model.settings.FilterModel;
@@ -26,10 +24,10 @@ import org.springframework.util.CollectionUtils;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 
 import static com.teratech.utils.ApplicationConstans.Actions.DATA;
+import static com.teratech.utils.ApplicationConstans.Actions.SYSTEM_TENANT_ID;
 
 @Action("filterAction")
 public class FilterAction extends AbstractAction {
@@ -189,5 +187,10 @@ public class FilterAction extends AbstractAction {
         }
         context.put(DATA,  null);
         return  context;
+    }
+
+    @Override
+    public String getCurrentTenantId() {
+        return SYSTEM_TENANT_ID;
     }
 }

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <context xmlns="http://www.isis.cm/config/isis-template"
          xmlns:ls="http://www.isis.cm/config/list-view"
-         xmlns:form="http://www.isis.cm/config/editor-area">
+         xmlns:form="http://www.isis.cm/config/editor-area"
+         action="platformDefaultAction">
     <ls:list-view>
         <ls:list>
             <ls:column qualifier="dependId" search="true"/>

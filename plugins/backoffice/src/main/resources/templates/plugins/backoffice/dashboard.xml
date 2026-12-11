@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <context xmlns="http://www.isis.cm/config/isis-template"
-         xmlns:ls="http://www.isis.cm/config/dashboard">
+         xmlns:ls="http://www.isis.cm/config/dashboard"
+      action="backofficeDashboardAction">
     <ls:dashbord action="da">
         <ls:kpiCards name="general_kpis" columns="4" position="1" refresh="3600" action="backofficeDashboardAction" method="general_kpis">
             <ls:items id="number_items"  icon="DollarSign" color="text-purple-600 bg-purple-50 dark:bg-purple-950/30"/>

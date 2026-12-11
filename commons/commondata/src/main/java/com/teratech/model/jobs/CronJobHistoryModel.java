@@ -1,11 +1,13 @@
 package com.teratech.model.jobs;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "cron_history")
 public class CronJobHistoryModel extends AbstractItem {

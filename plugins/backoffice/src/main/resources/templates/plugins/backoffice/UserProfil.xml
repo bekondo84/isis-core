@@ -3,7 +3,7 @@
          xmlns:ls="http://www.isis.cm/config/list-view"
          xmlns:s="http://www.isis.cm/config/isis-search"
          xmlns:e="http://www.isis.cm/config/editor-area"
-         action="userGroupAction">
+         action="userProfilAction">
   <ls:list-view>
       <ls:list>
           <ls:column qualifier="code"  search="true"/>

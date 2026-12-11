@@ -9,15 +9,19 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Objects;
+import java.util.regex.Pattern;
 
 @Component
 public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectionProvider<String> {
 
     private static final Logger log = LoggerFactory.getLogger(SchemaMultiTenantConnectionProvider.class);
+    private static final Pattern VALID_SCHEMA_PATTERN = Pattern.compile("^[a-z][a-z0-9_]{0,62}$");
+
     private final DataSource dataSource;
 
     public SchemaMultiTenantConnectionProvider(DataSource dataSource) {
-        this.dataSource = dataSource;
+        this.dataSource = Objects.requireNonNull(dataSource, "dataSource must not be null");
     }
 
     @Override
@@ -27,33 +31,69 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
 
     @Override
     public void releaseAnyConnection(Connection connection) throws SQLException {
-        connection.close();
+        if (connection != null && !connection.isClosed()) {
+            connection.close();
+        }
     }
 
     @Override
     public Connection getConnection(String tenantIdentifier) throws SQLException {
-        log.trace("Acquisition de connexion pour le schéma : {}", tenantIdentifier);
-        final Connection connection = getAnyConnection();
-        try (Statement statement = connection.createStatement()) {
-            // Commande PostgreSQL essentielle pour changer le schéma à la volée
-            statement.execute("SET search_path TO " + tenantIdentifier);
-        } catch (SQLException e) {
-            log.error("Impossible de basculer sur le schéma PostgreSQL {}", tenantIdentifier, e);
-            connection.close();
+        String schema = sanitizeSchema(tenantIdentifier);
+        log.trace("Acquisition de connexion pour le schéma {}", schema);
+
+        Connection connection = getAnyConnection();
+        try {
+            setSearchPath(connection, schema);
+            return connection;
+        } catch (SQLException | RuntimeException e) {
+            log.error("Impossible de positionner search_path sur le schéma {}", schema, e);
+            closeQuietly(connection);
             throw e;
         }
-        return connection;
     }
 
     @Override
     public void releaseConnection(String tenantIdentifier, Connection connection) throws SQLException {
-        log.trace("Libération de connexion pour le schéma : {}", tenantIdentifier);
-        try (Statement statement = connection.createStatement()) {
-            statement.execute("SET search_path TO " + TenantContext.DEFAULT_TENANT);
+        log.trace("Libération de connexion pour le schéma {}", tenantIdentifier);
+        try {
+            if (connection != null && !connection.isClosed()) {
+                String defaultSchema = sanitizeSchema(com.teratech.config.TenantContext.DEFAULT_TENANT);
+                setSearchPath(connection, defaultSchema);
+            }
         } catch (SQLException e) {
-            log.error("Impossible de réinitialiser la connexion vers le schéma public", e);
+            log.warn("Impossible de réinitialiser search_path vers {}", com.teratech.config.TenantContext.DEFAULT_TENANT, e);
         } finally {
             releaseAnyConnection(connection);
+        }
+    }
+
+    private void setSearchPath(Connection connection, String schema) throws SQLException {
+        try (Statement statement = connection.createStatement()) {
+            // Identifiant validé et encadré par des guillemets doubles
+            statement.execute("SET search_path TO \"" + schema + "\"");
+        }
+    }
+
+    private String sanitizeSchema(String rawTenant) {
+        if (rawTenant == null) {
+            throw new IllegalArgumentException("Identifiant de tenant nul");
+        }
+        String normalized = rawTenant.trim().toLowerCase();
+        if (!VALID_SCHEMA_PATTERN.matcher(normalized).matches()) {
+            throw new IllegalArgumentException("Nom de schéma invalide : " + rawTenant);
+        }
+        return normalized;
+    }
+
+    private void closeQuietly(Connection connection) {
+        if (connection != null) {
+            try {
+                if (!connection.isClosed()) {
+                    connection.close();
+                }
+            } catch (SQLException closeEx) {
+                log.debug("Erreur lors de la fermeture de la connexion après échec", closeEx);
+            }
         }
     }
 
@@ -62,17 +102,24 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
         return false;
     }
 
-    /**
-     * @param aClass
-     * @return
-     */
     @Override
-    public boolean isUnwrappableAs(Class<?> aClass) {
-        return false;
+    public boolean isUnwrappableAs(Class<?> unwrapType) {
+        return unwrapType != null && (
+                unwrapType.isInstance(this) || DataSource.class.isAssignableFrom(unwrapType)
+        );
     }
 
     @Override
     public <T> T unwrap(Class<T> unwrapType) {
+        if (unwrapType == null) {
+            return null;
+        }
+        if (unwrapType.isInstance(this)) {
+            return unwrapType.cast(this);
+        }
+        if (DataSource.class.isAssignableFrom(unwrapType)) {
+            return unwrapType.cast(dataSource);
+        }
         return null;
     }
 }

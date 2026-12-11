@@ -1,5 +1,6 @@
 package com.teratech.model;
 
+import com.teratech.annotations.Action;
 import com.teratech.annotations.MetaDataConf;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.Entity;
@@ -9,7 +10,8 @@ import jakarta.persistence.Table;
 import java.util.Objects;
 
 @MetaDataConf(
-        columns = 2
+        columns = 2,
+        action = @Action("platformDefaultAction")
 )
 @Entity
 @Table(name = "adm_plugin_category")
@@ -18,6 +20,13 @@ public class PluginCategoryModel extends AbstractItem {
     @Id
     private String code;
     private String title;
+
+    public PluginCategoryModel() {
+    }
+
+    public PluginCategoryModel(String code) {
+        this.code = code;
+    }
 
     public String getCode() {
         return code;

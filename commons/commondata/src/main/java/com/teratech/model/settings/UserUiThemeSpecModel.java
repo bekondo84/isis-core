@@ -1,10 +1,12 @@
 package com.teratech.model.settings;
 
+import com.teratech.annotations.Action;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "user_uitheme")
 public class UserUiThemeSpecModel extends UiThemSpec{

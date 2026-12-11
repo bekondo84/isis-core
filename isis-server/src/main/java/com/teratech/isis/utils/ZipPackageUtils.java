@@ -1,12 +1,9 @@
 package com.teratech.isis.utils;
 
 import com.teratech.exceptions.ApplicationException;
-import com.teratech.model.PluginDependsModel;
+import com.teratech.model.*;
 import com.teratech.dao.FlexibleSearch;
-import com.teratech.model.PluginStateModel;
-import com.teratech.model.PluginTypeModel;
 import com.teratech.dao.PersistenceManager;
-import com.teratech.model.PluginModel;
 import com.teratech.services.I18NService;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
@@ -212,7 +209,7 @@ public class ZipPackageUtils {
             throw new ApplicationException(ApplicationException.INTERNAL_SERVER_ERROR, "Echec de validation", String.format(i18NService.getMessage("plugin.install.missing.dependences.error"), depends));
         }
     }
-    public static void fillPlugin (PluginModel plugin, File zipPackage) throws  Exception
+    public static void fillPlugin (PluginModel plugin, File zipPackage, FlexibleSearch flexibleSearch) throws  Exception
     {
         if (Objects.isNull(plugin)) {
             throw new IllegalArgumentException("Plugin is null");
@@ -246,7 +243,15 @@ public class ZipPackageUtils {
                 plugin.setAutoInstall(Boolean.parseBoolean(autoInstall));
                 plugin.setSummary(getTagValue(document, "summary"));
                 plugin.setDescription(getTagValue(document, "description"));
-                plugin.setCategory(getTagValue(document, "category"));
+                String category = getTagValue(document, "category");
+                PluginCategoryModel pluginCategory = flexibleSearch.find(new PluginCategoryModel(category));
+
+                if (Objects.isNull(pluginCategory)) {
+                    throw new ApplicationException(ApplicationException.INTERNAL_SERVER_ERROR,
+                            String.format("Echec de validation: No category found with code %s, please create the category and try again", category)
+                            , plugin.getName());
+                }
+                plugin.setCategory(pluginCategory);
                 Element contact = (Element) document.getElementsByTagName("contact").item(0);
                 if (Objects.nonNull(contact)) {
                     plugin.setWebsite(getTagValue(contact, "website"));

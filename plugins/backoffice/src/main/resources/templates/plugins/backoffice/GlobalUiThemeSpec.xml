@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <context xmlns="http://www.isis.cm/config/isis-template"
          xmlns:ls="http://www.isis.cm/config/list-view"
-         xmlns:s="http://www.isis.cm/config/isis-search"
          xmlns:e="http://www.isis.cm/config/editor-area"
-		 xmlns:sh="http://www.isis.cm/config/isis-shutcut"
-         xmlns:ac="http://www.isis.cm/config/isis-actions" viewMode="view">
+		 viewMode="view"
+         action="platformDefaultAction">
     <ls:list-view>
         <ls:list>
             <ls:column qualifier="erpTemplate" search="true"  />
@@ -19,7 +18,7 @@
         <e:component>
             <e:common>
                 <e:form>
-                    <e:section position="100" columns="2">
+                    <e:section name="commons01" position="100" columns="2">
                         <e:field qualifier="name" />
                         <e:field qualifier="slogan" />
                     </e:section>

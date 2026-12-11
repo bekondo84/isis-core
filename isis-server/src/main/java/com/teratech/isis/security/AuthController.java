@@ -2,11 +2,13 @@ package com.teratech.isis.security;
 
 import com.teratech.beans.AuthRequest;
 import com.teratech.beans.AuthResponse;
+import com.teratech.config.TenantContext;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.dao.PersistenceManager;
 import com.teratech.exceptions.ApplicationException;
 import com.teratech.exceptions.ModelServiceException;
 import com.teratech.model.security.UserModel;
+import com.teratech.utils.ApplicationConstans;
 import org.apache.catalina.User;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -43,6 +45,7 @@ public class AuthController {
     @PostMapping("/init")
     public ResponseEntity<String> initialze() throws ApplicationException {
        try {
+           TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
            transactionTemplate.execute(status -> {
                UserModel admin = null;
                //UserModel deamon = new UserModel("de")
@@ -61,6 +64,8 @@ public class AuthController {
                    return status;
                } catch (Exception  e) {
                   throw new RuntimeException(e);
+               } finally {
+                   TenantContext.clear();
                }
 
            });
@@ -76,23 +81,29 @@ public class AuthController {
     @PostMapping ("/login")
     public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest request) throws NoSuchFieldException, InvocationTargetException, IllegalAccessException, InstantiationException, NoSuchMethodException {
         // Déclenche l'authentification Spring Security (vérifie le mot de passe)
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
-        );
 
-        // Si aucune exception n'est levée, l'utilisateur est valide : on génère le token
-        String token = jwtService.generateToken(request.getUsername());
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
+            );
 
-        UserModel user = flexibleSearch.find(new UserModel(request.getUsername()));
-        user.setToken(token);
-        AuthResponse response = new AuthResponse()
-                .setAccess_token(token)
-                .setToken_type("bearer")
-                .setUser(user.getCode())
-                .setExpires_in(jwtService.extractExpireDate(token).getTime())
-                .setLang(Objects.nonNull(user.getLanguage()) ? user.getLanguage().getCode() : "fr")
-                .setUser_name(user.getName());
+            // Si aucune exception n'est levée, l'utilisateur est valide : on génère le token
+            String token = jwtService.generateToken(request.getUsername());
 
-        return ResponseEntity.ok(response);
+            UserModel user = flexibleSearch.find(new UserModel(request.getUsername()));
+            user.setToken(token);
+            AuthResponse response = new AuthResponse()
+                    .setAccess_token(token)
+                    .setToken_type("bearer")
+                    .setUser(user.getCode())
+                    .setExpires_in(jwtService.extractExpireDate(token).getTime())
+                    .setLang(Objects.nonNull(user.getLanguage()) ? user.getLanguage().getCode() : "fr")
+                    .setUser_name(user.getName());
+
+            return ResponseEntity.ok(response);
+        } finally {
+            TenantContext.clear();
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.teratech.model.jobs;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.PluginModel;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
@@ -11,6 +12,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+@Action("cronJobAction")
 @Entity
 @Table (name = "cron_job")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)

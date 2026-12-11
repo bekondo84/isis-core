@@ -1,5 +1,6 @@
 package com.teratech.model.platform;
 
+import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "adm_install")
 @IdClass(PlatformInstalId.class)

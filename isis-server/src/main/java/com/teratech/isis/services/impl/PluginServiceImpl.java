@@ -1,5 +1,6 @@
 package com.teratech.isis.services.impl;
 
+import com.teratech.config.TenantContext;
 import com.teratech.model.PluginTypeModel;
 import com.teratech.beans.PluginCategoryData;
 import com.teratech.beans.PluginData;
@@ -23,6 +24,7 @@ import com.teratech.jaxb.entities.Plugin;
 import com.teratech.services.JAXBService;
 import com.teratech.services.impl.JAXBServiceImpl;
 import com.teratech.tools.persistence.RestrictionsContainer;
+import com.teratech.utils.ApplicationConstans;
 import com.teratech.utils.ApplicationConstans.Plugins;
 import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfo;
@@ -116,30 +118,36 @@ public class PluginServiceImpl implements PluginService {
      */
     @Transactional
     @Override
-    public String refresh() throws JAXBException, ModelServiceException, NoSuchFieldException, IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException {
-        //Unload all plugin
-        pluginManager.unloadPlugins();
-        //Reload all the plugins
-        pluginManager.loadPlugins();
-        //Get all the detected plugins
-        List<PluginWrapper> wrappers = pluginManager.getPlugins();
+    public String refresh() throws Exception {
 
-        for (PluginWrapper wrapper : wrappers) {
-            PluginModel pluginModel = (PluginModel) flexibleSearch.find(new PluginModel(wrapper.getPluginId(), wrapper.getDescriptor().getVersion()));
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            //Unload all plugin
+            pluginManager.unloadPlugins();
+            //Reload all the plugins
+            pluginManager.loadPlugins();
+            //Get all the detected plugins
+            List<PluginWrapper> wrappers = pluginManager.getPlugins();
 
-            if (Objects.isNull(pluginModel)) {//Plugin not yet register
-                Plugin plugin = jaxbService.getPluginFromResources(wrapper);
+            for (PluginWrapper wrapper : wrappers) {
+                PluginModel pluginModel = (PluginModel) flexibleSearch.find(new PluginModel(wrapper.getPluginId(), wrapper.getDescriptor().getVersion()));
 
-                pluginModel = new PluginModel(wrapper.getPluginId(), wrapper.getDescriptor().getVersion());
+                if (Objects.isNull(pluginModel)) {//Plugin not yet register
+                    Plugin plugin = jaxbService.getPluginFromResources(wrapper);
 
-                if (Objects.isNull(plugin)) {
-                    throw new IllegalArgumentException(String.format("No description file found for plugin %s", wrapper.getPluginId()));
+                    pluginModel = new PluginModel(wrapper.getPluginId(), wrapper.getDescriptor().getVersion());
+
+                    if (Objects.isNull(plugin)) {
+                        throw new IllegalArgumentException(String.format("No description file found for plugin %s", wrapper.getPluginId()));
+                    }
+                    pluginJAXBPopulator.populate(plugin, pluginModel);
+                    pluginDao.saveORUpdate(pluginModel);
                 }
-                pluginJAXBPopulator.populate(plugin, pluginModel);
-                pluginDao.saveORUpdate(pluginModel);
             }
+            return "Success";
+        } finally {
+            TenantContext.clear();
         }
-        return "Success";
     }
 
     /**
@@ -150,6 +158,8 @@ public class PluginServiceImpl implements PluginService {
     public String initialize() throws  ApplicationException{
 
         try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+
             List<PluginModel> records = pluginDao.getAutoInstallPluginsNotYetInstall(0, -1);
 
             for (PluginModel record : records) {
@@ -163,6 +173,8 @@ public class PluginServiceImpl implements PluginService {
         } catch (Exception e) {
             e.printStackTrace();
             throw new ApplicationException("500", e);
+        } finally {
+            TenantContext.clear();
         }
     }
 
@@ -173,22 +185,28 @@ public class PluginServiceImpl implements PluginService {
      */
     @Override
     public boolean uninstall(String pluginId) throws ApplicationException, IllegalAccessException {
-        List<PluginModel> depends = getDependesOf(pluginId);
 
-        if (!CollectionUtils.isEmpty(depends)) {
-            List<String> installdepends = depends.stream().filter(plug -> plug.isInstall()).map(plug -> plug.getId()).collect(Collectors.toUnmodifiableList());
-            if (!CollectionUtils.isEmpty(installdepends))
-                throw new ApplicationException("500", String.format("These plugins %s depends on %s, Please uninstall it and try again", installdepends, pluginId));
-        }
-        //Get the PluginExtension
-        List<PluginExtensionPoint>  pluginExtensionPoints =  pluginManager.getExtensions(PluginExtensionPoint.class, pluginId);
-        //System.out.println(pluginManager.getExtensions(plugin));
-        if (pluginExtensionPoints == null || pluginExtensionPoints.isEmpty()) {
-            throw new IllegalArgumentException(String.format("500", "No extension point of type PluginExtensionPoint found for plugin with id : %s", pluginId));
-        }
-        PluginExtensionPoint extensionPoint = pluginExtensionPoints.get(0);
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            List<PluginModel> depends = getDependesOf(pluginId);
 
-        return extensionPoint.uninstall(pluginManager.getPlugin(pluginId));
+            if (!CollectionUtils.isEmpty(depends)) {
+                List<String> installdepends = depends.stream().filter(plug -> plug.isInstall()).map(plug -> plug.getId()).collect(Collectors.toUnmodifiableList());
+                if (!CollectionUtils.isEmpty(installdepends))
+                    throw new ApplicationException("500", String.format("These plugins %s depends on %s, Please uninstall it and try again", installdepends, pluginId));
+            }
+            //Get the PluginExtension
+            List<PluginExtensionPoint> pluginExtensionPoints = pluginManager.getExtensions(PluginExtensionPoint.class, pluginId);
+            //System.out.println(pluginManager.getExtensions(plugin));
+            if (pluginExtensionPoints == null || pluginExtensionPoints.isEmpty()) {
+                throw new IllegalArgumentException(String.format("500", "No extension point of type PluginExtensionPoint found for plugin with id : %s", pluginId));
+            }
+            PluginExtensionPoint extensionPoint = pluginExtensionPoints.get(0);
+
+            return extensionPoint.uninstall(pluginManager.getPlugin(pluginId));
+        } finally {
+            TenantContext.clear();
+        }
     }
 
     @Override
@@ -200,6 +218,7 @@ public class PluginServiceImpl implements PluginService {
         }
 
         try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
             //Suppression des menus liés au plugin
             menuNodeService.cleanPluginMenus(plugin);
             //Stop and unload the plugin in the classPath
@@ -232,6 +251,7 @@ public class PluginServiceImpl implements PluginService {
             plugin.setState(flexibleSearch.find(PluginStateModel.UNINSTALL));
             plugin.setInstall(false);
             pluginDao.saveORUpdate(plugin);
+            TenantContext.clear();
         }
 
     }
@@ -242,7 +262,12 @@ public class PluginServiceImpl implements PluginService {
         if (Objects.isNull(plugin.getState())) {
             throw new IllegalArgumentException(String.format(i18NService.getMessage("plugin.wrong.state.error"), plugin.getId(), String.format("%s; %s; %s"),PluginStateModel.AVAILABLE,PluginStateModel.UNINSTALL ));
         }
-        return installNewPluginFromArchive(plugin);
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            return installNewPluginFromArchive(plugin);
+        } finally {
+            TenantContext.clear();
+        }
     }
 
     @Transactional
@@ -252,14 +277,20 @@ public class PluginServiceImpl implements PluginService {
         if (plugin.getState().getCode().equals(PluginStateModel.INSTALL.getCode())) {
             throw new IllegalArgumentException(String.format(i18NService.getMessage("plugin.delete.in.use.error"), plugin.getId(), String.format("%s; %s; %s"),PluginStateModel.AVAILABLE,PluginStateModel.UNINSTALL ));
         }
-        //Stop plugin if neccessary
-        stopAndUnloadPlugin(plugin);
-        //Delete plugin
-        persistenceManager.delete(plugin);
-        //Delete plugin-name.jar file in the plugis Directory
-        ZipPackageUtils.deletePluginJarFile(plugin);
-        //Delete templates/plugin-name directory
-        ZipPackageUtils.deletePluginTemplatesFile(plugin);
+
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            //Stop plugin if neccessary
+            stopAndUnloadPlugin(plugin);
+            //Delete plugin
+            persistenceManager.delete(plugin);
+            //Delete plugin-name.jar file in the plugis Directory
+            ZipPackageUtils.deletePluginJarFile(plugin);
+            //Delete templates/plugin-name directory
+            ZipPackageUtils.deletePluginTemplatesFile(plugin);
+        } finally {
+            TenantContext.clear();
+        }
     }
 
     /**
@@ -386,15 +417,20 @@ public class PluginServiceImpl implements PluginService {
                 System.out.println(ci.getName());
             }
         }
-        //Get the PluginExtension
-        List<PluginExtensionPoint>  pluginExtensionPoints =  pluginManager.getExtensions(PluginExtensionPoint.class, plugin);
-       //System.out.println(pluginManager.getExtensions(plugin));
-        if (pluginExtensionPoints == null || pluginExtensionPoints.isEmpty()) {
-            throw new IllegalArgumentException(String.format("No extension point of type PluginExtensionPoint found for plugin with id : %s", plugin));
-        }
-        PluginExtensionPoint extensionPoint = pluginExtensionPoints.get(0);
+        try {
+            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            //Get the PluginExtension
+            List<PluginExtensionPoint> pluginExtensionPoints = pluginManager.getExtensions(PluginExtensionPoint.class, plugin);
+            //System.out.println(pluginManager.getExtensions(plugin));
+            if (pluginExtensionPoints == null || pluginExtensionPoints.isEmpty()) {
+                throw new IllegalArgumentException(String.format("No extension point of type PluginExtensionPoint found for plugin with id : %s", plugin));
+            }
+            PluginExtensionPoint extensionPoint = pluginExtensionPoints.get(0);
 
-        return extensionPoint.install(pluginManager.getPlugin(plugin));
+            return extensionPoint.install(pluginManager.getPlugin(plugin));
+        } finally {
+            TenantContext.clear();
+        }
     }
 
     /**
@@ -496,7 +532,7 @@ public class PluginServiceImpl implements PluginService {
               String pluginId = avaliableArchive.getName().substring(0, avaliableArchive.getName().length() - "-package.zip".length());
               //Save new plugin by reading ZipPackage metadata
               PluginModel plugin = new PluginModel();
-              ZipPackageUtils.fillPlugin(plugin, avaliableArchive);
+              ZipPackageUtils.fillPlugin(plugin, avaliableArchive, flexibleSearch);
               plugin.setId(pluginId);
 
               if (StringUtils.isEmpty(plugin.getVersion())) {

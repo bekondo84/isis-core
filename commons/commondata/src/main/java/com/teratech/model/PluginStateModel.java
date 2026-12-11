@@ -1,5 +1,6 @@
 package com.teratech.model;
 
+import com.teratech.annotations.Action;
 import com.teratech.annotations.MetaDataConf;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.Entity;
@@ -10,7 +11,8 @@ import jakarta.persistence.Table;
         canCreate = false,
         canUpdate = false,
         canDelete = false,
-        columns = 2
+        columns = 2,
+        action = @Action("platformDefaultAction")
 )
 @Entity
 @Table(name = "adm_plugin_state")

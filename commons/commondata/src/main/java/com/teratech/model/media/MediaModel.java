@@ -19,12 +19,6 @@ public class MediaModel extends AbstractItem implements Serializable {
     private boolean confidential = false;
     private Short width ;
     private Short height ;
-    @ManyToOne
-    @JoinColumns({
-            @JoinColumn(name = "catalogid", referencedColumnName = "catalogid"),
-            @JoinColumn(name = "versionid", referencedColumnName = "versionid")
-    })
-    private CatalogVersionModel catalogVersion;
 
     public MediaModel() {
     }
@@ -75,14 +69,6 @@ public class MediaModel extends AbstractItem implements Serializable {
 
     public void setHeight(Short height) {
         this.height = height;
-    }
-
-    public CatalogVersionModel getCatalogVersion() {
-        return catalogVersion;
-    }
-
-    public void setCatalogVersion(CatalogVersionModel catalogVersion) {
-        this.catalogVersion = catalogVersion;
     }
 
     /**

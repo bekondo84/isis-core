@@ -11,9 +11,7 @@ import com.teratech.isis.converter.SettingsConverter;
 import com.teratech.isis.popultor.SettingsPopulator;
 import com.teratech.metadata.ActionContextData;
 import com.teratech.model.cms.ActionType;
-import com.teratech.model.generic.AbstractItem;
 import com.teratech.model.settings.SettingsModel;
-import com.teratech.tools.persistence.RestrictionsContainer;
 import com.teratech.utils.ApplicationConstans;
 import org.pf4j.PluginManager;
 import org.slf4j.Logger;
@@ -23,12 +21,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.ObjectMapper;
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 import static com.teratech.utils.ApplicationConstans.Actions.DATA;
+import static com.teratech.utils.ApplicationConstans.Actions.SYSTEM_TENANT_ID;
 
 @Action("settingsAction")
 public class SettingsAction extends AbstractAction {
@@ -126,5 +122,10 @@ public class SettingsAction extends AbstractAction {
         }
         context.put(DATA,  null);
         return context;
+    }
+
+    @Override
+    public String getCurrentTenantId() {
+        return SYSTEM_TENANT_ID;
     }
 }

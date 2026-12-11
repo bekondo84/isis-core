@@ -1,5 +1,6 @@
 package com.teratech.model.security;
 
+import com.teratech.annotations.Action;
 import com.teratech.annotations.Media;
 import com.teratech.model.generic.AbstractItem;
 import com.teratech.model.media.MediaModel;
@@ -9,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@Action("platformDefaultAction")
 @Entity
 @Table(name = "bs_entity")
 public class BusinessModel extends AbstractItem {
