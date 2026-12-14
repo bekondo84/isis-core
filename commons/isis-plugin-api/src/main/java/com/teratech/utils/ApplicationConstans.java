@@ -32,7 +32,7 @@ public class ApplicationConstans {
         public static final String TARGET_STATE = "targetState";
         public static final String SYSTEM_TENANT_ID = "isis_config";
         public static final String PLATFORM_DEFAULT_ACTION = "platformDefaultAction";
-        public static final String X_Tenant_ID = "X-Tenant-ID";
+        public static final String TENANT_HEADER = "X-Tenant-ID";
     }
 
     public static class Security {

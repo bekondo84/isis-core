@@ -10,6 +10,6 @@ public interface ActionService {
     ActionContextData invoke(final ActionModel action, String method, ActionType methodType, final ActionContextData context) throws Exception;
 
     default String getSessionTenant(ActionContextData context){
-        return (String) context.get(ApplicationConstans.Actions.X_Tenant_ID);
+        return (String) context.get(ApplicationConstans.Actions.TENANT_HEADER);
     }
 }

@@ -54,7 +54,6 @@ public class ActionsController {
       @GetMapping("/navigation/meta/{name}")
       public ResponseEntity<MetaData>  processNavigationMenu(@PathVariable final String name, final Principal principal) throws Exception {
               try {
-                  TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
                   final MenuItemModel menuItem = (MenuItemModel) flexibleSearch.find(new MenuItemModel(name));
 
                   if (Objects.isNull(menuItem))

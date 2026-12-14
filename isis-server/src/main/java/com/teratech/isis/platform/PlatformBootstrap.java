@@ -13,7 +13,7 @@ public interface PlatformBootstrap {
      * Check if the tenant instance is initialize
      * @return
      */
-    boolean isInitialized() throws Exception;
+    boolean isInitialized(String tenantId) throws Exception;
 
     Map<String, String> getProperties() throws Exception;
 

@@ -83,7 +83,6 @@ public class AuthController {
         // Déclenche l'authentification Spring Security (vérifie le mot de passe)
 
         try {
-            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
             );
@@ -103,7 +102,7 @@ public class AuthController {
 
             return ResponseEntity.ok(response);
         } finally {
-            TenantContext.clear();
+
         }
     }
 }

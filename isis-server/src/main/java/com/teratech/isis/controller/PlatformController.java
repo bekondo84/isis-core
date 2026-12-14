@@ -4,6 +4,7 @@ import com.teratech.beans.PlatformStatusData;
 import com.teratech.exceptions.ApplicationException;
 import com.teratech.isis.platform.PlatformBootstrap;
 import com.teratech.utils.ApplicationConstans;
+import jakarta.servlet.http.HttpServletRequest;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,10 +25,11 @@ public class PlatformController {
 
     @CrossOrigin("*")
     @GetMapping("/public/platform/status")
-    public ResponseEntity<PlatformStatusData> platformStatus(Principal principal) throws Exception {
+    public ResponseEntity<PlatformStatusData> platformStatus(HttpServletRequest request, Principal principal) throws Exception {
          PlatformStatusData platformStatus = new PlatformStatusData(true, false, null);
+         String tenantId = request.getHeader("X-Tenant-ID");
 
-         platformStatus.setInitialized(platformBootstrap.isInitialized());
+         platformStatus.setInitialized(platformBootstrap.isInitialized(tenantId));
          platformStatus.setAuthenticated(false);
          platformStatus.setServerVersion(platformBootstrap.getProperties().get("version"));
 
@@ -35,10 +37,12 @@ public class PlatformController {
     }
 
     @GetMapping("/secured/platform/status")
-    public ResponseEntity<PlatformStatusData> securePlatformStatus(Principal principal) throws Exception {
+    public ResponseEntity<PlatformStatusData> securePlatformStatus(HttpServletRequest request, Principal principal) throws Exception {
         PlatformStatusData platformStatus = new PlatformStatusData(true, false, null);
 
-        platformStatus.setInitialized(platformBootstrap.isInitialized());
+        String tenantId = request.getHeader("X-Tenant-ID");
+
+        platformStatus.setInitialized(platformBootstrap.isInitialized(tenantId));
         platformStatus.setAuthenticated(true);
         platformStatus.setServerVersion(platformBootstrap.getProperties().get("version"));
 
