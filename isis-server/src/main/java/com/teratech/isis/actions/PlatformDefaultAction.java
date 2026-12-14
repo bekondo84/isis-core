@@ -22,9 +22,4 @@ public class PlatformDefaultAction extends AbstractAction {
     protected PlatformDefaultAction(PluginManager pluginManager, FlexibleSearch flexibleSearch, PersistenceManager persistenceManager, TransactionTemplate transactionTemplate) {
         super(pluginManager, flexibleSearch, persistenceManager, transactionTemplate);
     }
-
-    @Override
-    public String getCurrentTenantId() {
-        return SYSTEM_TENANT_ID;
-    }
 }

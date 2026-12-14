@@ -252,8 +252,4 @@ public class PluginAction extends AbstractAction {
         return context;
     }
 
-    @Override
-    public String getCurrentTenantId() {
-        return SYSTEM_TENANT_ID;
-    }
 }

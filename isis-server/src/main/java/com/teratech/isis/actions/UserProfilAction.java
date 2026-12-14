@@ -83,8 +83,4 @@ public class UserProfilAction extends AbstractAction {
         return context;
     }
 
-    @Override
-    public String getCurrentTenantId() {
-        return ApplicationConstans.Actions.SYSTEM_TENANT_ID;
-    }
 }

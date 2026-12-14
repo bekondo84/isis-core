@@ -149,9 +149,4 @@ public class BackofficeDashboardAction extends AbstractAction {
         context.put(ApplicationConstans.Actions.DATA, barChartData);
         return context;
     }
-
-    @Override
-    public String getCurrentTenantId() {
-        return ApplicationConstans.Actions.SYSTEM_TENANT_ID;
-    }
 }

@@ -189,8 +189,4 @@ public class FilterAction extends AbstractAction {
         return  context;
     }
 
-    @Override
-    public String getCurrentTenantId() {
-        return SYSTEM_TENANT_ID;
-    }
 }

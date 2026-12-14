@@ -80,7 +80,7 @@ public abstract class AbstractAction implements ActionService{
           }
           try {
                 //Set CurrentTenant before execute SQL
-                final String tenantId = getCurrentTenantId();
+                final String tenantId = getSessionTenant(context);
                 if (StringUtils.isNotBlank(tenantId)) {
                     TenantContext.setCurrentTenant(tenantId);
                 }
@@ -107,11 +107,12 @@ public abstract class AbstractAction implements ActionService{
                       throw new Exception(e.getMessage(), e);
                   }
               } else {
-                  getCurrentTenantId();
                   return (ActionContextData) method.get().invoke(this, context);
               }
           } finally {
-              TenantContext.clear();
+              if (StringUtils.isNotBlank(getSessionTenant(context))) {
+                  TenantContext.clear();
+              }
           }
     }
 

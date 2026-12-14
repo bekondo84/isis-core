@@ -528,8 +528,4 @@ public class WorkflowDefAction extends AbstractAction {
         return true;
     }
 
-    @Override
-    public String getCurrentTenantId() {
-        return ApplicationConstans.Actions.SYSTEM_TENANT_ID;
-    }
 }

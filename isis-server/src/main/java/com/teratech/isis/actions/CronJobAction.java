@@ -21,9 +21,4 @@ public class CronJobAction extends AbstractAction {
     protected CronJobAction(PluginManager pluginManager, FlexibleSearch flexibleSearch, PersistenceManager persistenceManager, TransactionTemplate transactionTemplate) {
         super(pluginManager, flexibleSearch, persistenceManager, transactionTemplate);
     }
-
-    @Override
-    public String getCurrentTenantId() {
-        return ApplicationConstans.Actions.SYSTEM_TENANT_ID;
-    }
 }
