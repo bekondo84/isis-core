@@ -47,7 +47,7 @@ public class PlatformController {
          String tenantId = request.getHeader("X-Tenant-ID");
 
          platformStatus.setInitialized(platformBootstrap.isInitialized(tenantId));
-         platformStatus.setAuthenticated(false);
+         platformStatus.setAuthenticated(platformBootstrap.isUnauthenticated(tenantId));
          platformStatus.setServerVersion(platformBootstrap.getProperties().get("version"));
 
          return ResponseEntity.ok(platformStatus);

@@ -24,11 +24,11 @@ public interface PlatformBootstrap {
 
     Map<String, String> getProperties() throws Exception;
 
-    default public boolean isUnauthenticated() {
+    default public boolean isUnauthenticated(String tenantId) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        return auth == null
-                || !auth.isAuthenticated()
-                || auth instanceof AnonymousAuthenticationToken;
+        return auth != null
+                || auth.isAuthenticated()
+                || !(auth instanceof AnonymousAuthenticationToken);
     }
 
     /**

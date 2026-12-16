@@ -36,7 +36,7 @@ import java.util.*;
 public class PlatformBootstrapImpl implements PlatformBootstrap {
     private static Logger LOG = LoggerFactory.getLogger(PlatformBootstrapImpl.class);
 
-    private static final String CHECK_IF_TABLE_EXIST_QUERY = "SELECT to_regclass('%s') IS NOT NULL AS table_exists";
+    private static final String CHECK_IF_TABLE_EXIST_IN_SCHEMA_QUERY ="SELECT to_regclass('\"%s\".\"bs_user\"') IS NOT NULL";
     private static final String CHECK_IF_SCHEME_EXIST_QUERY ="SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = :schemaName)";
     private static final String INSTALL_TABLE = "adm_install";
 
@@ -86,6 +86,43 @@ public class PlatformBootstrapImpl implements PlatformBootstrap {
           } finally {
               TenantContext.clear();
           }
+    }
+
+    @Override
+    public boolean isUnauthenticated(String tenantId) {
+        String previousTenant = TenantContext.getCurrentTenant();
+        try {
+            if (tenantId != null && !tenantId.isBlank()) {
+                TenantContext.setCurrentTenant(tenantId);
+            }
+
+            String schema = (tenantId != null && !tenantId.isBlank())
+                    ? tenantId.trim().toLowerCase()
+                    : TenantContext.DEFAULT_TENANT;
+
+            // Valider le nom de schéma avant formatage SQL
+            if (!schema.matches("^[a-z][a-z0-9_]{0,62}$")) {
+                throw new IllegalArgumentException("Identifiant de tenant invalide : " + tenantId);
+            }
+
+            Object result = entityManager
+                    .createNativeQuery(String.format(CHECK_IF_TABLE_EXIST_IN_SCHEMA_QUERY, schema))
+                    .getSingleResult();
+            boolean userTableExists = Boolean.TRUE.equals(result);
+
+            if (!userTableExists) {
+                // À ajuster selon ta règle : true = non authentifié tant que la table n'existe pas
+                return true;
+            }
+
+            return PlatformBootstrap.super.isUnauthenticated(tenantId);
+        } finally {
+            if (previousTenant != null && !previousTenant.isBlank()) {
+                TenantContext.setCurrentTenant(previousTenant);
+            } else {
+                TenantContext.clear();
+            }
+        }
     }
 
     @Override

@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-@Action("platformDefaultAction")
 @Entity
 @Table(name = "bs_entity")
 public class BusinessModel extends AbstractItem {
