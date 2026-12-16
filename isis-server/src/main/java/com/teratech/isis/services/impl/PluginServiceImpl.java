@@ -17,11 +17,8 @@ import com.teratech.isis.utils.ZipPackageUtils;
 import com.teratech.model.PluginCategoryModel;
 import com.teratech.model.PluginModel;
 import com.teratech.model.PluginStateModel;
-import com.teratech.services.I18NService;
-import com.teratech.services.MenuNodeService;
-import com.teratech.services.PluginService;
+import com.teratech.services.*;
 import com.teratech.jaxb.entities.Plugin;
-import com.teratech.services.JAXBService;
 import com.teratech.services.impl.JAXBServiceImpl;
 import com.teratech.tools.persistence.RestrictionsContainer;
 import com.teratech.utils.ApplicationConstans;
@@ -68,6 +65,8 @@ public class PluginServiceImpl implements PluginService {
     private JAXBService jaxbService = new JAXBServiceImpl();
     private final I18NService i18NService;
     private final PersistenceManager  persistenceManager;
+    private final SqlScriptService  sqlScriptService;
+
 
 
     /**
@@ -75,7 +74,7 @@ public class PluginServiceImpl implements PluginService {
      * @param pluginManager
      */
     @Autowired
-    public PluginServiceImpl(PluginManager pluginManager, PluginDao pluginDao, PluginJAXBPopulator pluginJAXBPopulator, FlexibleSearch flexibleSearch, MenuNodeService menuNodeService, PluginPopulator pluginPopulator, I18NService i18NService, PersistenceManager persistenceManager) {
+    public PluginServiceImpl(PluginManager pluginManager, PluginDao pluginDao, PluginJAXBPopulator pluginJAXBPopulator, FlexibleSearch flexibleSearch, MenuNodeService menuNodeService, PluginPopulator pluginPopulator, I18NService i18NService, PersistenceManager persistenceManager, SqlScriptService sqlScriptService) {
         this.pluginManager = pluginManager;
         this.pluginDao = pluginDao;
         this.pluginJAXBPopulator = pluginJAXBPopulator;
@@ -84,6 +83,7 @@ public class PluginServiceImpl implements PluginService {
         this.pluginPopulator = pluginPopulator;
         this.i18NService = i18NService;
         this.persistenceManager = persistenceManager;
+        this.sqlScriptService = sqlScriptService;
     }
 
     /**
@@ -241,9 +241,9 @@ public class PluginServiceImpl implements PluginService {
                     .concat("sql").concat(File.separator).concat("uninstall");
             File sqlScriptsDir = new File(sqlScriptsDirName);
             //Execute schema update scripts
-            ZipPackageUtils.executeSqlFilesDir(new File(sqlScriptsDir, "schema"), persistenceManager);
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlScriptsDir, "schema"), sqlScriptService);
             //Exeute Data update scripts
-            ZipPackageUtils.executeSqlFilesDir(new File(sqlScriptsDir, "data"), persistenceManager);
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlScriptsDir, "data"), sqlScriptService);
             //Suppression des fichiers templates
             ZipPackageUtils.deletePluginTemplatesFile(plugin);
             return true;
@@ -342,9 +342,9 @@ public class PluginServiceImpl implements PluginService {
             plugin.setInstall(true);
             persistenceManager.save(plugin);
             //Execution des scripts de création et de mise à jour des schemas
-            ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "schema"), persistenceManager);
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "schema"), sqlScriptService);
             //Exécution du script de mise à jour des données
-            ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "data"), persistenceManager);
+            ZipPackageUtils.executeSqlFilesDir(new File(sqlFilesDir, "data"), sqlScriptService);
             //Chargement et démarrage du plugin
             loadAndStartPlugin(plugin);
             //Create Plugin plugin

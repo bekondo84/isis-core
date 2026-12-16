@@ -12,6 +12,11 @@ import java.util.Objects;
 @Entity
 @Table(name = "adm_install_step")
 public class PlatformInstallStepModel extends AbstractItem {
+    public static final PlatformInstallStepModel INIT_SCHEME = new PlatformInstallStepModel("INIT_SCHEME");
+    public static final PlatformInstallStepModel SEED_DATA = new PlatformInstallStepModel("SEED_DATA");
+    public static final PlatformInstallStepModel CREATE_ORG = new PlatformInstallStepModel("CREATE_ORG");
+    public static final PlatformInstallStepModel CREATE_ADMIN = new PlatformInstallStepModel("CREATE_ADMIN");
+    public static final PlatformInstallStepModel INSTALL_PLUGIN = new PlatformInstallStepModel("INSTALL_PLUGIN");
 
     @Id
     private String code;

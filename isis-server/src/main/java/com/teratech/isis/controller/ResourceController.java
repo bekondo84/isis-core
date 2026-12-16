@@ -3,6 +3,7 @@ package com.teratech.isis.controller;
 import com.teratech.exceptions.ApplicationException;
 import com.teratech.isis.services.FileService;
 import com.teratech.utils.ApplicationConstans.API;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -23,7 +24,7 @@ public class ResourceController {
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE, value = "/upload")
-    public ResponseEntity<?> upload(@RequestParam("name") String name
+    public ResponseEntity<?> upload(HttpServletRequest request, @RequestParam("name") String name
             , @RequestParam(value = "file") MultipartFile file) throws ApplicationException {
 
             return ResponseEntity.ok(fileService.storeFile(name, file));
@@ -37,7 +38,7 @@ public class ResourceController {
      * @throws ApplicationException
      */
     @GetMapping("/download/{file:.+}")
-    public ResponseEntity<Resource> storeFile(@PathVariable(name = "file") String  file) throws ApplicationException {
+    public ResponseEntity<Resource> storeFile(HttpServletRequest request, @PathVariable(name = "file") String  file) throws ApplicationException {
 
             Resource resource = fileService.dowloadFile(file);
 
@@ -57,7 +58,7 @@ public class ResourceController {
      * @throws ApplicationException
      */
     @DeleteMapping("/delete/{file:.+}")
-    public ResponseEntity<?> deleteFile(@PathVariable(name = "file") String  file) throws ApplicationException {
+    public ResponseEntity<?> deleteFile(HttpServletRequest request, @PathVariable(name = "file") String  file) throws ApplicationException {
              fileService.deleteFile(file);
              return ResponseEntity.ok().build();
     }

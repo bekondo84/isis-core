@@ -5,6 +5,7 @@ import com.teratech.model.*;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.dao.PersistenceManager;
 import com.teratech.services.I18NService;
+import com.teratech.services.SqlScriptService;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
 import org.w3c.dom.Document;
@@ -48,10 +49,10 @@ public class ZipPackageUtils {
     /**
      *
      * @param sqlDir
-     * @param persistenceManager
+     * @param sqlScriptService
      * @throws Exception
      */
-    public static void executeSqlFilesDir (File sqlDir, PersistenceManager persistenceManager) throws Exception {
+    public static void executeSqlFilesDir (File sqlDir, SqlScriptService sqlScriptService) throws Exception {
         List<File> sqlFiles = FileUtils.listFiles(sqlDir, new String[]{"sql"}, true)
                 .stream()
                 .sorted(new Comparator<File>() {
@@ -61,7 +62,7 @@ public class ZipPackageUtils {
                     }
                 }).toList();
         for (File sqlFile : sqlFiles) {
-            executeSqlFile(sqlFile, persistenceManager);
+            executeSqlFile(sqlFile, sqlScriptService);
         }
     }
     /**
@@ -70,16 +71,8 @@ public class ZipPackageUtils {
      * @return
      * @throws Exception
      */
-    public static void executeSqlFile(File sqlFile, PersistenceManager persistenceManager) throws Exception {
-       String sqlContent = FileUtils.readFileToString(sqlFile, "UTF-8");
-       sqlContent.replaceAll("(?m)^--.*$", "");
-       String[] statements = sqlContent.split(";");
-
-       for (String statement : statements) {
-           if (StringUtils.isNotBlank(statement.trim())) {
-               persistenceManager.executeUpdate(statement, new HashMap<>());
-           }
-       }
+    public static void executeSqlFile(File sqlFile, SqlScriptService sqlScriptService) throws Exception {
+       sqlScriptService.executeScriptFromFile(sqlFile);
     }
     /**
      *

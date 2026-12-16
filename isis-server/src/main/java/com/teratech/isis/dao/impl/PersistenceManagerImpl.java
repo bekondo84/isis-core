@@ -32,6 +32,7 @@ public class PersistenceManagerImpl implements PersistenceManager {
     @Autowired
     private I18NService i18nService;
 
+
     /**
      * Save or update entity en transactional mode
      * @param entity
@@ -126,6 +127,16 @@ public class PersistenceManagerImpl implements PersistenceManager {
     @Override
     public int executeUpdate(String query, Map<String, Object> parameters) {
         Query jPQLQuery = em.createQuery(query);
+
+        if (Objects.nonNull(parameters)) {
+            parameters.keySet().forEach(key -> jPQLQuery.setParameter(key, parameters.get(key)));
+        }
+        return jPQLQuery.executeUpdate();
+    }
+
+    @Override
+    public int executeNativeQuery(String query, Map<String, Object> parameters) {
+        Query jPQLQuery = em.createNativeQuery(query);
 
         if (Objects.nonNull(parameters)) {
             parameters.keySet().forEach(key -> jPQLQuery.setParameter(key, parameters.get(key)));

@@ -2,6 +2,7 @@ package com.teratech.isis.controller;
 
 import com.teratech.beans.DocData;
 import com.teratech.utils.ApplicationConstans;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,7 +23,7 @@ public class DocsController {
 
 
     @GetMapping
-    public ResponseEntity<List<DocData>> getDocs() {
+    public ResponseEntity<List<DocData>> getDocs(HttpServletRequest request) {
         final List<DocData> docs = new ArrayList<>();
 
        // requestMappingHandlerMapping.getHandlerMethods().forEach((key, value) -> {

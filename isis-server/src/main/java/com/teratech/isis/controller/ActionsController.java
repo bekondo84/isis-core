@@ -13,7 +13,9 @@ import com.teratech.services.DashboardDataService;
 import com.teratech.services.MetaDataService;
 import com.teratech.utils.ApplicationConstans;
 import com.teratech.utils.ApplicationConstans.Actions;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.xml.bind.JAXBException;
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.exception.ExceptionUtils;
 import org.pf4j.PluginManager;
 import org.slf4j.Logger;
@@ -48,12 +50,15 @@ public class ActionsController {
      * Get MetaData for entity associate to navigation node
      * @param name
      * @param principal
+     * @param request
      * @return
      */
     @CrossOrigin("*")
       @GetMapping("/navigation/meta/{name}")
-      public ResponseEntity<MetaData>  processNavigationMenu(@PathVariable final String name, final Principal principal) throws Exception {
+      public ResponseEntity<MetaData>  processNavigationMenu(HttpServletRequest request, @PathVariable final String name, final Principal principal) throws Exception {
               try {
+                  String tenantId = request.getHeader(Actions.TENANT_HEADER);
+                  TenantContext.setCurrentTenant(tenantId);
                   final MenuItemModel menuItem = (MenuItemModel) flexibleSearch.find(new MenuItemModel(name));
 
                   if (Objects.isNull(menuItem))
@@ -67,10 +72,10 @@ public class ActionsController {
 
       @CrossOrigin("*")
       @GetMapping("/navigation/dashboard/{name}")
-      public ResponseEntity<DashboardData> processNavigationDashboard(@PathVariable final String name, final Principal principal) throws Exception {
-
+      public ResponseEntity<DashboardData> processNavigationDashboard(HttpServletRequest request, @PathVariable final String name, final Principal principal) throws Exception {
+          String tenantId = request.getHeader(Actions.TENANT_HEADER);
         try {
-            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            TenantContext.setCurrentTenant(tenantId);
             final MenuItemModel menuItem = flexibleSearch.find(new MenuItemModel(name));
 
             if (Objects.isNull(menuItem))
@@ -94,10 +99,10 @@ public class ActionsController {
      */
     @CrossOrigin("*")
     @GetMapping("/entity/meta/{name}")
-      public ResponseEntity<MetaData> getMetaForTypeCode(@PathVariable final String name, final Principal principal) throws Exception {
-
+      public ResponseEntity<MetaData> getMetaForTypeCode(HttpServletRequest request, @PathVariable final String name, final Principal principal) throws Exception {
+        String tenantId = request.getHeader(Actions.TENANT_HEADER);
         try {
-            TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+            TenantContext.setCurrentTenant(tenantId);
             final MetaTypeModel metaType = (MetaTypeModel) flexibleSearch.find(new MetaTypeModel(name));
 
             if (Objects.isNull(metaType)) {
@@ -111,9 +116,10 @@ public class ActionsController {
 
       @CrossOrigin("*")
       @GetMapping("/dashboard/{code}")
-      public  ResponseEntity<DashboardData> getDashboardByCode(String code, Principal principal) throws Exception {
+      public  ResponseEntity<DashboardData> getDashboardByCode(HttpServletRequest request, String code, Principal principal) throws Exception {
+          String tenantId = request.getHeader(Actions.TENANT_HEADER);
          try {
-             TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
+             TenantContext.setCurrentTenant(tenantId);
 
              final DashboardModel dashboard = (DashboardModel) flexibleSearch.find(new DashboardModel(code));
 
@@ -137,8 +143,9 @@ public class ActionsController {
      */
       @CrossOrigin("*")
       @PostMapping("execute/{action}/{method}")
-      public ResponseEntity<ActionContextData> executePostAction(@RequestBody ActionContextData context, @PathVariable final String action, @PathVariable final String method, final Principal principal) throws ApplicationException {
-          return executeAction(context, action, method, ActionType.POST);
+      public ResponseEntity<ActionContextData> executePostAction(HttpServletRequest request, @RequestBody ActionContextData context, @PathVariable final String action, @PathVariable final String method, final Principal principal) throws ApplicationException {
+          String tenantId = request.getHeader(Actions.TENANT_HEADER);
+          return executeAction(context, action, method, ActionType.POST, tenantId);
       }
 
     /**
@@ -151,8 +158,9 @@ public class ActionsController {
      */
     @CrossOrigin("*")
     @PutMapping("execute/{action}/{method}")
-    public ResponseEntity<ActionContextData> executePutAction(@RequestBody ActionContextData context, @PathVariable final String action, @PathVariable String method, final Principal principal) throws ApplicationException {
-        return executeAction(context, action, method, ActionType.PUT);
+    public ResponseEntity<ActionContextData> executePutAction(HttpServletRequest request, @RequestBody ActionContextData context, @PathVariable final String action, @PathVariable String method, final Principal principal) throws ApplicationException {
+        String tenantId = request.getHeader(Actions.TENANT_HEADER);
+        return executeAction(context, action, method, ActionType.PUT, tenantId);
     }
 
     /**
@@ -165,13 +173,14 @@ public class ActionsController {
      */
     @CrossOrigin("*")
     @DeleteMapping("execute/{action}/{method}")
-    public ResponseEntity<ActionContextData> executeDeleteAction(@RequestBody ActionContextData context, @PathVariable final String action, @PathVariable String method, final Principal principal) throws ApplicationException {
-        return executeAction(context, action, method, ActionType.DELETE);
+    public ResponseEntity<ActionContextData> executeDeleteAction(HttpServletRequest request, @RequestBody ActionContextData context, @PathVariable final String action, @PathVariable String method, final Principal principal) throws ApplicationException {
+        String tenantId = request.getHeader(Actions.TENANT_HEADER);
+        return executeAction(context, action, method, ActionType.DELETE,  tenantId);
     }
 
     @CrossOrigin("*")
     @GetMapping("execute/{action}/{method}")
-    public ResponseEntity<ActionContextData> executeAction(@ModelAttribute Map<String, String> context, @PathVariable String action, @PathVariable String method) throws Exception {
+    public ResponseEntity<ActionContextData> executeAction(HttpServletRequest request, @ModelAttribute Map<String, String> context, @PathVariable String action, @PathVariable String method) throws Exception {
            ActionContextData appcontext = new ActionContextData();
            appcontext.put(Actions.TYPECODE, context.get(Actions.TYPECODE));
            appcontext.put(Actions.TYPE, context.get(Actions.TYPE));
@@ -187,31 +196,27 @@ public class ActionsController {
                    }
                }
            }
-           appcontext.put(Actions.DATA, data);
-
-          return executeAction(appcontext, action, method, ActionType.GET);
+          appcontext.put(Actions.DATA, data);
+          String tenantId = request.getHeader(Actions.TENANT_HEADER);
+          return executeAction(appcontext, action, method, ActionType.GET,  tenantId);
     }
 
     /**
      * Invoke Action method if exists
      * @param context
      * @param actionId
+     * @param tenantId
      * @return
      * @throws IllegalAccessException
      * @throws InstantiationException
      * @throws NoSuchFieldException
      * @throws InvocationTargetException
      */
-    private ResponseEntity<ActionContextData> executeAction(ActionContextData context, String actionId, String method, ActionType type) throws ApplicationException {
+    private ResponseEntity<ActionContextData> executeAction(ActionContextData context, String actionId, String method, ActionType type, String tenantId) throws ApplicationException {
 
         try {
-            ActionModel action = null;
-            try {
-                TenantContext.setCurrentTenant(ApplicationConstans.Actions.SYSTEM_TENANT_ID);
-                action = (ActionModel) flexibleSearch.find(new ActionModel(actionId));
-            } finally {
-                TenantContext.clear();
-            }
+            TenantContext.setCurrentTenant(tenantId);
+            ActionModel action = (ActionModel) flexibleSearch.find(new ActionModel(actionId));
             //Check if the action exists
             if (Objects.isNull(action))
                 throw new ApplicationException("500", String.format("No action found with ID %s", actionId));
@@ -234,18 +239,28 @@ public class ActionsController {
             ActionExtension actionExtension = (ActionExtension) actionExtensions.get(0);
 
             return ResponseEntity.ok(actionExtension.invoke(context, action, method, type));
-        } catch (ApplicationException e) {
+        }  catch (ApplicationException e) {
+            // Relance telle quelle pour préserver son code d'erreur et sa stacktrace exacte
             throw e;
-        }catch (Exception e) {
+        } catch (Exception e) {
+            // 1. Si une ApplicationException est encapsulée (ex. via InvocationTargetException ou RuntimeException)
             Throwable cause = ExceptionUtils.getRootCause(e);
-            /*if (e instanceof InvocationTargetException && e.getCause() != null) {
-                cause = e.getCause();
-            }*/
-            String message = cause.getMessage();
-            if (cause instanceof ApplicationException) {
-                throw  (ApplicationException) cause;
+            if (cause instanceof ApplicationException appEx) {
+                throw appEx;
             }
-            throw new ApplicationException("500", message, e);
+
+            // 2. Journalisation de la stacktrace complète avant conversion pour l'API
+            LOGGER.error("Erreur inattendue lors de l'exécution de l'action '{}' (method={}, type={}, tenant={})",
+                    actionId, method, type, tenantId, e);
+
+            // 3. Conserve 'e' comme cause complète et évite un NullPointerException si getMessage() est null
+            String errorMessage = (cause != null && StringUtils.isNotBlank(cause.getMessage()))
+                    ? cause.getMessage()
+                    : e.getClass().getSimpleName();
+
+            throw new ApplicationException("500", errorMessage, e);
+        }  finally {
+            TenantContext.clear();
         }
     }
 

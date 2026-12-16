@@ -1,6 +1,7 @@
 package com.teratech.isis.dao.impl;
 
 import com.teratech.dao.FlexibleSearch;
+import com.teratech.isis.converter.GenericShallowConverter;
 import com.teratech.model.generic.AbstractItem;
 import com.teratech.tools.persistence.Predicat;
 import com.teratech.tools.persistence.RestrictionsContainer;
@@ -11,6 +12,7 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Hibernate;
+import org.hibernate.proxy.HibernateProxy;
 import org.springframework.stereotype.Repository;
 import org.springframework.util.CollectionUtils;
 
@@ -34,52 +36,52 @@ public class FlexibleSearchImpl implements FlexibleSearch {
      * @return
      */
     @Override
-    public <T extends AbstractItem> T find(Class clazz, Object pk) throws IllegalAccessException {
+    public <T extends AbstractItem> T find(Class<T> clazz, Object pk) {
         EntityGraph<T> graph = em.createEntityGraph(clazz);
 
-        List<Field> fields = ReflectionUtils.getDeclaredFields(clazz);
-        for (Field field : fields) {
-            field.setAccessible(true);
-            if (field.isAnnotationPresent(OneToMany.class)
-                    || field.isAnnotationPresent(ManyToMany.class)
-                    || field.isAnnotationPresent(OneToOne.class)
-                    || field.isAnnotationPresent(ManyToOne.class) ) {
-                graph.addSubgraph(field.getName());
-            }
-        }
+        buildEntityGraph(graph, clazz, 5, new HashSet<>());
 
-        buildEntityGraph(em, graph, clazz, 2);
         Map<String, Object> hints = new HashMap<>();
         hints.put("jakarta.persistence.fetchgraph", graph);
-        T instance = (T) em.find(clazz, pk, hints);
 
-        return instance;
+        return em.find(clazz, pk, hints);
     }
 
     /**
      *
-     * @param em
      * @param currentGraph
      * @param entityClass
-     * @param maxDepth
+     * @param remainingDepth
+     * @param activePath
      */
-    private void buildEntityGraph(EntityManager em, Graph<?> currentGraph, Class<?> entityClass, int maxDepth) {
-        if (maxDepth <= 0) return;
+    private void buildEntityGraph(Graph<?> currentGraph,
+                                  Class<?> entityClass,
+                                  int remainingDepth,
+                                  Set<String> activePath) {
+        if (remainingDepth <= 0 || entityClass == null || entityClass == Object.class) {
+            return;
+        }
 
-        List<Field> fields = ReflectionUtils.getDeclaredFields(entityClass);
-        for (Field field : fields) {
-            field.setAccessible(true);
-
-            if (isRelationField(field)) {
-                // 1. Déterminer le type réel du champ (gère les Collections comme List<UserGroupModel>)
-                Class<?> targetClass = getTargetClass(field);
-
-                // 2. Créer le sous-graphe pour ce champ (ex: "groups")
-                Subgraph<?> subgraph = currentGraph.addSubgraph(field.getName(), targetClass);
-
-                // 3. Appel récursif pour inspecter les champs de l'entité enfant (ex: "plugin" dans UserGroupModel)
-                buildEntityGraph(em, subgraph, targetClass, maxDepth - 1);
+        for (Field field : ReflectionUtils.getDeclaredFields(entityClass)) {
+            if (!isRelationField(field)) {
+                continue;
             }
+
+            String attrName = field.getName();
+            String nextPath = activePath.isEmpty() ? attrName : activePath + "." + attrName;
+
+            // Évite les cycles infinis sur le même chemin de navigation
+            if (activePath.contains(attrName)) {
+                continue;
+            }
+
+            Subgraph<?> subgraph = currentGraph.addSubgraph(attrName);
+
+            Set<String> nextActivePath = new HashSet<>(activePath);
+            nextActivePath.add(attrName);
+
+            Class<?> targetClass = getTargetClass(field);
+            buildEntityGraph(subgraph, targetClass, remainingDepth - 1, nextActivePath);
         }
     }
 
@@ -107,7 +109,7 @@ public class FlexibleSearchImpl implements FlexibleSearch {
      */
     @Override
     public <T extends AbstractItem> T find(T entity) throws IllegalAccessException, InstantiationException, NoSuchFieldException, NoSuchMethodException, InvocationTargetException {
-        return find(entity.getClass(), entity.getPk());
+        return (T) find(entity.getClass(), entity.getPk());
     }
 
 
@@ -282,85 +284,44 @@ public class FlexibleSearchImpl implements FlexibleSearch {
     }
 
     /**
-     * Libere tout les liens marqué Lazy des champs associés
-     * @param entity
+     *
+     * @param properties
+     * @param result
      * @return
      * @throws IllegalAccessException
      */
-    private Object releaseLazyFields (Object entity) throws IllegalAccessException {
-        if (Objects.isNull(entity)) {
-            return entity;
+    private List<?> resetLazyFields(Set<String> properties, List<?> result) throws IllegalAccessException {
+        if (result == null) {
+            return null;
         }
-        List<Field> fields = ReflectionUtils.getDeclaredFields(entity.getClass());
-        for (Field field : fields) {
-            field.setAccessible(true);
-            if (Objects.isNull(field.get(entity)))
-                continue;
-
-            if (field.isAnnotationPresent(ManyToOne.class)) {
-                List<Field> objectFields = ReflectionUtils.getDeclaredFields(field.getType()) ;
-                for (Field objField : objectFields) {
-                    //System.out.println(String.format("Object type----------- %s -------------- fieldname : %s", field.getType().getName(), objField.getName()));
-                    if (objField.isAnnotationPresent(ElementCollection.class) && objField.getAnnotation(ElementCollection.class).fetch()==FetchType.LAZY
-                            || objField.isAnnotationPresent(ManyToMany.class) && objField.getAnnotation(ManyToMany.class).fetch()==FetchType.LAZY
-                            || objField.isAnnotationPresent(OneToMany.class) && objField.getAnnotation(OneToMany.class).fetch()==FetchType.LAZY) {
-                        objField.setAccessible(true);
-                        objField.set(field.get(entity), new ArrayList<>());
-                    }
-                }
-            }
-        }
-        return entity;
+        GenericShallowConverter converter = new GenericShallowConverter();
+        return converter.toBasicCopy(result);
     }
-    /**
-     *Put to null all field maked Lazy and not fetch explicitly
-     * @param properties
-     * @param result
-     * @throws IllegalAccessException
-     */
-    private List resetLazyFields(Set<String> properties, List result) throws IllegalAccessException {
-        //Set to Null All Fetch Lazy Field without parameter
-        for (Object entity : result) {
-            //em.detach(entity);
-            List<Field> fields = ReflectionUtils.getDeclaredFields(entity.getClass()) ;
-            for (Field field : fields) {
-                field.setAccessible(true);
-                if (Objects.isNull(field.get(entity)))
-                    continue;
 
-                if (field.isAnnotationPresent(ElementCollection.class) && field.getAnnotation(ElementCollection.class).fetch()==FetchType.LAZY
-                        || field.isAnnotationPresent(ManyToMany.class) && field.getAnnotation(ManyToMany.class).fetch()==FetchType.LAZY
-                        || field.isAnnotationPresent(OneToMany.class) && field.getAnnotation(OneToMany.class).fetch()==FetchType.LAZY) {
-                    if (!properties.contains(field.getName())) {
-                        field.setAccessible(true);
-                        if (List.class.isAssignableFrom(field.getType())
-                          || ArrayList.class.isAssignableFrom(field.getType())
-                        || LinkedList.class.isAssignableFrom(field.getType())) {
-                            field.set(entity, new ArrayList<>());
-                        }
-                        if (Set.class.isAssignableFrom(field.getType())
-                          || HashSet.class.isAssignableFrom(field.getType())
-                          || LinkedHashSet.class.isAssignableFrom(field.getType())) {
-                            field.set(entity, new ArrayList<>());
-                        }
-                    }
-                }
-
-                if (field.isAnnotationPresent(ManyToOne.class)) {
-                    List<Field> objectFields = ReflectionUtils.getDeclaredFields(field.getType()) ;
-                    for (Field objField : objectFields) {
-                        //System.out.println(String.format("Object type----------- %s -------------- fieldname : %s", field.getType().getName(), objField.getName()));
-                        if (objField.isAnnotationPresent(ElementCollection.class) && objField.getAnnotation(ElementCollection.class).fetch()==FetchType.LAZY
-                                || objField.isAnnotationPresent(ManyToMany.class) && objField.getAnnotation(ManyToMany.class).fetch()==FetchType.LAZY
-                                || objField.isAnnotationPresent(OneToMany.class) && objField.getAnnotation(OneToMany.class).fetch()==FetchType.LAZY) {
-                            objField.setAccessible(true);
-                            objField.set(field.get(entity), new ArrayList<>());
-                        }
-                    }
-                }
-            }
+    private boolean isLazyCollectionField(Field field) {
+        if (field.isAnnotationPresent(ElementCollection.class)) {
+            return field.getAnnotation(ElementCollection.class).fetch() == FetchType.LAZY;
         }
-        return result;
+        if (field.isAnnotationPresent(ManyToMany.class)) {
+            return field.getAnnotation(ManyToMany.class).fetch() == FetchType.LAZY;
+        }
+        if (field.isAnnotationPresent(OneToMany.class)) {
+            return field.getAnnotation(OneToMany.class).fetch() == FetchType.LAZY;
+        }
+        return false;
+    }
+
+    private Object emptyCollectionForType(Class<?> fieldType) {
+        if (Set.class.isAssignableFrom(fieldType) || LinkedHashSet.class.isAssignableFrom(fieldType)) {
+            return new LinkedHashSet<>();
+        }
+        if (HashSet.class.isAssignableFrom(fieldType)) {
+            return new HashSet<>();
+        }
+        if (LinkedList.class.isAssignableFrom(fieldType)) {
+            return new LinkedList<>();
+        }
+        return new ArrayList<>();
     }
 
     /**

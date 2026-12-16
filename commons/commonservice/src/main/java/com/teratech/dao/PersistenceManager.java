@@ -37,6 +37,14 @@ public interface PersistenceManager {
      * @return
      */
      int executeUpdate(String query, Map<String, Object> parameters);
+
+    /**
+     *
+     * @param query
+     * @param parameters
+     * @return
+     */
+     int executeNativeQuery(String query, Map<String, Object> parameters);
     /**
      * Create new instance and attach it to the persistence context
      * so you can

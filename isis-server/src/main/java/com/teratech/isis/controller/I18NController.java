@@ -4,6 +4,7 @@ import com.teratech.dao.FlexibleSearch;
 import com.teratech.model.cms.MetaTypeModel;
 import com.teratech.services.I18NService;
 import com.teratech.utils.ApplicationConstans;
+import jakarta.servlet.http.HttpServletRequest;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,12 +34,12 @@ public class I18NController {
 
 
     @GetMapping("/message")
-    public ResponseEntity<String> translate(@RequestParam(name = "key", required = true)String key, @RequestParam(name = "lang")String lang){
+    public ResponseEntity<String> translate(HttpServletRequest request,  @RequestParam(name = "key", required = true)String key, @RequestParam(name = "lang")String lang){
         return ResponseEntity.ok(i18NService.getMessage(key));
     }
 
     @GetMapping("/values")
-    public ResponseEntity<Map<String, String>> getComboxValues(@RequestParam(name = "typecode", required = true)String typecode, @RequestParam(name = "field")String field, @RequestParam(name = "lang", required = false)String lang) throws NoSuchFieldException, InvocationTargetException, IllegalAccessException, InstantiationException, NoSuchMethodException {
+    public ResponseEntity<Map<String, String>> getComboxValues(HttpServletRequest request, @RequestParam(name = "typecode", required = true)String typecode, @RequestParam(name = "field")String field, @RequestParam(name = "lang", required = false)String lang) throws NoSuchFieldException, InvocationTargetException, IllegalAccessException, InstantiationException, NoSuchMethodException {
         Map<String, String> comboObject = new HashMap<>();
         MetaTypeModel metaType = flexibleSearch.find(new MetaTypeModel(typecode));
         String pluginId = null;

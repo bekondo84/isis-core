@@ -20,6 +20,7 @@ import org.pf4j.PluginManager;
 import org.pf4j.PluginWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.util.CollectionUtils;
@@ -60,7 +61,7 @@ public abstract class AbstractAction implements ActionService{
      * @return
      */
     @Override
-    public final ActionContextData invoke(ActionModel action, String methodName, ActionType methodType, ActionContextData context) throws Exception{
+    public  ActionContextData invoke(ActionModel action, String methodName, ActionType methodType, ActionContextData context) throws Exception{
 
           if (Objects.isNull(action)) {
               throw new IllegalAccessException("Action to invoke can't be null");
@@ -87,25 +88,7 @@ public abstract class AbstractAction implements ActionService{
                 LOGGER.info("Current tenant id is " + TenantContext.getCurrentTenant());
 
               if (method.get().isAnnotationPresent(Transactional.class)) {
-                  Transactional annot = method.get().getAnnotation(Transactional.class);
-                  try {
-                      //Set transaction properties
-                      transactionTemplate.setReadOnly(annot.readOnly());
-                      transactionTemplate.setIsolationLevel(annot.isolation().value());
-                      transactionTemplate.setPropagationBehavior(annot.propagation().value());
-                      transactionTemplate.setTimeout(annot.timeout());
-
-                      //Execute instruction in transaction context
-                      return transactionTemplate.execute(status -> {
-                          try {
-                              return (ActionContextData) method.get().invoke(this, context);
-                          } catch (Exception e) {
-                              throw new RuntimeException(e.getMessage(), e);
-                          }
-                      });
-                  } catch (RuntimeException e) {
-                      throw new Exception(e.getMessage(), e);
-                  }
+                  return executeInTransaction(context, method);
               } else {
                   return (ActionContextData) method.get().invoke(this, context);
               }
@@ -114,6 +97,34 @@ public abstract class AbstractAction implements ActionService{
                   TenantContext.clear();
               }
           }
+    }
+
+    private ActionContextData executeInTransaction(ActionContextData context, Optional<Method> method) throws Exception {
+        Transactional annot = method.get().getAnnotation(Transactional.class);
+        PlatformTransactionManager txManager = Objects.requireNonNull(this.transactionTemplate.getTransactionManager(),"PlatformTransactionManager can't be null");
+        try {
+            TransactionTemplate localTxTemplate = new TransactionTemplate(txManager);
+            //Set transaction properties
+            localTxTemplate.setReadOnly(annot.readOnly());
+            localTxTemplate.setIsolationLevel(annot.isolation().value());
+            localTxTemplate.setPropagationBehavior(annot.propagation().value());
+            localTxTemplate.setTimeout(annot.timeout());
+
+            //Execute instruction in transaction context
+            return localTxTemplate.execute(status -> {
+                try {
+                    return (ActionContextData) method.get().invoke(this, context);
+                } catch (Exception e) {
+                    throw new RuntimeException(e.getMessage(), e);
+                }
+            });
+        } catch (RuntimeException e) {
+            Throwable cause = e.getCause();
+            if (cause instanceof Exception ex) {
+                throw ex;
+            }
+            throw new Exception(cause);
+        }
     }
 
     /**

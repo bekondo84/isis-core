@@ -12,13 +12,10 @@ import java.util.List;
 @Action("platformDefaultAction")
 @Entity
 @Table(name = "adm_install")
-@IdClass(PlatformInstalId.class)
 public class PlatformInstallModel extends AbstractItem {
 
     @Id
     private String id;
-    @Id
-    private String version;
     @ManyToOne
     @JoinColumn(name = "status")
     private PlatformInstallStatusModel status;
@@ -29,20 +26,15 @@ public class PlatformInstallModel extends AbstractItem {
     @Column(name = "last_error")
     private String error;
 
-    @OneToMany
-    @JoinColumns({
-            @JoinColumn(name = "id_install"),
-            @JoinColumn(name = "version_install")
-    })
+    @OneToMany(mappedBy = "install")
     private List<PlatformInstallHistoryModel> histories = new ArrayList<>();
 
 
     public PlatformInstallModel() {
     }
 
-    public PlatformInstallModel(String id, String version) {
+    public PlatformInstallModel(String id) {
         this.id = id;
-        this.version = version;
     }
 
     public String getId() {
@@ -51,15 +43,6 @@ public class PlatformInstallModel extends AbstractItem {
 
     public PlatformInstallModel setId(String id) {
         this.id = id;
-        return this;
-    }
-
-    public String getVersion() {
-        return version;
-    }
-
-    public PlatformInstallModel setVersion(String version) {
-        this.version = version;
         return this;
     }
 
@@ -118,7 +101,7 @@ public class PlatformInstallModel extends AbstractItem {
 
     @Override
     public Object getPk() {
-        return new PlatformInstalId(id, version);
+        return id;
     }
 
     @Override

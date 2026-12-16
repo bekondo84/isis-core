@@ -3,6 +3,7 @@ package com.teratech.isis.config;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.extensions.JobPerformable;
 import com.teratech.isis.dao.PluginDao;
+import com.teratech.isis.platform.PlatformBootstrap;
 import com.teratech.isis.services.impl.DynamicJobSchedulerService;
 import com.teratech.model.PluginModel;
 import com.teratech.model.jobs.CronJobModel;
@@ -31,6 +32,7 @@ public class PluginsRunner implements CommandLineRunner {
     private final Environment env ;
     private final PluginDao pluginDao;
     private final DynamicJobSchedulerService jobSchedulerService;
+    private final PlatformBootstrap  platformBootstrap;
 
     /**
      *
@@ -39,7 +41,7 @@ public class PluginsRunner implements CommandLineRunner {
      * @param requestMappingHandlerMapping
      * @param logger
      */
-    public PluginsRunner(PluginManager pluginManager, RestPluginManager restPluginManager, FlexibleSearch flexibleSearch, org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping requestMappingHandlerMapping, Logger logger, Environment env, PluginDao pluginDao, DynamicJobSchedulerService jobSchedulerService) {
+    public PluginsRunner(PluginManager pluginManager, RestPluginManager restPluginManager, FlexibleSearch flexibleSearch, org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping requestMappingHandlerMapping, Logger logger, Environment env, PluginDao pluginDao, DynamicJobSchedulerService jobSchedulerService, PlatformBootstrap platformBootstrap) {
         this.pluginManager = pluginManager;
         this.restPluginManager = restPluginManager;
         this.flexibleSearch = flexibleSearch;
@@ -48,12 +50,18 @@ public class PluginsRunner implements CommandLineRunner {
         this.env = env;
         this.pluginDao = pluginDao;
         this.jobSchedulerService = jobSchedulerService;
+        this.platformBootstrap = platformBootstrap;
     }
 
 
     @Override
     public void run(String... args) throws Exception {
         logger.info("DEMARRAGE DES PLUGINS EN COURS !!!!!!!!");
+        /**********************************************************/
+        /***********Verifier si le schema isis_config existe et si non creer le schema et initialiser les donnees **/
+        platformBootstrap.platformInitialization();
+        platformBootstrap.platformDataInitialization();
+
           pluginManager.loadPlugins();
           pluginManager.startPlugins();
           //startInstallPlugins();
@@ -62,6 +70,7 @@ public class PluginsRunner implements CommandLineRunner {
           restPluginManager.registerPluginControllers();
           logger.info("LES PLUGINS CORRECTEMENT DEMARREES !");
 
+          /**
           //Demarrage des Cron
           RestrictionsContainer container = RestrictionsContainer.newInstance();
           container.addEq("actif", Boolean.TRUE);
@@ -90,7 +99,7 @@ public class PluginsRunner implements CommandLineRunner {
                 logger.info("[Active Road] -> " + key + " | Associate component : " + value.getShortLogMessage());
             });
             System.out.println("=================================================================\n");
-        }
+        }*/
     }
 
     private void startInstallPlugins() throws IllegalAccessException {

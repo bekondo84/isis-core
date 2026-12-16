@@ -8,13 +8,16 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Action("platformDefaultAction")
+@IdClass(PlatformInstallHistoryId.class)
 @Entity
 @Table(name = "adm_install_history")
 public class PlatformInstallHistoryModel extends AbstractItem {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @ManyToOne
+    @JoinColumn(name = "id_install")
+    private PlatformInstallModel install;
+    @Id
     @ManyToOne
     @JoinColumn(name = "step")
     private PlatformInstallStepModel step;
@@ -31,13 +34,9 @@ public class PlatformInstallHistoryModel extends AbstractItem {
     public PlatformInstallHistoryModel() {
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public PlatformInstallHistoryModel setId(Long id) {
-        this.id = id;
-        return this;
+    public PlatformInstallHistoryModel(PlatformInstallModel install, PlatformInstallStepModel step) {
+        this.install = install;
+        this.step = step;
     }
 
     public PlatformInstallStepModel getStep() {
@@ -87,12 +86,12 @@ public class PlatformInstallHistoryModel extends AbstractItem {
 
     @Override
     public Object getPk() {
-        return id;
+        return new PlatformInstallHistoryId(install.getId(), step.getCode());
     }
 
     @Override
     public void toStringValue() {
-        stringValue = Objects.nonNull(id) ? id.toString() : "";
+        stringValue = step.getStringValue();
     }
 
     @Override

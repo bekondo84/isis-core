@@ -446,6 +446,7 @@ public class WorkflowDefAction extends AbstractAction {
         if (Objects.nonNull(template.getPlugin())) {
             pluginWrapper = pluginManager.getPlugin(template.getPlugin().getId());
         }
+        LOGGER.info(String.format("Get business process from DataContext for plugin %s ---- plugin Wrapper not null : %s", template.getPlugin().getId(), Objects.nonNull(pluginWrapper)));
         final Process businessProcess = jaxbService.getProcessFromResources(pluginWrapper, template.getTemplate());
         return businessProcess;
     }

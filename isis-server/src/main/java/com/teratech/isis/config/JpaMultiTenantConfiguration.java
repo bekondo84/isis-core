@@ -61,5 +61,4 @@ public class JpaMultiTenantConfiguration {
         return new TransactionTemplate(transactionManager);
     }
 
-
 }
