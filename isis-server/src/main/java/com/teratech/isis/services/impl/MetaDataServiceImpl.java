@@ -3,6 +3,7 @@ package com.teratech.isis.services.impl;
 import com.teratech.annotations.*;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.jaxb.entities.Action;
+import com.teratech.model.PluginModel;
 import com.teratech.model.settings.SettingsModel;
 import com.teratech.services.DashboardDataService;
 import com.teratech.utils.ReflectionUtils;
@@ -67,7 +68,7 @@ public class MetaDataServiceImpl implements MetaDataService {
     public MetaData buildMetaDataFrom(MenuItemModel menuItem) throws Exception {
 
         //Get Type code
-        MetaTypeModel metaType = (MetaTypeModel) flexibleSearch.find(new MetaTypeModel(menuItem.getType()));
+        MetaTypeModel metaType = (MetaTypeModel) flexibleSearch.find(new MetaTypeModel(menuItem.getType(), menuItem.getPlugin()));
         if (Objects.isNull(metaType))
             throw new IllegalArgumentException(String.format("No MetaType found for type code %s", menuItem.getType()));
 
@@ -105,7 +106,7 @@ public class MetaDataServiceImpl implements MetaDataService {
             clazz = wrapper.getPluginClassLoader().loadClass(metaType.getClassName());
         }
 
-        return buildMetaDataFrom(clazz, wrapper, metaType.getTemplate(), createMeta, allReadyProcess, true);
+        return buildMetaDataFrom(clazz, metaType.getPlugin(), wrapper, metaType.getTemplate(), createMeta, allReadyProcess, true);
     }
 
     /**
@@ -118,7 +119,7 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @throws JAXBException
      */
     @Override
-    public MetaData buildMetaDataFrom(Class clazz, PluginWrapper wrapper, String templatename, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
+    public MetaData buildMetaDataFrom(Class clazz, PluginModel plugin, PluginWrapper wrapper, String templatename, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
         final MetaData metaData = new MetaData(clazz.getName(), clazz.getSimpleName().replaceFirst("Model$", ""));
 
         if (clazz.isAnnotationPresent(com.teratech.annotations.Action.class)) {
@@ -161,9 +162,9 @@ public class MetaDataServiceImpl implements MetaDataService {
             }
             if (Objects.isNull(template.getDashbord())) {
                 //Build ListView Data
-                buildListView(wrapper, template, metaData, fields, createMeta, allReadyProcess);
+                buildListView(plugin, wrapper, template, metaData, fields, createMeta, allReadyProcess);
                 //Build EditorArea Data
-                buildEditorArea(wrapper, template, metaData, fields, createMeta, allReadyProcess, principal);
+                buildEditorArea(plugin, wrapper, template, metaData, fields, createMeta, allReadyProcess, principal);
                 //Build Kaban View
                 buildKabanView(wrapper, template, metaData);
                 buildCalendarView (template, metaData);
@@ -174,9 +175,9 @@ public class MetaDataServiceImpl implements MetaDataService {
         } else  {
             List<Field> processFields = fields.stream().filter(f -> !Arrays.asList("stringValue", "seqnumber").contains(f.getName())).collect(Collectors.toUnmodifiableList());
             //Build Editor Area
-            buildEditorArea(wrapper, clazz, metaData, processFields, createMeta, allReadyProcess, principal);
+            buildEditorArea(plugin, wrapper, clazz, metaData, processFields, createMeta, allReadyProcess, principal);
             //Build ListView Data
-            buildListView(wrapper, clazz, metaData, processFields, createMeta , allReadyProcess, principal);
+            buildListView(plugin, wrapper, clazz, metaData, processFields, createMeta , allReadyProcess, principal);
         }
 
         return metaData;
@@ -299,7 +300,7 @@ public class MetaDataServiceImpl implements MetaDataService {
         metaData.setKabanView(kabanViewData);
     }
 
-    private void buildEditorArea(PluginWrapper wrapper, Class clazz, MetaData metaData, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
+    private void buildEditorArea(PluginModel plugin, PluginWrapper wrapper, Class clazz, MetaData metaData, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
          FormData formData = new FormData();
         metaData.getEditorarea().setForm(formData);
         metaData.setFormViewTitle(i18NService.getMessage(wrapper, metaData.getTypeCode().concat(".form.title")));
@@ -326,7 +327,7 @@ public class MetaDataServiceImpl implements MetaDataService {
             setFieldContraints(field, column);
             //Case of ManyToOne
             if (field.isAnnotationPresent(ManyToOne.class)) {
-                setComplexTypeField(wrapper, field, column, createMeta, allReadyProcess);
+                setComplexTypeField(plugin, wrapper, field, column, createMeta, allReadyProcess);
             }
         }
         //Process List fields
@@ -346,7 +347,7 @@ public class MetaDataServiceImpl implements MetaDataService {
                 setFieldContraints(field, column);
                 sectionData.addField(column);
                 setDefaultWidget(field, column);
-                setComplexTypeField(wrapper, field, column, createMeta, allReadyProcess);
+                setComplexTypeField(plugin, wrapper, field, column, createMeta, allReadyProcess);
             }
         }
 
@@ -387,7 +388,7 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @param metaData
      * @param fields
      */
-    private void buildListView(PluginWrapper wrapper, Class clazz, MetaData metaData, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
+    private void buildListView(PluginModel plugin, PluginWrapper wrapper, Class clazz, MetaData metaData, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
         final ListViewData listViewData = metaData.getListView();
         //Set ListEditor Title
         metaData.setListViewTitle(i18NService.getMessage(wrapper, metaData.getTypeCode().concat(".list.title")));
@@ -407,7 +408,7 @@ public class MetaDataServiceImpl implements MetaDataService {
              listViewData.addSearch(buildSearchField(wrapper, field, metaData));
              //Specific for ManyToOne annotated field
             if (field.isAnnotationPresent(ManyToOne.class)) {
-                setComplexTypeField(wrapper, field, column, createMeta, allReadyProcess);
+                setComplexTypeField(plugin, wrapper, field, column, createMeta, allReadyProcess);
             }
         }
     }
@@ -418,7 +419,7 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @param meta
      * @param fields
      */
-    private void buildEditorArea(PluginWrapper wrapper, Context template, MetaData meta, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
+    private void buildEditorArea(PluginModel plugin, PluginWrapper wrapper, Context template, MetaData meta, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
         //Fields use to build Table column
         final EditorAreaData editorArea = meta.getEditorarea();
 
@@ -443,7 +444,7 @@ public class MetaDataServiceImpl implements MetaDataService {
         CommonType commonType = editor.getComponent().getCommon();
         if (Objects.nonNull(commonType)) {
             FormType formType = commonType.getForm();
-            buildForm(wrapper, meta, commonForm, formType, fields, createMeta, allReadyProcess, principal);
+            buildForm(plugin, wrapper, meta, commonForm, formType, fields, createMeta, allReadyProcess, principal);
         }
         //Process of Tab Component
         if (!CollectionUtils.isEmpty(editor.getComponent().getTab())) {
@@ -451,7 +452,7 @@ public class MetaDataServiceImpl implements MetaDataService {
                 //TODO build tabe type name
                 TabData tabData = new TabData(tabType.getName(), i18NService.getMessage(wrapper, tabType.getName()));
                 editorArea.addTab(tabData);
-                buildTab(wrapper, meta, tabData, tabType, fields, createMeta, allReadyProcess, principal);
+                buildTab(plugin, wrapper, meta, tabData, tabType, fields, createMeta, allReadyProcess, principal);
             }
         }
         buildActionsData(wrapper, editor, editorArea);
@@ -547,10 +548,10 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @param tabType
      * @param fields
      */
-    private void buildTab(PluginWrapper wrapper, MetaData meta, TabData tabData, TabType tabType, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
+    private void buildTab(PluginModel plugin, PluginWrapper wrapper, MetaData meta, TabData tabData, TabType tabType, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
              FormData formData = new FormData();
              tabData.setForm(formData);
-             buildForm(wrapper, meta, formData, tabType.getForm(), fields, createMeta, allReadyProcess, principal);
+             buildForm(plugin, wrapper, meta, formData, tabType.getForm(), fields, createMeta, allReadyProcess, principal);
     }
 
     /**
@@ -559,7 +560,7 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @param formType
      * @param fields
      */
-    private void buildForm(PluginWrapper wrapper, MetaData meta, FormData formData, FormType formType, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
+    private void buildForm(PluginModel plugin, PluginWrapper wrapper, MetaData meta, FormData formData, FormType formType, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
          //System.out.println(String.format("----------MetaDataServiceImpl.buildForm ------------------ %s", formType.getSection().size()));
         formType.getSection().sort(new Comparator<SectionType>() {
             @Override
@@ -571,7 +572,7 @@ public class MetaDataServiceImpl implements MetaDataService {
              SectionData sectionData = new SectionData(sectionType.getName(), sectionType.getName(), sectionType.getColumns().intValue());
              sectionData.setVisibleWhen(sectionType.getVisibleWhen());
              formData.addSection(sectionData);
-             buildSection(wrapper, meta, sectionData, sectionType, fields, createMeta, allReadyProcess, principal);
+             buildSection(plugin, wrapper, meta, sectionData, sectionType, fields, createMeta, allReadyProcess, principal);
          }
     }
 
@@ -581,8 +582,8 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @param sectionType
      * @param fields
      */
-    private void buildSection(PluginWrapper wrapper, MetaData meta, SectionData sectionData, SectionType sectionType, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
-            buildSubsectionType(wrapper, meta, sectionData, sectionType, fields, createMeta, allReadyProcess, principal);
+    private void buildSection(PluginModel plugin, PluginWrapper wrapper, MetaData meta, SectionData sectionData, SectionType sectionType, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
+            buildSubsectionType(plugin, wrapper, meta, sectionData, sectionType, fields, createMeta, allReadyProcess, principal);
 
             if (Objects.nonNull(sectionType)
                     && !CollectionUtils.isEmpty(sectionType.getSection())) {
@@ -590,7 +591,7 @@ public class MetaDataServiceImpl implements MetaDataService {
                 for (SubSectionType subSectionType : sectionType.getSection()) {
                     SectionData subSectionData = new SectionData(sectionType.getName(), sectionType.getName(), subSectionType.getColumns().intValue());
                     sectionData.addSection(subSectionData);
-                    buildSubsectionType(wrapper, meta, subSectionData, subSectionType, fields, createMeta, allReadyProcess, principal);
+                    buildSubsectionType(plugin, wrapper, meta, subSectionData, subSectionType, fields, createMeta, allReadyProcess, principal);
                 }
             }
     }
@@ -610,7 +611,7 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @param sectionType
      * @param fields
      */
-    private void buildSubsectionType(PluginWrapper wrapper, MetaData meta, SectionData sectionData, SubSectionType sectionType, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
+    private void buildSubsectionType(PluginModel plugin, PluginWrapper wrapper, MetaData meta, SectionData sectionData, SubSectionType sectionType, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess, boolean principal) throws Exception {
         sectionData.setColumns(sectionType.getColumns().intValue());
         sectionData.setHeader(sectionType.isHeader());
         sectionData.setName(sectionType.getName());
@@ -664,7 +665,7 @@ public class MetaDataServiceImpl implements MetaDataService {
                         || field.isAnnotationPresent(OneToMany.class)
                         || field.isAnnotationPresent(ManyToMany.class)
                         || field.isAnnotationPresent(OneToOne.class)) {
-                    setComplexTypeField(wrapper, field, column, createMeta, allReadyProcess);
+                    setComplexTypeField(plugin, wrapper, field, column, createMeta, allReadyProcess);
                 }
             }
             //TODO Traitement des filters
@@ -710,7 +711,7 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @param meta
      * @param fields
      */
-    private void buildListView(PluginWrapper wrapper, Context template, MetaData meta, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess) throws Exception {
+    private void buildListView(PluginModel plugin, PluginWrapper wrapper, Context template, MetaData meta, List<Field> fields, Map<String, MetaData> createMeta, List<String> allReadyProcess) throws Exception {
         //Fields use to build Table column
         final List<Field> managedFields = new ArrayList<>();
         Map<String, ColumnType> columnsTypeMap = new HashMap();
@@ -756,7 +757,7 @@ public class MetaDataServiceImpl implements MetaDataService {
                 listView.addSearch(buildSearchField(wrapper, field, meta));
             }
             if (field.isAnnotationPresent(ManyToOne.class)) {
-                setComplexTypeField(wrapper, field, column, createMeta, allReadyProcess);
+                setComplexTypeField(plugin, wrapper, field, column, createMeta, allReadyProcess);
             }
 
         }
@@ -788,7 +789,7 @@ public class MetaDataServiceImpl implements MetaDataService {
      * @param column
      * @throws JAXBException
      */
-    private void setComplexTypeField(PluginWrapper wrapper, Field field, MetaColumn column, Map<String, MetaData> createMeta, List<String> allReadyProcess) throws Exception {
+    private void setComplexTypeField(PluginModel plugin, PluginWrapper wrapper, Field field, MetaColumn column, Map<String, MetaData> createMeta, List<String> allReadyProcess) throws Exception {
         Class fieldClass = field.getType();
 
         if (Collection.class.isAssignableFrom(fieldClass)) {
@@ -807,7 +808,7 @@ public class MetaDataServiceImpl implements MetaDataService {
         String fieldPluginId = null;
 
         try {
-              metaType = flexibleSearch.find(new MetaTypeModel(typeCode));
+              metaType = flexibleSearch.find(new MetaTypeModel(typeCode, plugin));
               fieldtemplate = metaType.getTemplate();
               fieldPluginId = Objects.nonNull(metaType.getPlugin()) ? metaType.getPlugin().getId() :  null;
         } catch (Exception e) {
@@ -822,7 +823,7 @@ public class MetaDataServiceImpl implements MetaDataService {
             fieldWrapper = pluginManager.getPlugin(fieldPluginId);
         }
         getWcms result = new getWcms(fieldtemplate, fieldWrapper);
-        MetaData meta = buildMetaDataFrom(fieldClass, result.fieldWrapper(), result.templatename(), createMeta, allReadyProcess, false);
+        MetaData meta = buildMetaDataFrom(fieldClass, plugin, result.fieldWrapper(), result.templatename(), createMeta, allReadyProcess, false);
         column.setMeta(meta);
         createMeta.put(fieldClass.getName(), meta);
     }

@@ -8,7 +8,6 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-@Action("platformDefaultAction")
 @Entity
 @Table (name = "bs_rigth")
 public class UserRigthModel extends AbstractItem {
@@ -84,6 +83,11 @@ public class UserRigthModel extends AbstractItem {
 
     public UserRigthModel setDelete(Boolean delete) {
         this.delete = delete;
+        return this;
+    }
+
+    public UserRigthModel setSeqnumber(Long seqnumber) {
+        this.seqnumber = seqnumber;
         return this;
     }
 

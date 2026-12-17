@@ -1,11 +1,9 @@
 package com.teratech.model.cms;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.teratech.annotations.Action;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
-
-import java.util.Objects;
 
 @IdClass(MetaFieldId.class)
 @Entity
@@ -17,27 +15,29 @@ public class MetaFieldModel extends AbstractItem {
 
     @Id
     @ManyToOne
-    @JoinColumn(name = "metatype_id")
+    @JoinColumns({
+            @JoinColumn(name = "metatype_id", referencedColumnName = "code"),
+            @JoinColumn(name = "plugin_id", referencedColumnName = "plugin_id"),
+            @JoinColumn(name = "plugin_version", referencedColumnName = "plugin_version")
+    })
     @JsonBackReference
     private MetaTypeModel metatype;
+
     @Column(name = "class_name")
     private String className;
+
     private String bdcolumn;
     private Boolean persist;
+
     @Column(name = "default_value")
     private String defaultValue;
+
     @Column(name = "primary_key")
     private boolean primaryKey;
-
 
     public MetaFieldModel() {
     }
 
-    /**
-     *
-     * @param name
-     * @param metatype
-     */
     public MetaFieldModel(String name, MetaTypeModel metatype) {
         this.name = name;
         this.metatype = metatype;
@@ -105,19 +105,12 @@ public class MetaFieldModel extends AbstractItem {
         this.metatype = metatype;
     }
 
-    /**
-     * Retour the primary key object
-     *
-     * @return
-     */
+    @JsonIgnore
     @Override
     public Object getPk() {
-        return new MetaFieldId(name, metatype.getCode());
+        return new MetaFieldId(name, metatype);
     }
 
-    /**
-     * Build and convert the entity in String
-     */
     @Override
     public void toStringValue() {
         stringValue = name;

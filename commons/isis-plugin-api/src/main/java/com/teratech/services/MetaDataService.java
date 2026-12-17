@@ -1,6 +1,7 @@
 package com.teratech.services;
 
 import com.teratech.metadata.MetaData;
+import com.teratech.model.PluginModel;
 import com.teratech.model.cms.MenuItemModel;
 import com.teratech.model.cms.MetaTypeModel;
 import jakarta.xml.bind.JAXBException;
@@ -20,7 +21,7 @@ public interface MetaDataService {
      * @param principal : IF TRUE BUILD the complete metadata else partially build the metadata
      * @return
      */
-    MetaData buildMetaDataFrom(Class clazz, PluginWrapper wrapper, String templatename, Map<String, MetaData> createMata, List<String> allReadyProcess, boolean principal) throws Exception;
+    MetaData buildMetaDataFrom(Class clazz, PluginModel plugin, PluginWrapper wrapper, String templatename, Map<String, MetaData> createMata, List<String> allReadyProcess, boolean principal) throws Exception;
 
     /**
      *  Build MetaData From Navigation Node

@@ -7,6 +7,7 @@ import com.teratech.dao.FlexibleSearch;
 import com.teratech.dao.PersistenceManager;
 import com.teratech.metadata.ActionContextData;
 import com.teratech.metadata.SearchColumn;
+import com.teratech.model.PluginModel;
 import com.teratech.model.cms.ActionModel;
 import com.teratech.model.cms.ActionType;
 import com.teratech.model.cms.MetaTypeModel;
@@ -14,6 +15,7 @@ import com.teratech.model.generic.AbstractItem;
 import com.teratech.model.settings.FilterModel;
 import com.teratech.tools.persistence.DAOUtilis;
 import com.teratech.tools.persistence.RestrictionsContainer;
+import com.teratech.utils.ApplicationConstans;
 import com.teratech.utils.ClassUtils;
 import org.apache.commons.lang.StringUtils;
 import org.pf4j.PluginManager;
@@ -297,9 +299,14 @@ public abstract class AbstractAction implements ActionService{
      * @throws ClassNotFoundException
      */
     protected Class getClassFromContext(ActionContextData context) throws IllegalAccessException, InstantiationException, NoSuchFieldException, NoSuchMethodException, InvocationTargetException, ClassNotFoundException {
-        final String typeCode = (String) context.get("typeCode");
+        final String typeCode = (String) context.get(TYPECODE);
+        final Object pluginObj =  context.get(PLUGIN);
 
-        MetaTypeModel metaType = flexibleSearch.find(new MetaTypeModel(typeCode));
+        ObjectMapper mapper = new ObjectMapper();
+
+        PluginModel plugin = mapper.convertValue(pluginObj, PluginModel.class);
+
+        MetaTypeModel metaType = flexibleSearch.find(new MetaTypeModel(typeCode, plugin));
 
         if (Objects.isNull(metaType)) {
             throw new InstantiationException(String.format("No MetaType data found for typeCode %s", typeCode));
@@ -307,9 +314,9 @@ public abstract class AbstractAction implements ActionService{
 
         //final String pluginId = (String) context.get(PLUGIN);
         final String className = metaType.getClassName();
-        final String plugin = Objects.nonNull(metaType.getPlugin()) ? metaType.getPlugin().getId() : null;
+       // final String plugin = Objects.nonNull(metaType.getPlugin()) ? metaType.getPlugin().getId() : null;
 
-        final Class clazz = getClassType(plugin, className);
+        final Class clazz = getClassType(plugin.getId(), className);
         return clazz;
     }
 

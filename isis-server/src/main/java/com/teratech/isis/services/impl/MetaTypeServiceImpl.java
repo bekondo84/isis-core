@@ -55,7 +55,7 @@ public class MetaTypeServiceImpl implements MetaTypeService {
     @Override
     public void loadMetaTypeClasses(PluginWrapper wrapper) throws ApplicationException {
 
-        //First Clean MetaType data before load
+       /* //First Clean MetaType data before load
         cleanMetaTypesClasses(wrapper);
         //Load MetaType data
         ClassLoader loader = Thread.currentThread().getContextClassLoader();
@@ -114,7 +114,7 @@ public class MetaTypeServiceImpl implements MetaTypeService {
 
         } catch (Exception e) {
             throw new ApplicationException("500", e.getMessage(), e);
-        }
+        }*/
     }
 
     /**

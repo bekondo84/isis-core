@@ -8,6 +8,7 @@ import com.teratech.extensions.ActionExtension;
 import com.teratech.metadata.ActionContextData;
 import com.teratech.metadata.DashboardData;
 import com.teratech.metadata.MetaData;
+import com.teratech.model.PluginModel;
 import com.teratech.model.cms.*;
 import com.teratech.services.DashboardDataService;
 import com.teratech.services.MetaDataService;
@@ -98,12 +99,13 @@ public class ActionsController {
      * @return
      */
     @CrossOrigin("*")
-    @GetMapping("/entity/meta/{name}")
-      public ResponseEntity<MetaData> getMetaForTypeCode(HttpServletRequest request, @PathVariable final String name, final Principal principal) throws Exception {
+    @GetMapping("/entity/meta/{pluginId}/{pluginVersion}/{name}")
+      public ResponseEntity<MetaData> getMetaForTypeCode(HttpServletRequest request, @PathVariable String pluginId, @PathVariable String pluginVersion, @PathVariable final String name, final Principal principal) throws Exception {
         String tenantId = request.getHeader(Actions.TENANT_HEADER);
         try {
             TenantContext.setCurrentTenant(tenantId);
-            final MetaTypeModel metaType = (MetaTypeModel) flexibleSearch.find(new MetaTypeModel(name));
+            final PluginModel plugin = flexibleSearch.find(new PluginModel(pluginId, pluginVersion));
+            final MetaTypeModel metaType = (MetaTypeModel) flexibleSearch.find(new MetaTypeModel(name, plugin));
 
             if (Objects.isNull(metaType)) {
                 throw new IllegalArgumentException(String.format("No meta type found with name %s", name));

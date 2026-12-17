@@ -1,14 +1,12 @@
 package com.teratech.model.cms;
 
-import com.teratech.annotations.Action;
 import com.teratech.model.PluginModel;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
-import java.util.Objects;
+import java.util.*;
 
-@Action("platformDefaultAction")
 @Entity
 @Table(name = "cms_page_template")
 public class PageTemplateModel extends AbstractItem  implements Serializable{
@@ -16,14 +14,19 @@ public class PageTemplateModel extends AbstractItem  implements Serializable{
     @Id
     private String code ;
     private String description;
+
     @ManyToOne
     @JoinColumns({
             @JoinColumn(name = "plugin_id", referencedColumnName = "id"),
             @JoinColumn(name = "plugin_version", referencedColumnName = "version")
     })
     private PluginModel plugin;
+
     @Transient
     private String template;
+
+    @OneToMany(mappedBy = "page")
+    private List<PageTemplateActionModel> actions = new ArrayList<PageTemplateActionModel>();
 
     public String getCode() {
         return code;
@@ -57,17 +60,16 @@ public class PageTemplateModel extends AbstractItem  implements Serializable{
         this.template = template;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        PageTemplateModel that = (PageTemplateModel) o;
-        return Objects.equals(code, that.code);
+    public List<PageTemplateActionModel> getActions() {
+        return Collections.unmodifiableList(actions);
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(code);
+    public void setActions(List<PageTemplateActionModel> actions) {
+        this.actions = actions;
+    }
+
+    public void addAction(PageTemplateActionModel action){
+        this.actions.add(action);
     }
 
     /**
@@ -87,4 +89,6 @@ public class PageTemplateModel extends AbstractItem  implements Serializable{
     public void toStringValue() {
         stringValue = code;
     }
+
+
 }

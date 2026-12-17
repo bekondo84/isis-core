@@ -6,7 +6,6 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
-@Action("platformDefaultAction")
 @Entity
 @DiscriminatorValue("ITEM")
 public class MenuItemModel extends AbstractMenu {

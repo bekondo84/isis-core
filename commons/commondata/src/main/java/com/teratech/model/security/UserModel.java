@@ -39,7 +39,7 @@ public class UserModel extends AbstractBusinessEntity {
     private LocalModel language ;
     private String token ;
 
-    @ManyToMany (fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @ManyToMany (fetch = FetchType.LAZY)
     @JoinTable(name = "bs_user_profil",
             joinColumns = @JoinColumn(name = "us_code",  referencedColumnName = "code"),
             inverseJoinColumns =@JoinColumn(name = "up_code", referencedColumnName = "code")

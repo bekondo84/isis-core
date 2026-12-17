@@ -7,7 +7,6 @@ import jakarta.persistence.*;
 
 import java.util.Objects;
 
-@Action("platformDefaultAction")
 @Entity
 @Table(name = "cms_action")
 public class ActionModel extends AbstractItem {

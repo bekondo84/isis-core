@@ -6,7 +6,6 @@ import com.teratech.model.PluginModel;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
-@Action("platformDefaultAction")
 @Entity
 @Table(name = "cms_dashboard")
 public class DashboardModel extends AbstractItem {

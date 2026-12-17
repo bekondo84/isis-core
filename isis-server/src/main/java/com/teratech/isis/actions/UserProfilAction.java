@@ -76,6 +76,7 @@ public class UserProfilAction extends AbstractAction {
                         .setRead(false)
                         .setWrite(false)
                         .setDelete(false);
+
                 menusRigth.add(rigth);
             }
         }

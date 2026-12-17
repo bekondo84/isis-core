@@ -3,6 +3,7 @@ package com.teratech.isis.services.impl;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.isis.dao.impl.FlexibleSearchImpl;
 import com.teratech.metadata.MetaData;
+import com.teratech.model.PluginModel;
 import com.teratech.services.DashboardDataService;
 import com.teratech.services.I18NService;
 import com.teratech.services.MetaDataService;
@@ -36,7 +37,7 @@ class MetaDataServiceImplTest {
 
     @Test
     void createMetaForCompanyTemplate() throws Exception {
-        MetaData meta = metaDataService.buildMetaDataFrom(CompanyTest.class, null, "company.xml", new HashMap<>() , new ArrayList<>(), true);
+        MetaData meta = metaDataService.buildMetaDataFrom(CompanyTest.class, new PluginModel(), null, "company.xml", new HashMap<>() , new ArrayList<>(), true);
         assertNotNull(meta);
         ObjectMapper mapper = new ObjectMapper();
         System.out.println(mapper.writeValueAsString(meta));

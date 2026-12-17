@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+@IdClass(MetaTypeId.class)
 @Entity
 @Table(name = "cms_metatype")
 public class MetaTypeModel extends AbstractItem {
@@ -22,6 +23,7 @@ public class MetaTypeModel extends AbstractItem {
     private String descrip;
     private String dbtable;
     private String template;
+    @Id
     @ManyToOne
     @JoinColumns({
             @JoinColumn(name = "plugin_id", referencedColumnName = "id"),
@@ -46,8 +48,9 @@ public class MetaTypeModel extends AbstractItem {
         return this;
     }
 
-    public MetaTypeModel(String code) {
+    public MetaTypeModel(String code, PluginModel plugin) {
         this.code = code;
+        this.plugin = plugin;
     }
 
     public String getCode() {
@@ -123,7 +126,7 @@ public class MetaTypeModel extends AbstractItem {
      */
     @Override
     public Object getPk() {
-        return code;
+        return new MetaTypeId(code, plugin);
     }
 
     /**

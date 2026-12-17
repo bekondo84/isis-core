@@ -1,6 +1,7 @@
 package com.teratech.isis.controller;
 
 import com.teratech.dao.FlexibleSearch;
+import com.teratech.model.PluginModel;
 import com.teratech.model.cms.MetaTypeModel;
 import com.teratech.services.I18NService;
 import com.teratech.utils.ApplicationConstans;
@@ -9,10 +10,7 @@ import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -38,14 +36,15 @@ public class I18NController {
         return ResponseEntity.ok(i18NService.getMessage(key));
     }
 
-    @GetMapping("/values")
-    public ResponseEntity<Map<String, String>> getComboxValues(HttpServletRequest request, @RequestParam(name = "typecode", required = true)String typecode, @RequestParam(name = "field")String field, @RequestParam(name = "lang", required = false)String lang) throws NoSuchFieldException, InvocationTargetException, IllegalAccessException, InstantiationException, NoSuchMethodException {
+    @GetMapping("/values/{pluginId}/{pluginVersion}")
+    public ResponseEntity<Map<String, String>> getComboxValues(HttpServletRequest request, @PathVariable String pluginId, @PathVariable String pluginVersion, @RequestParam(name = "typecode", required = true)String typecode, @RequestParam(name = "field")String field, @RequestParam(name = "lang", required = false)String lang) throws NoSuchFieldException, InvocationTargetException, IllegalAccessException, InstantiationException, NoSuchMethodException {
         Map<String, String> comboObject = new HashMap<>();
-        MetaTypeModel metaType = flexibleSearch.find(new MetaTypeModel(typecode));
-        String pluginId = null;
+        PluginModel plugin = flexibleSearch.find(new PluginModel(pluginId, pluginVersion));
+        MetaTypeModel metaType = flexibleSearch.find(new MetaTypeModel(typecode, plugin));
+        /*String pluginId = null;
         if (metaType != null  && metaType.getPlugin() != null) {
             pluginId = metaType.getPlugin().getId();
-        }
+        }*/
         StringBuffer buffer = new StringBuffer(typecode);
         buffer.append(".").append(field).append(".values");
         String value = i18NService.getMessage(pluginId, buffer.toString());
