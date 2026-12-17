@@ -74,6 +74,9 @@ public class MetaDataServiceImpl implements MetaDataService {
         return buildMetaDataFrom(metaType);
     }
 
+
+
+
     /**
      * Build MetaData From Navigation Node
      *

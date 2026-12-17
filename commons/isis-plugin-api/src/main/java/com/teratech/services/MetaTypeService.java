@@ -22,4 +22,17 @@ public interface MetaTypeService {
      * @throws ApplicationException
      */
      void cleanMetaTypesClasses(PluginWrapper wrapper) throws ApplicationException;
+
+    /**
+     *
+     * @param pluginId
+     * @throws ApplicationException
+     */
+     void cleanMetaTypeEntites (String pluginId) throws ApplicationException, Exception;
+    /**
+     *
+     * @param pluginId
+     * @throws ApplicationException
+     */
+     void updateMetaTypeEntities(String  pluginId) throws Exception;
 }

@@ -1,5 +1,6 @@
 package com.teratech.model.cms;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.teratech.annotations.Action;
 import com.teratech.model.PluginModel;
 import com.teratech.model.generic.AbstractItem;
@@ -9,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-@Action("platformDefaultAction")
 @Entity
 @Table(name = "cms_metatype")
 public class MetaTypeModel extends AbstractItem {
@@ -28,8 +28,9 @@ public class MetaTypeModel extends AbstractItem {
             @JoinColumn(name = "plugin_version", referencedColumnName = "version")
     })
     private PluginModel plugin;
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "metatype_id")
+
+    @JsonManagedReference
+    @OneToMany(mappedBy = "metatype")
     private List<MetaFieldModel> fields = new ArrayList<>();
 
 

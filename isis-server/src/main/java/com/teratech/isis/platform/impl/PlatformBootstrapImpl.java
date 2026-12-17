@@ -11,6 +11,7 @@ import com.teratech.model.platform.*;
 import com.teratech.model.security.BusinessModel;
 import com.teratech.model.security.UserModel;
 import com.teratech.services.MenuNodeService;
+import com.teratech.services.MetaTypeService;
 import com.teratech.services.SqlScriptService;
 import com.teratech.tools.persistence.RestrictionsContainer;
 import com.teratech.utils.ApplicationConstans;
@@ -49,9 +50,10 @@ public class PlatformBootstrapImpl implements PlatformBootstrap {
     private final PasswordEncoder encoder;
     private final PluginManager pluginManager;
     private final MenuNodeService  menuNodeService;
+    private final MetaTypeService metaTypeService;
 
 
-    public PlatformBootstrapImpl(EntityManager entityManager, FlexibleSearch flexibleSearch, BuildProperties buildProperties, SqlScriptService sqlScriptService, PersistenceManager persistenceManager, TransactionTemplate transactionTemplate, PasswordEncoder encoder, PluginManager pluginManager, MenuNodeService menuNodeService) {
+    public PlatformBootstrapImpl(EntityManager entityManager, FlexibleSearch flexibleSearch, BuildProperties buildProperties, SqlScriptService sqlScriptService, PersistenceManager persistenceManager, TransactionTemplate transactionTemplate, PasswordEncoder encoder, PluginManager pluginManager, MenuNodeService menuNodeService, MetaTypeService metaTypeService) {
         this.entityManager = entityManager;
         this.flexibleSearch = flexibleSearch;
         this.buildProperties = buildProperties;
@@ -61,6 +63,7 @@ public class PlatformBootstrapImpl implements PlatformBootstrap {
         this.encoder = encoder;
         this.pluginManager = pluginManager;
         this.menuNodeService = menuNodeService;
+        this.metaTypeService = metaTypeService;
     }
 
     @Override
@@ -395,6 +398,8 @@ public class PlatformBootstrapImpl implements PlatformBootstrap {
                     //Create navigation nodes of the plugin
                     menuNodeService.cleanPluginMenus(backofficePlugin);
                     menuNodeService.buildMenus(backofficePlugin);
+                    //Upgrade metatype fields
+                    metaTypeService.updateMetaTypeEntities(backofficePlugin.getId());
                 } catch (Exception e)  {
                     throw new RuntimeException(e.getMessage(), e);
                 }

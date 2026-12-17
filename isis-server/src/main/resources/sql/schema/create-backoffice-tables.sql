@@ -242,7 +242,6 @@ CREATE TABLE IF NOT EXISTS cms_metatype (
 );
 ------cms_metafield
 CREATE TABLE IF NOT EXISTS cms_metafield (
-     id SERIAL NOT NULL,
      name VARCHAR (255) NOT NULL,
      class_name VARCHAR (255) NOT NULL,
      bdcolumn VARCHAR (255),
@@ -255,7 +254,7 @@ CREATE TABLE IF NOT EXISTS cms_metafield (
      createdAt TIMESTAMPTZ NOT NULL,
      lastModif TIMESTAMPTZ,
 
-     CONSTRAINT pk_cms_metafield PRIMARY KEY (id),
+     CONSTRAINT pk_cms_metafield PRIMARY KEY (name, metatype_id),
      CONSTRAINT fk_cms_metafield_on_cms_metatype FOREIGN KEY (metatype_id)
       REFERENCES cms_metatype (code) ON DELETE CASCADE
 );

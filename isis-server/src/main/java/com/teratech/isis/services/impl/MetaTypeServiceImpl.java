@@ -14,20 +14,27 @@ import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ClassInfo;
 import io.github.classgraph.ScanResult;
 import jakarta.persistence.*;
+import org.pf4j.PluginManager;
 import org.pf4j.PluginWrapper;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 
 import java.lang.reflect.Field;
 import java.util.*;
 
 @Service
 public class MetaTypeServiceImpl implements MetaTypeService {
-
+    private static final Logger LOGGER = LoggerFactory.getLogger(MetaTypeServiceImpl.class);
+    private static final String DELETEMETAFIELDQUERY = "DELETE FROM MetaFieldModel WHERE metatype.code = :metatypeCode";
+    private static final String DELETEMETATYPEQUERY= "DELETE FROM MetaTypeModel WHERE plugin.id = :pluginId";
     private final Logger logger;
     private final PersistenceManager persistenceManager;
     private final FlexibleSearch flexibleSearch;
+    private final PluginManager pluginManager;
 
     /**
      *
@@ -35,10 +42,11 @@ public class MetaTypeServiceImpl implements MetaTypeService {
      * @param flexibleSearch
      */
     @Autowired
-    public MetaTypeServiceImpl(Logger logger, PersistenceManager persistenceManager, FlexibleSearch flexibleSearch) {
+    public MetaTypeServiceImpl(Logger logger, PersistenceManager persistenceManager, FlexibleSearch flexibleSearch, PluginManager pluginManager) {
         this.logger = logger;
         this.persistenceManager = persistenceManager;
         this.flexibleSearch = flexibleSearch;
+        this.pluginManager = pluginManager;
     }
 
     /**
@@ -125,6 +133,50 @@ public class MetaTypeServiceImpl implements MetaTypeService {
             persistenceManager.delete(metaFields.stream().toArray());
         } catch (Exception e) {
             throw new ApplicationException("500", e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void cleanMetaTypeEntites(String pluginId) throws Exception {
+        RestrictionsContainer container = RestrictionsContainer.newInstance();
+        container.addEq("plugin.id", pluginId);
+        List<MetaTypeModel> pluginMetaTypes = flexibleSearch.doSearch(MetaTypeModel.class, container, new HashMap<>(), new HashSet<>(), 0, -1);
+        for (MetaTypeModel metatype : pluginMetaTypes) {
+            persistenceManager.executeUpdate(DELETEMETAFIELDQUERY, Map.of("metatypeCode", metatype.getCode()));
+        }
+        //Clean all metatype relate to pluginId
+        persistenceManager.executeUpdate(DELETEMETATYPEQUERY, Map.of("pluginId", pluginId));
+    }
+
+    // @Transactional
+    @Override
+    public void updateMetaTypeEntities(String pluginId) throws Exception {
+        RestrictionsContainer container = RestrictionsContainer.newInstance();
+        container.addEq("plugin.id", pluginId);
+        List<MetaTypeModel> metaTypes = flexibleSearch.doSearch(MetaTypeModel.class, container, new HashMap<>(), new HashSet<>(), 0, -1);
+        //LOGGER.info(String.format("Meta types found: %s  --- pluginId: %s", metaTypes.size(), pluginId));
+        if (CollectionUtils.isEmpty(metaTypes)) {
+            return;
+        }
+        PluginWrapper wrapper = pluginManager.getPlugin(pluginId);
+        for (MetaTypeModel metaType : metaTypes) {
+            Class clazz = ReflectionUtils.getClass(metaType.getClassName(), wrapper);
+            List<Field> fields = ReflectionUtils.getDeclaredFields(clazz);
+
+            for (Field field : fields) {
+                //LOGGER.info(" --XXXXXX--------------------------------------xxxxx-------------------------"+field.getName());
+                MetaFieldModel metaField = new MetaFieldModel(field.getName(), metaType);
+                metaField.setPrimaryKey(field.isAnnotationPresent(Id.class));
+                metaField.setClassName(field.getType().getName());
+                Column columnAnnot = field.getDeclaredAnnotation(Column.class);
+                metaField.setBdcolumn(field.getName());
+                if (Objects.nonNull(columnAnnot)) {
+                    metaField.setBdcolumn(columnAnnot.name());
+                }
+                Transient transAnnot = field.getDeclaredAnnotation(Transient.class);
+                metaField.setPersist(Objects.isNull(transAnnot));
+                persistenceManager.save(metaField);
+            }
         }
     }
 }

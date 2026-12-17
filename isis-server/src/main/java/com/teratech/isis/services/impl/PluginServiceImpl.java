@@ -66,6 +66,7 @@ public class PluginServiceImpl implements PluginService {
     private final I18NService i18NService;
     private final PersistenceManager  persistenceManager;
     private final SqlScriptService  sqlScriptService;
+    private final MetaTypeService metaTypeService;
 
 
 
@@ -74,7 +75,7 @@ public class PluginServiceImpl implements PluginService {
      * @param pluginManager
      */
     @Autowired
-    public PluginServiceImpl(PluginManager pluginManager, PluginDao pluginDao, PluginJAXBPopulator pluginJAXBPopulator, FlexibleSearch flexibleSearch, MenuNodeService menuNodeService, PluginPopulator pluginPopulator, I18NService i18NService, PersistenceManager persistenceManager, SqlScriptService sqlScriptService) {
+    public PluginServiceImpl(PluginManager pluginManager, PluginDao pluginDao, PluginJAXBPopulator pluginJAXBPopulator, FlexibleSearch flexibleSearch, MenuNodeService menuNodeService, PluginPopulator pluginPopulator, I18NService i18NService, PersistenceManager persistenceManager, SqlScriptService sqlScriptService, MetaTypeService metaTypeService) {
         this.pluginManager = pluginManager;
         this.pluginDao = pluginDao;
         this.pluginJAXBPopulator = pluginJAXBPopulator;
@@ -84,6 +85,7 @@ public class PluginServiceImpl implements PluginService {
         this.i18NService = i18NService;
         this.persistenceManager = persistenceManager;
         this.sqlScriptService = sqlScriptService;
+        this.metaTypeService = metaTypeService;
     }
 
     /**
@@ -246,6 +248,8 @@ public class PluginServiceImpl implements PluginService {
             ZipPackageUtils.executeSqlFilesDir(new File(sqlScriptsDir, "data"), sqlScriptService);
             //Suppression des fichiers templates
             ZipPackageUtils.deletePluginTemplatesFile(plugin);
+            //Nettoyage des metaTypes associés au plugin
+            metaTypeService.cleanMetaTypeEntites(plugin.getId());
             return true;
         } finally {
             plugin.setState(flexibleSearch.find(PluginStateModel.UNINSTALL));
@@ -349,8 +353,8 @@ public class PluginServiceImpl implements PluginService {
             loadAndStartPlugin(plugin);
             //Create Plugin plugin
             menuNodeService.buildMenus(plugin);
-
-
+            //Update Pugin metaTypes
+            metaTypeService.updateMetaTypeEntities(plugin.getId());
             return true;
         } catch (Exception e) {
             pluginPackageFile = new File(TODEPLOY.concat(File.separator).concat(plugin.getId() + "-package.deploying"));

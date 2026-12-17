@@ -1,21 +1,26 @@
 package com.teratech.model.cms;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.teratech.annotations.Action;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
 import java.util.Objects;
 
-@Action("platformDefaultAction")
+@IdClass(MetaFieldId.class)
 @Entity
 @Table(name = "cms_metafield")
 public class MetaFieldModel extends AbstractItem {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id ;
     private String name;
-     @Column(name = "class_name")
+
+    @Id
+    @ManyToOne
+    @JoinColumn(name = "metatype_id")
+    @JsonBackReference
+    private MetaTypeModel metatype;
+    @Column(name = "class_name")
     private String className;
     private String bdcolumn;
     private Boolean persist;
@@ -24,13 +29,18 @@ public class MetaFieldModel extends AbstractItem {
     @Column(name = "primary_key")
     private boolean primaryKey;
 
-    public Long getId() {
-        return id;
+
+    public MetaFieldModel() {
     }
 
-    public MetaFieldModel setId(Long id) {
-        this.id = id;
-        return this;
+    /**
+     *
+     * @param name
+     * @param metatype
+     */
+    public MetaFieldModel(String name, MetaTypeModel metatype) {
+        this.name = name;
+        this.metatype = metatype;
     }
 
     public String getName() {
@@ -87,17 +97,12 @@ public class MetaFieldModel extends AbstractItem {
         return this;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        MetaFieldModel that = (MetaFieldModel) o;
-        return Objects.equals(id, that.id);
+    public MetaTypeModel getMetatype() {
+        return metatype;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(id);
+    public void setMetatype(MetaTypeModel metatype) {
+        this.metatype = metatype;
     }
 
     /**
@@ -107,7 +112,7 @@ public class MetaFieldModel extends AbstractItem {
      */
     @Override
     public Object getPk() {
-        return id;
+        return new MetaFieldId(name, metatype.getCode());
     }
 
     /**
