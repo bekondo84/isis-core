@@ -44,6 +44,13 @@ public interface PluginService {
      * @return
      */
     String refresh() throws JAXBException, ModelServiceException, NoSuchFieldException, IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException, Exception;
+
+    /**
+     * Refresh plugin Menus, pages and action
+     * @param plugin
+     * @throws Exception
+     */
+    void refresh (PluginModel plugin) throws Exception;
     /**
      *
      * @return

@@ -71,10 +71,10 @@ public class PageTemplateServiceImpl implements PageTemplateService {
 
     @Override
     public void deleteTemplate(MetaTypeModel metaType) throws Exception {
-        final String CLEAN_ACTION = "DELETE FROM PageTemplateActionModel p WHERE p.code = :code AND p.page.code = :pageCode AND p.page.plugin.id = :pluginId AND p.page.plugin.version = :pluginVersion";
+        final String CLEAN_ACTION = "DELETE FROM PageTemplateActionModel p WHERE  p.page.code = :pageCode AND p.page.plugin.id = :pluginId AND p.page.plugin.version = :pluginVersion";
         final PageTemplateModel pageTemplate = flexibleSearch.find(new PageTemplateModel(metaType.getCode(), metaType.getPlugin()));
         if (Objects.nonNull(pageTemplate)) {
-            persistenceManager.executeUpdate(CLEAN_ACTION, new HashMap<>());
+            persistenceManager.executeUpdate(CLEAN_ACTION, Map.of("pageCode", pageTemplate.getCode(), "pluginId", pageTemplate.getPlugin().getId(), "pluginVersion", pageTemplate.getPlugin().getVersion()));
             persistenceManager.delete(pageTemplate);
         }
     }

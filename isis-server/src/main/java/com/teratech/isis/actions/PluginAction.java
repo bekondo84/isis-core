@@ -125,7 +125,7 @@ public class PluginAction extends AbstractAction {
         try {
             return transactionTemplate.execute(status -> {
                 try {
-                    menuNodeService.buildMenus(plugin);
+                    pluginService.refresh(plugin);
                     return context;
                 } catch (Exception e) {
                     throw new RuntimeException(e);

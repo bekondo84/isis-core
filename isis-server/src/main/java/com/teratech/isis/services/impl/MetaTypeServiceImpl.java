@@ -3,6 +3,7 @@ package com.teratech.isis.services.impl;
 import com.teratech.dao.FlexibleSearch;
 import com.teratech.dao.PersistenceManager;
 import com.teratech.exceptions.ApplicationException;
+import com.teratech.model.cms.MetaTypeId;
 import com.teratech.utils.ReflectionUtils;
 import com.teratech.metadata.WCMS;
 import com.teratech.model.PluginModel;
@@ -166,6 +167,12 @@ public class MetaTypeServiceImpl implements MetaTypeService {
             for (Field field : fields) {
                 //LOGGER.info(" --XXXXXX--------------------------------------xxxxx-------------------------"+field.getName());
                 MetaFieldModel metaField = new MetaFieldModel(field.getName(), metaType);
+                MetaFieldModel dbMetaField = flexibleSearch.find(metaField);
+
+                if (Objects.nonNull(dbMetaField)) {
+                    metaField.setCreatedAt(dbMetaField.getCreatedAt());
+                    metaField.setLastModif(dbMetaField.getLastModif());
+                }
                 metaField.setPrimaryKey(field.isAnnotationPresent(Id.class));
                 metaField.setClassName(field.getType().getName());
                 Column columnAnnot = field.getDeclaredAnnotation(Column.class);

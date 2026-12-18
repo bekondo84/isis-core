@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @IdClass(MetaFieldId.class)
 @Entity
 @Table(name = "cms_metafield")
@@ -114,5 +116,12 @@ public class MetaFieldModel extends AbstractItem {
     @Override
     public void toStringValue() {
         stringValue = name;
+    }
+
+    public void setCreatedAt (LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+    public void setLastModif (LocalDateTime lastModif) {
+        this.lastModif = lastModif;
     }
 }

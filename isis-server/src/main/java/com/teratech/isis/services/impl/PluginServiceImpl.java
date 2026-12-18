@@ -154,6 +154,17 @@ public class PluginServiceImpl implements PluginService {
         }
     }
 
+    @Override
+    public void refresh(PluginModel plugin) throws Exception {
+        menuNodeService.buildMenus(plugin);
+        //Nettoyage et création des pages et actions associées
+        pageTemplateService.cleanPluginTemplates(plugin);
+        //Creation des metatypes et metafields
+        metaTypeService.updateMetaTypeEntities(plugin.getId());
+        //Creation des pages et actions associées
+        pageTemplateService.createPluginTemplates(plugin);
+    }
+
     /**
      * @return
      */
