@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<context xmlns="http://www.isis.cm/config/isis-template"
+         xmlns:ls="http://www.isis.cm/config/list-view"
+         xmlns:ea="http://www.isis.cm/config/editor-area">
+    <ls:list-view>
+        <ls:list>
+            <ls:column qualifier="code" search="true" />
+            <ls:column qualifier="name" search="true"  />
+            <ls:column qualifier="available" widget="switch" />
+            <ls:column qualifier="createdAt" widget="datetime-local" />
+            <ls:column qualifier="lastModif" widget="datetime-local" />
+        </ls:list>
+    </ls:list-view>
+    <ea:editor-area>
+        <ea:component>
+            <ea:common>
+                <ea:form>
+                    <ea:section name="hac.commons" columns="2" position="100">
+                        <ea:field qualifier="code" />
+                        <ea:field qualifier="name" />
+                    </ea:section>
+                    <ea:section columns="2" name="hac.commons01" position="90">
+                        <ea:field qualifier="available" widget="switch"/>
+                    </ea:section>
+                    <ea:section name="hac.comons02" columns="2" position="80">
+                        <ea:field qualifier="createdAt" widget="datetime-local" />
+                        <ea:field qualifier="lastModif" widget="datetime-local" />
+                    </ea:section>
+                </ea:form>
+            </ea:common>
+        </ea:component>
+    </ea:editor-area>
+</context>

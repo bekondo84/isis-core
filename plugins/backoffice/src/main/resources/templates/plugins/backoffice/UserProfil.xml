@@ -29,14 +29,21 @@
                   </e:section>
               </e:form>
           </e:common>
-          <e:tab name="userGroup.userRigths">
+          <e:tab name="userProfil.userRigths" position="100">
               <e:form>
-                  <e:section name="userGroup.userRigths.section" columns="1">
+                  <e:section name="userProfil.userRigths.section" columns="1">
                       <e:field qualifier="userRigths" widget="onetomany"  updatable="true"  dependsOn="[{field:'plugin', handler:'handlerMenusRigth'}]"/>
                   </e:section>
               </e:form>
           </e:tab>
-          <e:tab name="userGroup.description">
+          <e:tab name="userProfil.actions" position="90">
+              <e:form>
+                  <e:section name="userProfil.actions" columns="1">
+                      <e:field qualifier="actionRigths" widget="onetomany" updatable="true" dependsOn="[{field:'plugin', handler:'handlerActions'}]" />
+                  </e:section>
+              </e:form>
+          </e:tab>
+          <e:tab name="userGroup.description" position="80">
               <e:form>
                   <e:section name="userGroup.description.section" columns="1">
                       <e:field qualifier="description" widget="editor"/>

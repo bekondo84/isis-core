@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -32,6 +33,22 @@ public class UserProfilModel extends AbstractItem {
     @JoinColumn (name = "up_code", referencedColumnName = "code")
     private List<UserRigthModel> userRigths = new ArrayList<>();
 
+    @OneToMany (fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "up_code", referencedColumnName = "code")
+    private List<UserActionRigthModel> actionRigths = new ArrayList<>();
+
+
+    public void addActionRigth(UserActionRigthModel actionRigth) {
+        this.actionRigths.add(actionRigth);
+    }
+
+    public List<UserActionRigthModel> getActionRigths() {
+        return Collections.unmodifiableList(actionRigths);
+    }
+
+    public void setActionRigths(List<UserActionRigthModel> actionRigths) {
+        this.actionRigths = actionRigths;
+    }
 
     public List<UserRigthModel> getUserRigths() {
         return userRigths;

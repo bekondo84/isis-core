@@ -9,15 +9,9 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
-@Table (name = "bs_rigth")
-public class UserRigthModel extends AbstractItem {
+@DiscriminatorValue("MENU")
+public class UserRigthModel extends AbstractUserRigthModel {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    @Column(nullable = false)
-    private String code ;
-    private String name;
     @Column(name = "can_read")
     private Boolean read;
      @Column(name = "can_write")
@@ -25,38 +19,23 @@ public class UserRigthModel extends AbstractItem {
      @Column(name = "can_delete")
     private Boolean delete ;
 
+    @Override
+    public void setId(Long id) {
+        super.setId(id);
+    }
+
+    @Override
+    public void setCode(String code) {
+        super.setCode(code);
+    }
+
+    @Override
+    public void setName(String name) {
+        super.setName(name);
+    }
+
     public UserRigthModel() {
          createdAt = LocalDateTime.now();
-    }
-
-    public UserRigthModel(Long id) {
-        this.id = id;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public UserRigthModel setCode(String code) {
-        this.code = code;
-        return this;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public UserRigthModel setName(String name) {
-        this.name = name;
-        return this;
     }
 
     public Boolean getRead() {
@@ -91,34 +70,5 @@ public class UserRigthModel extends AbstractItem {
         return this;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        UserRigthModel that = (UserRigthModel) o;
-        return Objects.equals(code, that.code);
-    }
 
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(code);
-    }
-
-    /**
-     * Retour the primary key object
-     *
-     * @return
-     */
-    @Override
-    public Object getPk() {
-        return id;
-    }
-
-    /**
-     * Build and convert the entity in String
-     */
-    @Override
-    public void toStringValue() {
-        stringValue = code;
-    }
 }

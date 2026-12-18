@@ -26,6 +26,9 @@ INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin
 VALUES ('UserRigth', 'com.teratech.model.security.UserRigthModel', true, '', 'backoffice', '1.0.0', now(), 'UserRigth.xml')
     ON CONFLICT (code, plugin_id, plugin_version) DO NOTHING;
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
+VALUES ('UserActionRigth', 'com.teratech.model.security.UserActionRigthModel', true, '', 'backoffice', '1.0.0', now(), 'UserActionRigth.xml')
+    ON CONFLICT (code, plugin_id, plugin_version) DO NOTHING;
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
 VALUES ('UserProfil', 'com.teratech.model.security.UserProfilModel', true, '', 'backoffice', '1.0.0', now(), 'UserProfil.xml')
     ON CONFLICT (code, plugin_id, plugin_version) DO NOTHING;
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
