@@ -339,32 +339,38 @@
             icon="fa-solid fa-window-maximize">
 
         <navigation-node
+                id="backoffice.wbs.pages"
+                code="PageTemplate"
+                position="10"
+                icon="fa-solid fa-file-code"
+                viewMode="list,view" />
+        <navigation-node
+                id="backoffice.wbs.pageactions"
+                code="PageTemplateAction"
+                position="20"
+                icon="fa-solid fa-file-code"
+                viewMode="list,view" />
+        <navigation-node
                 id="backoffice.wbs.catalog"
                 code="Catalog"
-                position="10"
+                position="30"
                 icon="fa-solid fa-book"
                 viewMode="list,view" />
 
         <navigation-node
                 id="backoffice.wbs.version"
                 code="Version"
-                position="20"
+                position="40"
                 icon="fa-solid fa-code-branch"
                 viewMode="list,view" />
 
         <navigation-node
                 id="backoffice.wbs.catalogVersion"
                 code="CatalogVersion"
-                position="30"
+                position="50"
                 icon="fa-solid fa-layer-group"
                 viewMode="list,view" />
 
-        <navigation-node
-                id="backoffice.wbs.pages"
-                code="PageTemplate"
-                position="40"
-                icon="fa-solid fa-file-code"
-                viewMode="list,view" />
 
     </navigation-node>
 

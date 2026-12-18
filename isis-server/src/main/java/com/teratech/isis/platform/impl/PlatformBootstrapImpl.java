@@ -12,6 +12,7 @@ import com.teratech.model.security.BusinessModel;
 import com.teratech.model.security.UserModel;
 import com.teratech.services.MenuNodeService;
 import com.teratech.services.MetaTypeService;
+import com.teratech.services.PageTemplateService;
 import com.teratech.services.SqlScriptService;
 import com.teratech.tools.persistence.RestrictionsContainer;
 import com.teratech.utils.ApplicationConstans;
@@ -51,9 +52,10 @@ public class PlatformBootstrapImpl implements PlatformBootstrap {
     private final PluginManager pluginManager;
     private final MenuNodeService  menuNodeService;
     private final MetaTypeService metaTypeService;
+    private final PageTemplateService pageTemplateService;
 
 
-    public PlatformBootstrapImpl(EntityManager entityManager, FlexibleSearch flexibleSearch, BuildProperties buildProperties, SqlScriptService sqlScriptService, PersistenceManager persistenceManager, TransactionTemplate transactionTemplate, PasswordEncoder encoder, PluginManager pluginManager, MenuNodeService menuNodeService, MetaTypeService metaTypeService) {
+    public PlatformBootstrapImpl(EntityManager entityManager, FlexibleSearch flexibleSearch, BuildProperties buildProperties, SqlScriptService sqlScriptService, PersistenceManager persistenceManager, TransactionTemplate transactionTemplate, PasswordEncoder encoder, PluginManager pluginManager, MenuNodeService menuNodeService, MetaTypeService metaTypeService, PageTemplateService pageTemplateService) {
         this.entityManager = entityManager;
         this.flexibleSearch = flexibleSearch;
         this.buildProperties = buildProperties;
@@ -64,6 +66,7 @@ public class PlatformBootstrapImpl implements PlatformBootstrap {
         this.pluginManager = pluginManager;
         this.menuNodeService = menuNodeService;
         this.metaTypeService = metaTypeService;
+        this.pageTemplateService = pageTemplateService;
     }
 
     @Override
@@ -400,6 +403,8 @@ public class PlatformBootstrapImpl implements PlatformBootstrap {
                     menuNodeService.buildMenus(backofficePlugin);
                     //Upgrade metatype fields
                     metaTypeService.updateMetaTypeEntities(backofficePlugin.getId());
+                    //Create PageTemplate
+                    pageTemplateService.createPluginTemplates(backofficePlugin);
                 } catch (Exception e)  {
                     throw new RuntimeException(e.getMessage(), e);
                 }

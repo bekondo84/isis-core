@@ -1,5 +1,6 @@
 package com.teratech.model.cms;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.teratech.model.PluginModel;
 import com.teratech.model.generic.AbstractItem;
 import jakarta.persistence.*;
@@ -7,6 +8,7 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.*;
 
+@IdClass(PageTemplateId.class)
 @Entity
 @Table(name = "cms_page_template")
 public class PageTemplateModel extends AbstractItem  implements Serializable{
@@ -15,6 +17,7 @@ public class PageTemplateModel extends AbstractItem  implements Serializable{
     private String code ;
     private String description;
 
+    @Id
     @ManyToOne
     @JoinColumns({
             @JoinColumn(name = "plugin_id", referencedColumnName = "id"),
@@ -25,8 +28,19 @@ public class PageTemplateModel extends AbstractItem  implements Serializable{
     @Transient
     private String template;
 
-    @OneToMany(mappedBy = "page")
-    private List<PageTemplateActionModel> actions = new ArrayList<PageTemplateActionModel>();
+
+    public PageTemplateModel() {
+    }
+
+    /**
+     *
+     * @param code
+     * @param plugin
+     */
+    public PageTemplateModel(String code, PluginModel plugin) {
+        this.code = code;
+        this.plugin = plugin;
+    }
 
     public String getCode() {
         return code;
@@ -60,18 +74,6 @@ public class PageTemplateModel extends AbstractItem  implements Serializable{
         this.template = template;
     }
 
-    public List<PageTemplateActionModel> getActions() {
-        return Collections.unmodifiableList(actions);
-    }
-
-    public void setActions(List<PageTemplateActionModel> actions) {
-        this.actions = actions;
-    }
-
-    public void addAction(PageTemplateActionModel action){
-        this.actions.add(action);
-    }
-
     /**
      * Retour the primary key object
      *
@@ -79,7 +81,7 @@ public class PageTemplateModel extends AbstractItem  implements Serializable{
      */
     @Override
     public Object getPk() {
-        return code;
+        return new PageTemplateId(code, plugin);
     }
 
     /**

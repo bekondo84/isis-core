@@ -5,12 +5,12 @@ import java.util.Objects;
 
 public class PageTemplateActionId implements Serializable {
     private String code;
-    private String page;
+    private PageTemplateModel page;
 
     public PageTemplateActionId() {
     }
 
-    public PageTemplateActionId(String code, String page) {
+    public PageTemplateActionId(String code, PageTemplateModel page) {
         this.code = code;
         this.page = page;
     }
@@ -23,11 +23,11 @@ public class PageTemplateActionId implements Serializable {
         this.code = code;
     }
 
-    public String getPage() {
+    public PageTemplateModel getPage() {
         return page;
     }
 
-    public void setPage(String page) {
+    public void setPage(PageTemplateModel page) {
         this.page = page;
     }
 

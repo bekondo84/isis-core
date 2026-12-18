@@ -31,3 +31,6 @@ VALUES ('userProfilAction', 'autorisations des utilisateurs sur un module', 'use
 INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createdat,stringvalue)
 VALUES ('userAction', 'Action gestion des comptes des utilisateurs', 'userAction', null, null, NOW(), 'userAction')
     ON CONFLICT (code) DO NOTHING;
+INSERT INTO cms_action (code, descrip, bean, plugin_id, plugin_version, createdat,stringvalue)
+VALUES ('pageTemplateActionAction', 'Gestion des actions associées à une page', 'pageTemplateActionAction', null, null, NOW(), 'pageTemplateActionAction')
+    ON CONFLICT (code) DO NOTHING;

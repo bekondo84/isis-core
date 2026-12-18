@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<context xmlns="http://www.isis.cm/config/isis-template"
+         xmlns:ls="http://www.isis.cm/config/list-view"
+         xmlns:ea="http://www.isis.cm/config/editor-area"
+        action="pageTemplateActionAction">
+    <ls:list-view>
+        <ls:list>
+            <ls:column qualifier="code" search="true" />
+            <ls:column qualifier="page" search="true" widget="manytoone" />
+            <ls:column qualifier="action" search="true" />
+            <ls:column qualifier="method" search="true" />
+            <ls:column qualifier="type" search="true" />
+            <ls:column qualifier="icon" show="false" />
+            <ls:column qualifier="askconfirmation" show="false" />
+            <ls:column qualifier="operation" show="false" />
+            <ls:column qualifier="position" show="false" />
+            <ls:column qualifier="color" />
+            <ls:column qualifier="typeCode" search="true" />
+            <ls:column qualifier="visibleWhen" show="false" />
+            <ls:column qualifier="createdAt" widget="datetime-local" />
+            <ls:column qualifier="lastModif" widget="datetime-local" />
+        </ls:list>
+    </ls:list-view>
+    <ea:editor-area>
+        <ea:component>
+            <ea:common>
+                <ea:form>
+                    <ea:section name="hac_commons_001" columns="2" position="100">
+                        <ea:field qualifier="code" />
+                        <ea:field qualifier="page" widget="manytoone" />
+                        <ea:field qualifier="action" />
+                        <ea:field qualifier="method" />
+                    </ea:section>
+                    <ea:section name="hac_commons_02" columns="2" position="90">
+                        <ea:field qualifier="type" />
+                        <ea:field qualifier="icon" />
+                        <ea:field qualifier="askconfirmation" widget="switch" />
+                        <ea:field qualifier="operation" />
+                        <ea:field qualifier="position" />
+                        <ea:field qualifier="color" />
+                    </ea:section>
+                </ea:form>
+            </ea:common>
+            <ea:tab name="pageTemplate.tab01" position="100">
+                <ea:form>
+                    <ea:section position="100" name="tab_001.visiblewhen" columns="1">
+                        <ea:field qualifier="visibleWhen" widget="textarea" />
+                    </ea:section>
+                </ea:form>
+            </ea:tab>
+            <ea:tab name="pageTemplate.tab02">
+                <ea:form>
+                    <ea:section name="pageTemplate.tab02" columns="2">
+                        <ea:field qualifier="createdAt" widget="datetime-local" />
+                        <ea:field qualifier="lastModif"  widget="datetime-local" />
+                    </ea:section>
+                </ea:form>
+            </ea:tab>
+        </ea:component>
+    </ea:editor-area>
+</context>

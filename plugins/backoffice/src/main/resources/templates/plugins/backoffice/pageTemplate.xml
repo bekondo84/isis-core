@@ -2,7 +2,7 @@
 <context xmlns="http://www.isis.cm/config/isis-template"
          xmlns:ls="http://www.isis.cm/config/list-view"
          xmlns:e="http://www.isis.cm/config/editor-area"
-         action="platformDefaultAction">
+        xmlns:sh="http://www.isis.cm/config/isis-shutcut">
     <ls:list-view>
         <ls:list>
             <ls:column qualifier="code" search="true" />
@@ -29,5 +29,14 @@
                 </e:form>
             </e:common>
         </e:component>
+        <sh:shutcuts>
+            <sh:shutcut code="page_actions_list" viewMode="list,view" type="PageTemplateAction" color="info" icon="List">
+                <sh:filters>
+                    <sh:filter source="code" target="page.code" operator="eq" nature="field" type="string" />
+                    <sh:filter source="plugin.id" target="page.plugin.id" operator="eq" nature="field" type="string"/>
+                    <sh:filter source="plugin.version" target="page.plugin.version" operator="eq" nature="field" type="string"/>
+                </sh:filters>
+            </sh:shutcut>
+        </sh:shutcuts>
     </e:editor-area>
 </context>

@@ -73,11 +73,11 @@ VALUES ('MetaType', 'com.teratech.model.cms.MetaTypeModel', true, '', 'backoffic
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
 VALUES ('MetaField', 'com.teratech.model.cms.MetaFieldModel', true, '', 'backoffice', '1.0.0', now())
     ON CONFLICT (code, plugin_id, plugin_version) DO NOTHING;
-INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
-VALUES ('PageTemplate', 'com.teratech.model.cms.PageTemplateModel', true, '', 'backoffice', '1.0.0', now())
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
+VALUES ('PageTemplate', 'com.teratech.model.cms.PageTemplateModel', true, '', 'backoffice', '1.0.0', now(), 'pageTemplate.xml')
     ON CONFLICT (code, plugin_id, plugin_version) DO NOTHING;
-INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat)
-VALUES ('PageTemplateAction', 'com.teratech.model.cms.PageTemplateActionModel', true, '', 'backoffice', '1.0.0', now())
+INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
+VALUES ('PageTemplateAction', 'com.teratech.model.cms.PageTemplateActionModel', true, '', 'backoffice', '1.0.0', now(), 'PageTemplateAction.xml')
     ON CONFLICT (code, plugin_id, plugin_version) DO NOTHING;
 INSERT INTO cms_metatype (code, class_name, concrete, descrip, plugin_id, plugin_version, createdat, template)
 VALUES ('Settings', 'com.teratech.model.settings.SettingsModel', true, '', 'backoffice', '1.0.0', now(),'Settings.xml')
